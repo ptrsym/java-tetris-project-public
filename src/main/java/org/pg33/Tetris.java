@@ -3,12 +3,9 @@ package org.pg33;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import javafx.application.Application;
-import javafx.geometry.Pos;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
-import javafx.scene.layout.StackPane;
+import javafx.fxml.FXMLLoader;
 import javafx.stage.Stage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,11 +14,10 @@ import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.net.URISyntaxException;
+import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Objects;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class Tetris extends Application {
@@ -32,25 +28,29 @@ public class Tetris extends Application {
     }
 
     @Override
-    public void start(Stage primaryStage) {
+    public void start(Stage primaryStage) throws IOException {
         logger.info("Starting Tetris.");
 
-        Label label = new Label("Please input your name:");
-        TextField input = new TextField();
-        Button btn = new Button("Click Me");
-        StackPane root = new StackPane();
-        root.getChildren().addAll(label, input, btn);
-        StackPane.setAlignment(label, Pos.TOP_CENTER);
-        StackPane.setAlignment(input, Pos.CENTER);
-        StackPane.setAlignment(btn, Pos.BOTTOM_CENTER);
-        Scene scene = new Scene(root, 900, 1000);
-        primaryStage.setScene(scene);
+// Stage can't be imported here the start function creates a stage or uses stage object Will need to try elsewhere
+//        URL urlMainStage = Tetris.class.getClassLoader().getResource("JavaFX/scenes/MainWindow.fxml");
+        URL urlGameScene = Tetris.class.getClassLoader().getResource("JavaFX/scenes/Game.fxml");
+        URL urlLoadingScene = Tetris.class.getClassLoader().getResource("JavaFX/scenes/Loading.fxml");
+        URL urlMainMenuScene = Tetris.class.getClassLoader().getResource("JavaFX/scenes/MainMenu.fxml");
+
+        Scene sceneGame = FXMLLoader.load(urlGameScene);
+        Scene sceneLoading = FXMLLoader.load(urlLoadingScene);
+        Scene sceneMainMenu = FXMLLoader.load(urlMainMenuScene);
+
+        primaryStage.setScene(sceneGame);
+//        primaryStage.setScene(sceneLoading);
+//        primaryStage.setScene(sceneMainMenu);
         primaryStage.setTitle("Tetris");
         primaryStage.show();
         HighScores testHighScores = new HighScores();
-        HighScore newHighScore = new HighScore("Test", 987654321);
-        testHighScores.add(newHighScore);
-        btn.setOnAction(e -> label.setText(testHighScores.toString()));
+//        Uncomment to test adding a new highscore:
+//        HighScore newHighScore = new HighScore("Test", 987654321);
+//        testHighScores.add(newHighScore);
+//        btn.setOnAction(e -> label.setText(testHighScores.toString()));
 
         logger.info("Started Tetris.");
     }

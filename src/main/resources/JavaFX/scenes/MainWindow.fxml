@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.stage.*?>
-
-<Stage title="Tetris" xmlns="http://javafx.com/javafx/17.0.12" width="700" height="750">
-
-</Stage>

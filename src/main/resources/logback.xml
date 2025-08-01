@@ -29,7 +29,8 @@
         <appender-ref ref="async"/>
     </logger>
 
-    <logger name="root" level="debug">
+    <!--  Change level from "info" to "debug" in this root logger to show debug logs in console  -->
+    <logger name="root" level="info">
         <appender-ref ref="stdout"/>
         <!-- Reference to rolling file appender -->
         <appender-ref ref="rollingFile"/>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.stage.*?>
+
+<Stage xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.ui.StageController">
+    <scene>
+        <Scene>
+            <AnchorPane prefHeight="750" prefWidth="700" />
+        </Scene>
+    </scene>
+</Stage>

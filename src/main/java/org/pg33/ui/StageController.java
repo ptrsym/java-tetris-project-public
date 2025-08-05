@@ -1,15 +1,30 @@
 package org.pg33.ui;
 
+import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.pg33.util.ImportScenes;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.util.Map;
 
 public class StageController {
+    static final Logger logger = LoggerFactory.getLogger(StageController.class);
+
+    @FXML private MainMenuController mainMenuController;
+    @FXML private LoadingController loadingController;
+    @FXML private GameController gameController;
+
     private Stage stage;
     private Map<String, Scene> scenes;
+
+    @FXML private void initialize() {
+        logger.debug("Initialising StageController.");
+        mainMenuController.injectStageController(this);
+        logger.debug("Injected Stage Controller into MainMenuController.");
+    }
 
     public void setStage(Stage stage) {
         this.stage = stage;

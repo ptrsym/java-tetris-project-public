@@ -4,10 +4,10 @@
 <?import javafx.scene.*?>
 <?import javafx.scene.layout.*?>
 
-<Scene height="900" width="700" xmlns="http://javafx.com/javafx/17.0.12">
+<Scene fx:id="sceneGame" height="750" width="700" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.ui.GameController">
     <AnchorPane minHeight="750" minWidth="587.0" prefHeight="750.0" prefWidth="700.0" style="-fx-background-color: grey;" xmlns="http://javafx.com/javafx">
         <children>
-            <GridPane gridLinesVisible="true" layoutX="200.0" layoutY="100.0" style="-fx-background-color: pink;">
+            <GridPane gridLinesVisible="true" layoutX="200.0" layoutY="65.0" style="-fx-background-color: pink;">
                 <columnConstraints>
                     <ColumnConstraints hgrow="SOMETIMES" minWidth="15.0" prefWidth="30.0" />
                     <ColumnConstraints hgrow="SOMETIMES" minWidth="15.0" prefWidth="30.0" />

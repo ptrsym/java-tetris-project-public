@@ -42,6 +42,7 @@ public class ImportScenes {
 
             assert urlScene != null;
             Scene scene = FXMLLoader.load(urlScene);
+
             scenes.put(sceneName, scene);
             logger.debug("Scene File Loaded: {}", sceneFile);
         }

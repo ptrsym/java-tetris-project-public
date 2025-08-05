@@ -7,20 +7,20 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<Scene xmlns="http://javafx.com/javafx/17.0.12">
-    <AnchorPane prefHeight="768.0" prefWidth="640.0">
+<Scene fx:id="sceneLoading" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.ui.LoadingController">
+    <AnchorPane prefHeight="750.0" prefWidth="700.0">
         <children>
             <ImageView fitHeight="768.0" fitWidth="640.0" pickOnBounds="true" preserveRatio="true">
                 <image>
-                    <Image url="@../../images/abstract-tetris-wallpaper.jpg"/>
+                    <Image url="@../../images/abstract-tetris-wallpaper.jpg" />
                 </image>
                 <viewport>
-                    <Rectangle2D height="768.0" width="640.0"/>
+                    <Rectangle2D height="768.0" width="640.0" />
                 </viewport>
             </ImageView>
             <Label layoutX="205.0" layoutY="314.0" text="Tetris">
                 <font>
-                    <Font size="96.0"/>
+                    <Font size="96.0" />
                 </font>
             </Label>
         </children>

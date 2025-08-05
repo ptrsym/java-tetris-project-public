@@ -6,6 +6,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.apache.commons.io.IOUtils;
+import org.pg33.ui.MainMenuController;
 import org.pg33.ui.StageController;
 import org.pg33.util.HighScores;
 import org.pg33.util.ImportScenes;
@@ -52,6 +53,7 @@ public class Tetris extends Application {
         stageController.loadScenes();
         stageController.changeSceneTo("Loading");
         stageController.showStage();
+
 
         // Uncomment 2 lines to test adding a new highscore:
 //        HighScore newHighScore = new HighScore("Test", 987654321);

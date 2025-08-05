@@ -30,7 +30,7 @@
     </logger>
 
     <!--  Change level from "info" to "debug" in this root logger to show debug logs in console  -->
-    <logger name="root" level="info">
+    <logger name="root" level="debug">
         <appender-ref ref="stdout"/>
         <!-- Reference to rolling file appender -->
         <appender-ref ref="rollingFile"/>

@@ -15,6 +15,7 @@ public class StageController {
 
     @FXML private MainMenuController mainMenuController;
     @FXML private LoadingController loadingController;
+    @FXML private ConfigurationController configController;
     @FXML private GameController gameController;
 
     private Stage stage;

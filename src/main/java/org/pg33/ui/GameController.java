@@ -1,7 +1,6 @@
 package org.pg33.ui;
 
 import javafx.fxml.FXML;
-import javafx.scene.Scene;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
@@ -28,7 +27,8 @@ public class GameController extends ConfigurationController
         processTick();
     }
 
-    public void reconfigureGridPane(){
+    public void reconfigureGridPane()
+    {
         //Begin reconfigure of rows/cols by clearing old
         gameGrid.getColumnConstraints().clear();
         gameGrid.getRowConstraints().clear();

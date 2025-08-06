@@ -1,5 +1,6 @@
 package org.pg33.ui;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import org.pg33.Tetris;
 import org.pg33.ui.StageController;
@@ -20,9 +21,13 @@ public class MainMenuController {
         this.stageController = stageController;
         logger.debug("Stage Controller Loaded: {}", this.stageController);
     }
-    public void playGame() {
-
+    public void playGame(ActionEvent actionEvent) {
+        logger.debug("Stage Controller change scene from MainMenu to: Game");
         this.stageController.changeSceneTo("Game");
-        logger.debug("Stage Controller change scene: {}", this.stageController);
+    }
+
+    public void changeToConfiguration(ActionEvent actionEvent) {
+        logger.debug("Stage Controller change scene from MainMenu to: Settings");
+        this.stageController.changeSceneTo("Settings");
     }
 }

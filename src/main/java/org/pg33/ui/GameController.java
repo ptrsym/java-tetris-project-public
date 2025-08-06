@@ -1,12 +1,18 @@
 package org.pg33.ui;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class GameController extends ConfigurationController
 {
+    static final Logger logger = LoggerFactory.getLogger(GameController.class);
+    private StageController stageController;
+
     //FXML access to scene components
     @FXML private GridPane gameGrid;
 
@@ -25,6 +31,11 @@ public class GameController extends ConfigurationController
 
         //TODO: Begin clock
         processTick();
+    }
+
+    public void injectStageController(StageController stageController) {
+        this.stageController = stageController;
+        logger.debug("Stage Controller Loaded: {}", this.stageController);
     }
 
     public void reconfigureGridPane()
@@ -55,5 +66,12 @@ public class GameController extends ConfigurationController
     public void processTick()
     {
         //TODO: Add gameState processing
+    }
+
+    //Member FXML onAction Functions
+    @FXML
+    public void backToMainMenu(ActionEvent actionEvent) {
+        logger.debug("Stage Controller change scene from Game to: MainMenu");
+        stageController.changeSceneTo("MainMenu");
     }
 }

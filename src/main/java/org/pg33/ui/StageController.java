@@ -52,6 +52,9 @@ public class StageController {
         if (controller instanceof SettingsController) {
             ((SettingsController) controller).injectStageController(this);
         }
+        if (controller instanceof GameController) {
+            ((GameController) controller).injectStageController(this);
+        }
         // Add other controller types as needed.
 
         return screen;

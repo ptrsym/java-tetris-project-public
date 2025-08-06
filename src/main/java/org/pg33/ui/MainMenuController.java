@@ -1,18 +1,13 @@
 package org.pg33.ui;
 
 import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
-import org.pg33.Tetris;
-import org.pg33.ui.StageController;
 import javafx.scene.Scene;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.awt.*;
-
 public class MainMenuController {
     static final Logger logger = LoggerFactory.getLogger(MainMenuController.class);
-//    @FXML private Button buttonPlay;
+
     private StageController stageController;
 
     public Scene sceneMainMenu;

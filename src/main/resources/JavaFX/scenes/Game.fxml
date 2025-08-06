@@ -49,5 +49,15 @@
                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
            </padding>
         </Pane>
-   <Button fx:id="buttonBack" layoutX="578.0" layoutY="660.0" mnemonicParsing="false" onAction="#backToMainMenu" text="Back" />
+   <Button fx:id="buttonPause" layoutX="578.0" layoutY="660.0" mnemonicParsing="false" onAction="#pauseGame" text="Pause" />
+   <AnchorPane fx:id="pauseMenu" prefHeight="750.0" prefWidth="700.0" visible="false">
+      <children>
+         <Pane layoutX="250.0" layoutY="275.0" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: darkgreen;">
+            <children>
+               <Button fx:id="buttonExitGame" layoutX="66.0" layoutY="161.0" mnemonicParsing="false" onAction="#exitGame" text="Exit Game" />
+               <Button fx:id="buttonQuitGame" layoutX="63.0" layoutY="120.0" mnemonicParsing="false" onAction="#quitToMainMenu" text="Quit Game" />
+               <Button fx:id="buttonResume" layoutX="71.0" layoutY="81.0" mnemonicParsing="false" onAction="#resumeGame" text="Resume" />
+            </children></Pane>
+      </children>
+   </AnchorPane>
     </AnchorPane>

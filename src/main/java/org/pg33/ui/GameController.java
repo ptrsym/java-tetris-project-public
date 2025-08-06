@@ -1,5 +1,6 @@
 package org.pg33.ui;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.layout.ColumnConstraints;
@@ -70,8 +71,25 @@ public class GameController extends ConfigurationController
 
     //Member FXML onAction Functions
     @FXML
-    public void backToMainMenu(ActionEvent actionEvent) {
+    public void exitGame(ActionEvent actionEvent) {
+        logger.debug("Exit Game.");
+        Platform.exit();
+    }
+
+    public void quitToMainMenu(ActionEvent actionEvent) {
         logger.debug("Stage Controller change scene from Game to: MainMenu");
+        stageController.getScene().lookup("#pauseMenu").setVisible(false);
         stageController.changeSceneTo("MainMenu");
+    }
+
+    public void resumeGame(ActionEvent actionEvent) {
+        logger.debug("Resume Game.");
+        stageController.getScene().lookup("#pauseMenu").setVisible(false);
+
+    }
+
+    public void pauseGame(ActionEvent actionEvent) {
+        logger.debug("Game Paused");
+        stageController.getScene().lookup("#pauseMenu").setVisible(true);
     }
 }

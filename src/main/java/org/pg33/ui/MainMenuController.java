@@ -1,5 +1,6 @@
 package org.pg33.ui;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.scene.Scene;
 import org.slf4j.Logger;
@@ -24,5 +25,10 @@ public class MainMenuController {
     public void changeToConfiguration(ActionEvent actionEvent) {
         logger.debug("Stage Controller change scene from MainMenu to: Settings");
         this.stageController.changeSceneTo("Settings");
+    }
+
+    public void exitGame(ActionEvent actionEvent) {
+        logger.debug("Exit Game.");
+        Platform.exit();
     }
 }

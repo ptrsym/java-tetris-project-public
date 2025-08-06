@@ -2,6 +2,7 @@ package org.pg33.ui;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import org.slf4j.Logger;
@@ -73,6 +74,10 @@ public class StageController {
 
     public StackPane getRoot() {
         return root;
+    }
+
+    public Scene getScene() {
+        return this.stage.getScene();
     }
 
     public void showStage() {

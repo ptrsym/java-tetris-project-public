@@ -9,11 +9,12 @@ import javafx.scene.layout.RowConstraints;
 public class GameController extends ConfigurationController
 {
     //FXML access to scene components
-    @FXML private Scene gameScene;  //FIXME: Probably don't need this as you shouldn't modify the scene from the root
     @FXML private GridPane gameGrid;
+
+    //Member Variables
     //private Tetrimino Block = new Tetrimino(); TODO: Add block functionality
 
-    //Member Variables: Logic
+    //Member Functions
     public void initGame()
     {
         //Config game

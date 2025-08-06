@@ -31,6 +31,7 @@ public class StageController {
         screens.put("Loading", loadScreen("/JavaFX/scenes/Loading.fxml"));  
         screens.put("MainMenu", loadScreen("/JavaFX/scenes/MainMenu.fxml"));
         screens.put("Game", loadScreen("/JavaFX/scenes/Game.fxml"));
+        //TODO: Add configuration screen
         
         logger.info("All screens loaded: {}", screens.keySet());
     }

@@ -1,0 +1,45 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Tetris",
+            "request": "launch",
+            "mainClass": "org.pg33.Tetris",
+            "projectName": "tetris"
+        },
+        {
+            "type": "java",
+            "name": "Launch Tetris",
+            "request": "launch",
+            "mainClass": "org.pg33.Tetris",
+            "projectName": "2006ICT-OOSD-PG_33-Tetris",
+            "vmArgs": "--module-path target/dependency --add-modules javafx.controls,javafx.fxml",
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen",
+            "preLaunchTask": "copy dependencies"
+        },
+        {
+            "type": "java",
+            "name": "Debug Tetris",
+            "request": "launch",
+            "mainClass": "org.pg33.Tetris",
+            "projectName": "2006ICT-OOSD-PG_33-Tetris",
+            "vmArgs": "--module-path target/dependency --add-modules javafx.controls,javafx.fxml",
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen",
+            "preLaunchTask": "copy dependencies"
+        },
+        {
+            "type": "java",
+            "name": "Launch Tetris (Maven)",
+            "request": "launch",
+            "mainClass": "org.pg33.Tetris",
+            "projectName": "2006ICT-OOSD-PG_33-Tetris",
+            "vmArgs": "",
+            "console": "integratedTerminal",
+            "internalConsoleOptions": "neverOpen",
+            "preLaunchTask": "run javafx"
+        }
+    ]
+}

@@ -22,7 +22,7 @@ public class MainMenuController {
     }
     public void playGame() {
 
-        this.stageController.changeSceneTo("game");
+        this.stageController.changeSceneTo("Game");
         logger.debug("Stage Controller change scene: {}", this.stageController);
     }
 }

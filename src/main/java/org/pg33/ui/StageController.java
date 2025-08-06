@@ -37,6 +37,7 @@ public class StageController {
     }
 
     private Parent loadScreen(String fxmlPath) throws IOException {
+        logger.info("Loading Screen fxml: {}", fxmlPath);
         FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
         Parent screen = loader.load();
         // Inject this StageController into the screen's controller
@@ -44,8 +45,11 @@ public class StageController {
         if (controller instanceof LoadingController) {
             ((LoadingController) controller).injectStageController(this);
         }
+        if (controller instanceof MainMenuController) {
+            ((MainMenuController) controller).injectStageController(this);
+        }
         // Add other controller types as needed.
-        
+
         return screen;
     }
 

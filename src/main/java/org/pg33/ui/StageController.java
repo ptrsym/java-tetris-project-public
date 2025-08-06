@@ -1,47 +1,66 @@
 package org.pg33.ui;
 
-import javafx.fxml.FXML;
-import javafx.scene.Scene;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
-import org.pg33.util.ImportScenes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.Map;
 
 public class StageController {
     static final Logger logger = LoggerFactory.getLogger(StageController.class);
 
-    @FXML private MainMenuController mainMenuController;
-    @FXML private LoadingController loadingController;
-    @FXML private ConfigurationController configController;
-    @FXML private GameController gameController;
-
     private Stage stage;
-    private Map<String, Scene> scenes;
-
-    @FXML private void initialize() {
-        logger.debug("Initialising StageController.");
-        mainMenuController.injectStageController(this);
-        logger.debug("Injected Stage Controller into MainMenuController.");
-    }
+    private StackPane root;  // Main container for all screens
+    private Map<String, Parent> screens = new HashMap<>();  // Store loaded screens
 
     public void setStage(Stage stage) {
         this.stage = stage;
     }
 
-    public Scene getSceneByName(String name) {
-        return this.scenes.get(name);
+    public void initializeRoot() {
+        this.root = new StackPane();  // Create the main container
     }
 
-    public void loadScenes() throws IOException {
-        this.scenes = ImportScenes.getScenes();
+    public void loadScreens() throws IOException {
+        // Load all FXML screens into memory
+        screens.put("Loading", loadScreen("/JavaFX/scenes/Loading.fxml"));  
+        screens.put("MainMenu", loadScreen("/JavaFX/scenes/MainMenu.fxml"));
+        screens.put("Game", loadScreen("/JavaFX/scenes/Game.fxml"));
+        
+        logger.info("All screens loaded: {}", screens.keySet());
     }
 
-    public void changeSceneTo(String name) {
-        Scene scene = getSceneByName(name);
-        this.stage.setScene(scene);
+    private Parent loadScreen(String fxmlPath) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+        Parent screen = loader.load();
+        // Inject this StageController into the screen's controller
+        Object controller = loader.getController();
+        if (controller instanceof LoadingController) {
+            ((LoadingController) controller).injectStageController(this);
+        }
+        // Add other controller types as needed.
+        
+        return screen;
+    }
+
+    public void changeSceneTo(String screenName) {
+        Parent screen = screens.get(screenName);
+        if (screen != null) {
+            // Replace all children with new screen
+            root.getChildren().setAll(screen);
+            logger.info(" Changed to screen: {}", screenName);
+        } else {
+            logger.error(" Screen not found: {}", screenName);
+        }
+    }
+
+    public StackPane getRoot() {
+        return root;
     }
 
     public void showStage() {

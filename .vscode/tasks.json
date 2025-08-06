@@ -1,0 +1,52 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "compile",
+            "type": "shell",
+            "command": "mvn",
+            "args": ["clean", "compile"],
+            "group": "build",
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "copy dependencies",
+            "type": "shell",
+            "command": "mvn",
+            "args": ["dependency:copy-dependencies"],
+            "group": "build",
+            "presentation": {
+                "reveal": "silent",
+                "panel": "shared"
+            },
+            "dependsOn": "compile"
+        },
+        {
+            "label": "run javafx",
+            "type": "shell",
+            "command": "mvn",
+            "args": ["clean", "javafx:run"],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "package",
+            "type": "shell",
+            "command": "mvn",
+            "args": ["clean", "package"],
+            "group": "build",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

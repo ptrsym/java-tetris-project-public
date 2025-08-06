@@ -37,22 +37,25 @@ public class Tetris extends Application {
     }
 
     @Override
-    public void start(Stage primaryStage) throws IOException {
-        logger.info("Starting Tetris.");
-        primaryStage.setTitle("Tetris");
+public void start(Stage primaryStage) throws IOException {
+    logger.info("Starting Tetris.");
+    primaryStage.setTitle("Tetris");
 
-//        URL urlPrimaryStage = Tetris.class.getClassLoader().getResource("JavaFX/primaryStage.fxml");
-//        logger.debug("Test: {}", urlPrimaryStage);
-//        FXMLLoader fxmlLoader = new FXMLLoader(urlPrimaryStage);
-//        logger.debug("Test: {}", fxmlLoader);
-//        Stage stage = fxmlLoader.load();
-        StageController stageController = new StageController();
-        FXMLLoader fxmlLoader= new FXMLLoader();
-        fxmlLoader.setController(stageController);
-        stageController.setStage(primaryStage);
-        stageController.loadScenes();
-        stageController.changeSceneTo("Loading");
-        stageController.showStage();
+    // Create StackPane-based navigation
+    StageController stageController = new StageController();
+    stageController.setStage(primaryStage);
+    stageController.initializeRoot();  // Create StackPane
+    stageController.loadScreens();     // Load all screens
+    
+    // Create scene with StackPane root
+    Scene scene = new Scene(stageController.getRoot(), 700, 750);
+    primaryStage.setScene(scene);
+
+    // Start with loading screen
+    stageController.changeSceneTo("Loading");
+    stageController.showStage();
+
+    logger.info("Started Tetris with StackPane navigation.");
 
 
         // Uncomment 2 lines to test adding a new highscore:

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.Scene?>
+<?import javafx.stage.Stage?>
+<Stage xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12"
+       fx:controller="org.pg33.ui.StageController">
+    <scene>
+        <Scene>
+            <AnchorPane prefHeight="750" prefWidth="700"/>
+        </Scene>
+        <fx:include fx:id="sceneGame" source="scenes/Game.fxml"/>
+        <fx:include fx:id="sceneLoading" source="scenes/Loading.fxml"/>
+        <fx:include fx:id="sceneMainMenu" source="scenes/MainMenu.fxml"/>
+    </scene>
+</Stage>

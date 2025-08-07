@@ -6,6 +6,7 @@ import org.pg33.model.HighScore;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.FileWriter;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.net.URISyntaxException;
@@ -17,36 +18,44 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class HighScores {
-    /*
-        Implement as a "Bill Pugh Singleton" Design pattern
-     */
-    private static final Logger logger = LoggerFactory.getLogger(HighScores.class);
-    private ArrayList<HighScore> highScores = new ArrayList<>();
 
-    public HighScores() {
+    private static final Logger logger = LoggerFactory.getLogger(HighScores.class);
+    protected ArrayList<HighScore> highScores = new ArrayList<>();
+
+    public HighScores() throws NoSuchFieldException, IllegalAccessException {
         try {
             this.loadHighScores();
         } catch (IOException | URISyntaxException e) {
             throw new RuntimeException(e);
         }
-        logger.info("HighScores Loaded.");
     }
 
-    public void add(HighScore highScore) {
+    public void updateHighScores() {
+    }
+
+    public void addHighScore(String name, Long score) {
+        HighScore newScore = new HighScore(name, score);
+        newHighScore(newScore);
+    }
+
+    public void newHighScore(HighScore highScore) {
         /*
             Adds a new High Score Object to the High Scores ArrayList
-            then sorts and removes the lowest scores to keep 10 High Scores
+            Sorts and removes the lowest scores to keep 10 High Scores
+            Updates HighScores
          */
         this.highScores.add(highScore);
         logger.info("New High Score Added: {}", highScore.toString());
 
-        this.sort();
+        sort();
         while ((long) highScores.size() > (long) 10) {
             logger.debug("HighScores Count Before: {}", highScores.size());
             highScores.remove(10);
             logger.debug("HighScores Count After: {}", highScores.size());
             logger.debug("Removed lowest HighScore: {}", highScores.toString());
         }
+
+        updateHighScores();
     }
 
     public void loadHighScores() throws URISyntaxException, IOException {
@@ -76,12 +85,31 @@ public class HighScores {
         this.sort();
     }
 
+    public void saveHighScores() throws URISyntaxException, IOException {
+        /*
+          Saves the High Scores data to a file in the same directory as the .jar, named "Tetris-HighScores.json"
+         */
+        Gson gson = new Gson();
+
+        String path = System.getProperty("user.dir");
+        String saveFile = "Tetris-HighScores.json";
+
+        try (FileWriter outFile = new FileWriter(saveFile, false)) {
+            gson.toJson(highScores, outFile);
+            logger.debug("Saved JSON Data to: {}", path + saveFile);
+        }
+    }
+
     public void sort() {
         /*
             Sorts the High Scores ArrayList High Score Objects based on highest score
          */
         this.highScores.sort(Collections.reverseOrder());
         logger.debug("High Scores sorted: {}", highScores);
+    }
+
+    public ArrayList<HighScore> getHighScores() {
+        return highScores;
     }
 
     @Override

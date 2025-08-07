@@ -2,11 +2,13 @@ package org.pg33.ui;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class SettingsController {
     static final Logger logger = LoggerFactory.getLogger(SettingsController.class);
+    public Button buttonBack;
 
     private StageController stageController;
 

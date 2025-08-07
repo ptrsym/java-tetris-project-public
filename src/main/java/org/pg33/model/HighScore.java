@@ -30,11 +30,6 @@ public class HighScore implements Comparable<org.pg33.model.HighScore> {
         return String.format("%1s:%2$,d", this.getName(), this.getScore());
     }
 
-//    @Override
-//    public int compareTo(org.pg33.HighScore other) {
-//        return Long.compare(this.score, other.score);
-//    }
-
     @Override
     public int compareTo(HighScore o) {
         return Long.compare(this.score, o.score);

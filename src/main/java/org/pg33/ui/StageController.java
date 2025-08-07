@@ -5,6 +5,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import org.pg33.util.HighScores;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -33,6 +34,7 @@ public class StageController {
         screens.put("MainMenu", loadScreen("/JavaFX/scenes/MainMenu.fxml"));
         screens.put("Game", loadScreen("/JavaFX/scenes/Game.fxml"));
         screens.put("Settings", loadScreen("/JavaFX/scenes/Settings.fxml"));
+        screens.put("HighScores", loadScreen("/JavaFX/scenes/HighScores.fxml"));
         //TODO: Add configuration screen
         
         logger.info("All screens loaded: {}", screens.keySet());
@@ -55,6 +57,9 @@ public class StageController {
         }
         if (controller instanceof GameController) {
             ((GameController) controller).injectStageController(this);
+        }
+        if (controller instanceof HighScoresController) {
+            ((HighScoresController) controller).injectStageController(this);
         }
         // Add other controller types as needed.
 

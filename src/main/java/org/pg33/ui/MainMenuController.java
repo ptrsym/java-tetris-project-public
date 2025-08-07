@@ -22,9 +22,14 @@ public class MainMenuController {
         this.stageController.changeSceneTo("Game");
     }
 
-    public void changeToConfiguration(ActionEvent actionEvent) {
+    public void changeToSettings(ActionEvent actionEvent) {
         logger.debug("Stage Controller change scene from MainMenu to: Settings");
         this.stageController.changeSceneTo("Settings");
+    }
+
+    public void changeToHighScores(ActionEvent actionEvent) {
+        logger.debug("Stage Controller change scene from MainMenu to: HighScores");
+        this.stageController.changeSceneTo("HighScores");
     }
 
     public void exitGame(ActionEvent actionEvent) {

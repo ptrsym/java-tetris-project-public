@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="750.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.ui.HighScoresController">
+   <children>
+      <Label layoutX="192.0" layoutY="14.0" text="High Scores">
+         <font>
+            <Font size="60.0" />
+         </font>
+      </Label>
+      <Label fx:id="labelHighScoreName0" layoutX="211.0" layoutY="185.0" text="${HighScoresController.labelHighScoreName0}" />
+      <Label fx:id="labelHighScoreName1" layoutX="211.0" layoutY="225.0" text="${HighScoresController.labelHighScoreName1}" />
+      <Label fx:id="labelHighScoreName2" layoutX="211.0" layoutY="265.0" text="${HighScoresController.labelHighScoreName2}" />
+      <Label fx:id="labelHighScoreName3" layoutX="211.0" layoutY="305.0" text="${HighScoresController.labelHighScoreName3}" />
+      <Label fx:id="labelHighScoreName4" layoutX="211.0" layoutY="345.0" text="${HighScoresController.labelHighScoreName4}" />
+      <Label fx:id="labelHighScoreName5" layoutX="211.0" layoutY="385.0" text="${HighScoresController.labelHighScoreName5}" />
+      <Label fx:id="labelHighScoreName6" layoutX="211.0" layoutY="425.0" text="${HighScoresController.labelHighScoreName6}" />
+      <Label fx:id="labelHighScoreName7" layoutX="211.0" layoutY="464.0" text="${HighScoresController.labelHighScoreName7}" />
+      <Label fx:id="labelHighScoreName8" layoutX="211.0" layoutY="505.0" text="${HighScoresController.labelHighScoreName8}" />
+      <Label fx:id="labelHighScoreName9" layoutX="211.0" layoutY="545.0" text="${HighScoresController.labelHighScoreName9}" />
+      <Label fx:id="labelHighScoreScore0" layoutX="350.0" layoutY="185.0" text="${HighScoresController.labelHighScoreScore0}" />
+      <Label fx:id="labelHighScoreScore1" layoutX="350.0" layoutY="225.0" text="${HighScoresController.labelHighScoreScore1}" />
+      <Label fx:id="labelHighScoreScore2" layoutX="350.0" layoutY="265.0" text="${HighScoresController.labelHighScoreScore2}" />
+      <Label fx:id="labelHighScoreScore3" layoutX="350.0" layoutY="305.0" text="${HighScoresController.labelHighScoreScore3}" />
+      <Label fx:id="labelHighScoreScore4" layoutX="350.0" layoutY="345.0" text="${HighScoresController.labelHighScoreScore4}" />
+      <Label fx:id="labelHighScoreScore5" layoutX="350.0" layoutY="385.0" text="${HighScoresController.labelHighScoreScore5}" />
+      <Label fx:id="labelHighScoreScore6" layoutX="350.0" layoutY="425.0" text="${HighScoresController.labelHighScoreScore6}" />
+      <Label fx:id="labelHighScoreScore7" layoutX="350.0" layoutY="464.0" text="${HighScoresController.labelHighScoreScore7}" />
+      <Label fx:id="labelHighScoreScore8" layoutX="350.0" layoutY="505.0" text="${HighScoresController.labelHighScoreScore8}" />
+      <Label fx:id="labelHighScoreScore9" layoutX="350.0" layoutY="545.0" text="${HighScoresController.labelHighScoreScore9}" />
+      <Button fx:id="buttonBack" layoutX="324.0" layoutY="668.0" mnemonicParsing="false" onAction="#backToMainMenu" text="Back" />
+      <Button layoutX="491.0" layoutY="668.0" mnemonicParsing="false" onAction="#testNewHighScore" text="Test Add New High Score" />
+      <TextField fx:id="newName" layoutX="493.0" layoutY="596.0" promptText="Enter Name" />
+      <TextField fx:id="newScore" layoutX="493.0" layoutY="628.0" promptText="Enter Score" />
+      <Button layoutX="125.0" layoutY="668.0" mnemonicParsing="false" onAction="#saveHighScores" text="Save High Scores" />
+   </children>
+</AnchorPane>

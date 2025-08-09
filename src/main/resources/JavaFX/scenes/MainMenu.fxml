@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="750.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.ui.MainMenuController">
+<AnchorPane prefHeight="750.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.ui.MainMenuController">
   <children>
      <Button fx:id="buttonPlay" graphicTextGap="14.0" layoutX="302.0" layoutY="166.0" minWidth="-Infinity" mnemonicParsing="false" onAction="#playGame" prefWidth="50.0" text="Play" AnchorPane.leftAnchor="302.0" AnchorPane.rightAnchor="301.2">
          <prefHeight>50.0</prefHeight>
@@ -12,8 +12,8 @@
            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
         </padding>
      </Button>
-     <Button layoutX="320.0" layoutY="262.0" mnemonicParsing="false" text="Settings" />
-     <Button layoutX="310.0" layoutY="323.0" mnemonicParsing="false" text="High Scores" />
-     <Button layoutX="324.0" layoutY="391.0" mnemonicParsing="false" text="Button" />
+      <Button fx:id="buttonSettings" layoutX="320.0" layoutY="262.0" mnemonicParsing="false" onAction="#changeToSettings" text="Settings" />
+     <Button fx:id="buttonHighScores" layoutX="310.0" layoutY="323.0" mnemonicParsing="false" onAction="#changeToHighScores" text="High Scores" />
+     <Button fx:id="buttonExit" layoutX="315.0" layoutY="389.0" mnemonicParsing="false" onAction="#exitGame" text="Exit Game" />
   </children>
 </AnchorPane>

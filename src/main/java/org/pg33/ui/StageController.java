@@ -2,8 +2,10 @@ package org.pg33.ui;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import org.pg33.util.HighScores;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -31,11 +33,15 @@ public class StageController {
         screens.put("Loading", loadScreen("/JavaFX/scenes/Loading.fxml"));  
         screens.put("MainMenu", loadScreen("/JavaFX/scenes/MainMenu.fxml"));
         screens.put("Game", loadScreen("/JavaFX/scenes/Game.fxml"));
+        screens.put("Settings", loadScreen("/JavaFX/scenes/Settings.fxml"));
+        screens.put("HighScores", loadScreen("/JavaFX/scenes/HighScores.fxml"));
+        //TODO: Add configuration screen
         
         logger.info("All screens loaded: {}", screens.keySet());
     }
 
     private Parent loadScreen(String fxmlPath) throws IOException {
+        logger.info("Loading Screen fxml: {}", fxmlPath);
         FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
         Parent screen = loader.load();
         // Inject this StageController into the screen's controller
@@ -43,8 +49,20 @@ public class StageController {
         if (controller instanceof LoadingController) {
             ((LoadingController) controller).injectStageController(this);
         }
+        if (controller instanceof MainMenuController) {
+            ((MainMenuController) controller).injectStageController(this);
+        }
+        if (controller instanceof SettingsController) {
+            ((SettingsController) controller).injectStageController(this);
+        }
+        if (controller instanceof GameController) {
+            ((GameController) controller).injectStageController(this);
+        }
+        if (controller instanceof HighScoresController) {
+            ((HighScoresController) controller).injectStageController(this);
+        }
         // Add other controller types as needed.
-        
+
         return screen;
     }
 
@@ -61,6 +79,10 @@ public class StageController {
 
     public StackPane getRoot() {
         return root;
+    }
+
+    public Scene getScene() {
+        return this.stage.getScene();
     }
 
     public void showStage() {

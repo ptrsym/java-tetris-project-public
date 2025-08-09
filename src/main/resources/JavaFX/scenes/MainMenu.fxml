@@ -3,17 +3,49 @@
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="750.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.ui.MainMenuController">
+<StackPane prefHeight="881.0" prefWidth="743.0" styleClass="background-main-colour" stylesheets="@../../css/ColourScheme.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.ui.MainMenuController">
   <children>
-     <Button fx:id="buttonPlay" graphicTextGap="14.0" layoutX="302.0" layoutY="166.0" minWidth="-Infinity" mnemonicParsing="false" onAction="#playGame" prefWidth="50.0" text="Play" AnchorPane.leftAnchor="302.0" AnchorPane.rightAnchor="301.2">
-         <prefHeight>50.0</prefHeight>
-         <padding>
-           <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-        </padding>
-     </Button>
-      <Button fx:id="buttonSettings" layoutX="320.0" layoutY="262.0" mnemonicParsing="false" onAction="#changeToSettings" text="Settings" />
-     <Button fx:id="buttonHighScores" layoutX="310.0" layoutY="323.0" mnemonicParsing="false" onAction="#changeToHighScores" text="High Scores" />
-     <Button fx:id="buttonExit" layoutX="315.0" layoutY="389.0" mnemonicParsing="false" onAction="#exitGame" text="Exit Game" />
+      <GridPane alignment="CENTER" StackPane.alignment="CENTER">
+        <columnConstraints>
+          <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" percentHeight="18.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" percentHeight="18.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" percentHeight="18.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" percentHeight="18.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+               <children>
+                  <Label text="BETRIS" textFill="RED">
+                     <font>
+                        <Font size="75.0" />
+                     </font>
+                  </Label>
+                  <Label text="It's better than Tetris" textFill="RED">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+           <Button fx:id="buttonPlay" graphicTextGap="14.0" minWidth="-Infinity" mnemonicParsing="false" onAction="#playGame" prefWidth="50.0" text="Play" GridPane.rowIndex="1">
+               <prefHeight>50.0</prefHeight>
+               <padding>
+                 <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+              </padding>
+           </Button>
+           <Button fx:id="buttonExit" mnemonicParsing="false" onAction="#exitGame" text="Exit Game" GridPane.rowIndex="4" />
+           <Button fx:id="buttonHighScores" mnemonicParsing="false" onAction="#changeToHighScores" text="High Scores" GridPane.rowIndex="3" />
+            <Button fx:id="buttonSettings" mnemonicParsing="false" onAction="#changeToSettings" text="Settings" GridPane.rowIndex="2" />
+         </children>
+      </GridPane>
   </children>
-</AnchorPane>
+   <padding>
+      <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+   </padding>
+</StackPane>

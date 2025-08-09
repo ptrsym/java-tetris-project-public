@@ -4,6 +4,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
+import javafx.scene.transform.Scale;
 import javafx.stage.Stage;
 import org.pg33.util.HighScores;
 import org.slf4j.Logger;
@@ -36,7 +37,7 @@ public class StageController {
         screens.put("Settings", loadScreen("/JavaFX/scenes/Settings.fxml"));
         screens.put("HighScores", loadScreen("/JavaFX/scenes/HighScores.fxml"));
         //TODO: Add configuration screen
-        
+
         logger.info("All screens loaded: {}", screens.keySet());
     }
 
@@ -71,7 +72,9 @@ public class StageController {
         if (screen != null) {
             // Replace all children with new screen
             root.getChildren().setAll(screen);
-            logger.info(" Changed to screen: {}", screenName);
+            logger.debug("Root - Current StyleSheets: {}", root.getStylesheets());
+            logger.debug("screen - Current StyleSheets: {}", screen.getStylesheets());
+            logger.info("Changed to screen: {}", screenName);
         } else {
             logger.error(" Screen not found: {}", screenName);
         }

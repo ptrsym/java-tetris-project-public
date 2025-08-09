@@ -3,6 +3,7 @@ package org.pg33.ui;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.effect.BoxBlur;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
@@ -76,20 +77,51 @@ public class GameController extends ConfigurationController
         Platform.exit();
     }
 
+    private void blurGameScreen(Boolean mode) {
+        if (mode) {
+            stageController.getScene().lookup("#gameScreen").setEffect(new BoxBlur());
+        } else {
+            stageController.getScene().lookup("#gameScreen").setEffect(null);
+        }
+    }
+
+    private void setScreenVisibliity(String screen, Boolean mode) {
+        // fx:id of screen pane need to follow "{nameofscreenlowercase}Screen"
+        // E.G. pauseScreen
+        String lookup = "#" + screen + "Screen";
+        stageController.getScene().lookup(lookup).setVisible(mode);
+    }
+
     public void quitToMainMenu(ActionEvent actionEvent) {
         logger.debug("Stage Controller change scene from Game to: MainMenu");
-        stageController.getScene().lookup("#pauseMenu").setVisible(false);
+        blurGameScreen(false);
+        setScreenVisibliity("pause", false);
+        setScreenVisibliity("gameover", false);
         stageController.changeSceneTo("MainMenu");
     }
 
     public void resumeGame(ActionEvent actionEvent) {
         logger.debug("Resume Game.");
-        stageController.getScene().lookup("#pauseMenu").setVisible(false);
+        blurGameScreen(false);
+        setScreenVisibliity("pause", false);
 
+    }
+
+    public void restartGame(ActionEvent actionEvent) {
+        logger.debug("Restart Game.");
+        blurGameScreen(false);
+        setScreenVisibliity("gameover", false);
     }
 
     public void pauseGame(ActionEvent actionEvent) {
         logger.debug("Game Paused");
-        stageController.getScene().lookup("#pauseMenu").setVisible(true);
+        blurGameScreen(true);
+        setScreenVisibliity("pause", true);
+    }
+
+    public void gameOver(ActionEvent actionEvent) {
+        logger.debug("Game Over!");
+        blurGameScreen(true);
+        setScreenVisibliity("gameover", true);
     }
 }

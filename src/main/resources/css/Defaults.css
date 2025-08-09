@@ -1,0 +1,81 @@
+* {
+    -fx-font-family: "Comic Sans MS";
+    -fx-text-fill: red;
+}
+
+Button {
+    -fx-text-fill: black;
+}
+
+.background {
+    -fx-background-color: #2e2e3bff;
+}
+
+.grid-background {
+    -fx-background-color: #18181eff;
+}
+
+.grid-border {
+    -fx-background-color: #393949ff;
+}
+
+.game-over-background {
+    -fx-background-color:  #55000077;
+}
+
+.pause-background {
+    -fx-background-color: #00335577;
+}
+
+.I-block {
+    -fx-background-color: blue;
+}
+
+.L-block {
+    -fx-background-color: green;
+}
+
+.J-block {
+    -fx-background-color: orange;
+}
+
+.O-block {
+    -fx-background-color: yellow;
+}
+
+.Z-block {
+    -fx-background-color: purple;
+}
+
+.S-block {
+    -fx-background-color: aqua;
+}
+
+.T-block {
+    -fx-background-color: red;
+}
+
+.text-title {
+    -fx-font-size: 60.0;
+    -fx-font-weight: bold;
+}
+
+.text-subtitle {
+    -fx-font-size: 24.0;
+}
+
+.text-heading {
+    -fx-font-size: 20.0;
+}
+
+.text-value {
+    -fx-font-size: 30.0;
+}
+
+.text-setting-option {
+    -fx-font-size: 12.0;
+}
+
+.temporary-element {
+    -fx-background-color: purple;
+}

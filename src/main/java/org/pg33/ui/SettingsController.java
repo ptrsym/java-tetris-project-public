@@ -23,4 +23,6 @@ public class SettingsController {
         logger.debug("Stage Controller change scene from Settings to: MainMenu");
         stageController.changeSceneTo("MainMenu");
     }
+
+    // TODO: add getters for each setting or method to change/update that need to be updated by them
 }

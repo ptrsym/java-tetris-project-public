@@ -1,72 +1,9 @@
-/* @import url("ColorScheme.css");
+/*
 
-Colours used
-
-Grid Border: #393949ff
-Grid Background:  #18181eff
-
-
-
-
-
-
-
+Override any of the CSS classes from the Defaults.css file here to change the class for the Game Screen
 
 */
 
-
-.grid {
-    -fx-background-color: #18181eff;
-}
-
-.grid-border-colour {
-    -fx-background-color: #393949ff;
-}
-
-.text {
-    -fx-text-fill: pink;
-}
-
-.game-over-text {
-    -fx-text-fill: purple;
-}
-
-.pause-text {
-    -fx-text-fill: darkblue;
-}
-
-.game-over {
-    -fx-background-color:  #55000077;
-}
-
-.pause {
-    -fx-background-color: #00335577;
-}
-
-.I-block {
-    -fx-background-color: blue;
-}
-
-.L-block {
-    -fx-background-color: green;
-}
-
-.J-block {
-    -fx-background-color: orange;
-}
-
-.O-block {
-    -fx-background-color: yellow;
-}
-
-.Z-block {
-    -fx-background-color: purple;
-}
-
-.S-block {
-    -fx-background-color: aqua;
-}
-
-.T-block {
-    -fx-background-color: red;
+.text-value {
+    -fx-text-fill: blue;
 }

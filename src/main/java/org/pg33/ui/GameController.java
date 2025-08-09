@@ -93,6 +93,9 @@ public class GameController extends ConfigurationController
     }
 
     public void quitToMainMenu(ActionEvent actionEvent) {
+        // Unblur game screen and hide pause and game over screen
+        // TODO: trigger clearing everything game related back to new game settings?
+        //  or leave this to be done before starting a new game? Initialise all game settings before starting game?
         logger.debug("Stage Controller change scene from Game to: MainMenu");
         blurGameScreen(false);
         setScreenVisibliity("pause", false);
@@ -101,6 +104,8 @@ public class GameController extends ConfigurationController
     }
 
     public void resumeGame(ActionEvent actionEvent) {
+        // Unblur Game screen and hide pause menu
+        // TODO: trigger game clock to start again
         logger.debug("Resume Game.");
         blurGameScreen(false);
         setScreenVisibliity("pause", false);
@@ -108,18 +113,24 @@ public class GameController extends ConfigurationController
     }
 
     public void restartGame(ActionEvent actionEvent) {
+        // Click button to start a new game of Tetris with the same settings as before
+        // TODO: trigger clearing everything game related back to new game settings
         logger.debug("Restart Game.");
         blurGameScreen(false);
         setScreenVisibliity("gameover", false);
     }
 
     public void pauseGame(ActionEvent actionEvent) {
+        // show the pause menu and blur the game screen behind it
+        // TODO: trigger game clock to stop
         logger.debug("Game Paused");
         blurGameScreen(true);
         setScreenVisibliity("pause", true);
     }
 
     public void gameOver(ActionEvent actionEvent) {
+        // show the game over menu and blur the game screen behind it
+        // TODO: add New Highscore screen on game over screen that allows entering name and OK button to add it
         logger.debug("Game Over!");
         blurGameScreen(true);
         setScreenVisibliity("gameover", true);

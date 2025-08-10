@@ -10,6 +10,10 @@ import javafx.scene.layout.RowConstraints;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import org.pg33.model.Tetromino;
+import org.pg33.util.TetrominoFactory;
+
+
 public class GameController extends ConfigurationController
 {
     static final Logger logger = LoggerFactory.getLogger(GameController.class);

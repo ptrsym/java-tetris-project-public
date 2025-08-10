@@ -8,6 +8,7 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.paint.Color;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -30,6 +31,12 @@ public class GameController extends ConfigurationController
     private int[][] boardState; // 2D array representing the game board state
     private Rectangle[][] visualBlocks;  // visual rectangles for each board position
 
+    @FXML
+    private void initialize() {
+        logger.debug("GameController initialized starting game");
+        initGame();
+    }
+
     //Member Functions
     public void initGame()
     {
@@ -48,7 +55,32 @@ public class GameController extends ConfigurationController
         //TODO: Begin clock
         processTick();
     }
+    private void showTetromino() {
+        // check if theres a grid and a tetromino if either is missing stop and log warning.
+        if (currentTetromino == null || gameGrid == null) {
+            logger.warn("Cannot display Tetromino: currentTetromino or gameGrid is null.");
+            return;
+        }
 
+        // Clear previous visual blocks
+        gameGrid.getChildren().clear();
+
+        // Get the shape and position of the current Tetromino
+        int[][] shape = currentTetromino.getShape();
+        int x = currentTetromino.getX();
+        int y = currentTetromino.getY();
+
+        // Render the Tetromino on the grid idk if this will work honestly??!
+        for (int row = 0; row < shape.length; row++) {              // loops each row of the tromino shape
+            for (int col = 0; col < shape[row].length; col++) {     // loops each column of the tetromino shape
+                if (shape[row][col] != 0) {                         // Non-zero indicates a block / check if block exists
+                    Rectangle block = new Rectangle(30, 30);        // Example block size
+                    block.getStyleClass().add("tetromino-block"); // Add CSS class for styling
+                    gameGrid.add(block, x + col, y + row);          // places block on the game grid
+                }
+            }
+        }
+    }
     public void injectStageController(StageController stageController) {
         this.stageController = stageController;
         logger.debug("Stage Controller Loaded: {}", this.stageController);
@@ -148,31 +180,5 @@ public class GameController extends ConfigurationController
         logger.debug("Game Over!");
         blurGameScreen(true);
         setScreenVisibliity("gameover", true);
-    }
-
-    private void showTetromino() {
-        if (currentTetromino == null || gameGrid == null) {
-            logger.warn("Cannot display Tetromino: currentTetromino or gameGrid is null.");
-            return;
-        }
-
-        // Clear previous visual blocks
-        gameGrid.getChildren().clear();
-
-        // Get the shape and position of the current Tetromino
-        int[][] shape = currentTetromino.getShape();
-        int x = currentTetromino.getX();
-        int y = currentTetromino.getY();
-
-        // Render the Tetromino on the grid idk if this will work honestly??!
-        for (int row = 0; row < shape.length; row++) {
-            for (int col = 0; col < shape[row].length; col++) {
-                if (shape[row][col] != 0) { // Non-zero indicates a block
-                    Rectangle block = new Rectangle(30, 30); // Example block size
-                    block.getStyleClass().add("tetromino-block"); // Add CSS class for styling
-                    gameGrid.add(block, x + col, y + row);
-                }
-            }
-        }
     }
 }

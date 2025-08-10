@@ -69,14 +69,18 @@ public class GameController extends ConfigurationController
         int[][] shape = currentTetromino.getShape();
         int x = currentTetromino.getX();
         int y = currentTetromino.getY();
+        String color = currentTetromino.getColor(); // gets colour from the tetromino class 
+
 
         // Render the Tetromino on the grid idk if this will work honestly??!
         for (int row = 0; row < shape.length; row++) {              // loops each row of the tromino shape
             for (int col = 0; col < shape[row].length; col++) {     // loops each column of the tetromino shape
                 if (shape[row][col] != 0) {                         // Non-zero indicates a block / check if block exists
-                    Rectangle block = new Rectangle(30, 30);        // Example block size
-                    block.getStyleClass().add("tetromino-block"); // Add CSS class for styling
-                    gameGrid.add(block, x + col, y + row);          // places block on the game grid
+                    Rectangle block = new Rectangle();
+                    block.widthProperty().bind(gameGrid.widthProperty().divide(10).subtract(2)); // each block takes up 1/10th of the grid width
+                    block.heightProperty().bind(gameGrid.heightProperty().divide(20).subtract(2)); // each block takes up 1/20th of the grid height
+                    block.setFill(Color.valueOf(color));            // set color 
+                    gameGrid.add(block, x + col, y + row);
                 }
             }
         }

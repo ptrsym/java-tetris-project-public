@@ -3,38 +3,213 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
-
-<AnchorPane prefHeight="750.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.ui.HighScoresController">
-   <children>
-      <Label layoutX="192.0" layoutY="14.0" text="High Scores">
-         <font>
-            <Font size="60.0" />
-         </font>
-      </Label>
-      <Label fx:id="labelHighScoreName0" layoutX="211.0" layoutY="185.0" text="${HighScoresController.labelHighScoreName0}" />
-      <Label fx:id="labelHighScoreName1" layoutX="211.0" layoutY="225.0" text="${HighScoresController.labelHighScoreName1}" />
-      <Label fx:id="labelHighScoreName2" layoutX="211.0" layoutY="265.0" text="${HighScoresController.labelHighScoreName2}" />
-      <Label fx:id="labelHighScoreName3" layoutX="211.0" layoutY="305.0" text="${HighScoresController.labelHighScoreName3}" />
-      <Label fx:id="labelHighScoreName4" layoutX="211.0" layoutY="345.0" text="${HighScoresController.labelHighScoreName4}" />
-      <Label fx:id="labelHighScoreName5" layoutX="211.0" layoutY="385.0" text="${HighScoresController.labelHighScoreName5}" />
-      <Label fx:id="labelHighScoreName6" layoutX="211.0" layoutY="425.0" text="${HighScoresController.labelHighScoreName6}" />
-      <Label fx:id="labelHighScoreName7" layoutX="211.0" layoutY="464.0" text="${HighScoresController.labelHighScoreName7}" />
-      <Label fx:id="labelHighScoreName8" layoutX="211.0" layoutY="505.0" text="${HighScoresController.labelHighScoreName8}" />
-      <Label fx:id="labelHighScoreName9" layoutX="211.0" layoutY="545.0" text="${HighScoresController.labelHighScoreName9}" />
-      <Label fx:id="labelHighScoreScore0" layoutX="350.0" layoutY="185.0" text="${HighScoresController.labelHighScoreScore0}" />
-      <Label fx:id="labelHighScoreScore1" layoutX="350.0" layoutY="225.0" text="${HighScoresController.labelHighScoreScore1}" />
-      <Label fx:id="labelHighScoreScore2" layoutX="350.0" layoutY="265.0" text="${HighScoresController.labelHighScoreScore2}" />
-      <Label fx:id="labelHighScoreScore3" layoutX="350.0" layoutY="305.0" text="${HighScoresController.labelHighScoreScore3}" />
-      <Label fx:id="labelHighScoreScore4" layoutX="350.0" layoutY="345.0" text="${HighScoresController.labelHighScoreScore4}" />
-      <Label fx:id="labelHighScoreScore5" layoutX="350.0" layoutY="385.0" text="${HighScoresController.labelHighScoreScore5}" />
-      <Label fx:id="labelHighScoreScore6" layoutX="350.0" layoutY="425.0" text="${HighScoresController.labelHighScoreScore6}" />
-      <Label fx:id="labelHighScoreScore7" layoutX="350.0" layoutY="464.0" text="${HighScoresController.labelHighScoreScore7}" />
-      <Label fx:id="labelHighScoreScore8" layoutX="350.0" layoutY="505.0" text="${HighScoresController.labelHighScoreScore8}" />
-      <Label fx:id="labelHighScoreScore9" layoutX="350.0" layoutY="545.0" text="${HighScoresController.labelHighScoreScore9}" />
-      <Button fx:id="buttonBack" layoutX="324.0" layoutY="668.0" mnemonicParsing="false" onAction="#backToMainMenu" text="Back" />
-      <Button layoutX="491.0" layoutY="668.0" mnemonicParsing="false" onAction="#testNewHighScore" text="Test Add New High Score" />
-      <TextField fx:id="newName" layoutX="493.0" layoutY="596.0" promptText="Enter Name" />
-      <TextField fx:id="newScore" layoutX="493.0" layoutY="628.0" promptText="Enter Score" />
-      <Button layoutX="125.0" layoutY="668.0" mnemonicParsing="false" onAction="#saveHighScores" text="Save High Scores" />
-   </children>
-</AnchorPane>
+<?import java.net.URL?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1" prefHeight="881.0" prefWidth="743.0" styleClass="background"
+           xmlns="http://javafx.com/javafx/17.0.12" fx:controller="org.pg33.ui.HighScoresController">
+    <children>
+        <GridPane>
+            <columnConstraints>
+                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0"/>
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="10.0" percentHeight="20.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                <RowConstraints minHeight="10.0" percentHeight="15.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+            </rowConstraints>
+            <children>
+                <Label styleClass="text-title" stylesheets="@../../css/Defaults.css" text="High Scores">
+                    <font>
+                        <Font size="60.0"/>
+                    </font>
+                </Label>
+                <GridPane GridPane.rowIndex="1">
+                    <columnConstraints>
+                        <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0"/>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="10.0" prefWidth="100.0"/>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0"/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                    </rowConstraints>
+                    <children>
+                        <Label fx:id="labelHighScoreScore9" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreScore9}" GridPane.columnIndex="2"
+                               GridPane.rowIndex="10">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreScore8" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreScore8}" GridPane.columnIndex="2"
+                               GridPane.rowIndex="9">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreScore7" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreScore7}" GridPane.columnIndex="2"
+                               GridPane.rowIndex="8">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreScore6" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreScore6}" GridPane.columnIndex="2"
+                               GridPane.rowIndex="7">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreScore5" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreScore5}" GridPane.columnIndex="2"
+                               GridPane.rowIndex="6">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreScore4" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreScore4}" GridPane.columnIndex="2"
+                               GridPane.rowIndex="5">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreScore3" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreScore3}" GridPane.columnIndex="2"
+                               GridPane.rowIndex="4">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreScore2" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreScore2}" GridPane.columnIndex="2"
+                               GridPane.rowIndex="3">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreScore1" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreScore1}" GridPane.columnIndex="2"
+                               GridPane.rowIndex="2">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreScore0" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreScore0}" GridPane.columnIndex="2"
+                               GridPane.rowIndex="1">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreName9" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreName9}" GridPane.rowIndex="10">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreName8" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreName8}" GridPane.rowIndex="9">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreName7" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreName7}" GridPane.rowIndex="8">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreName6" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreName6}" GridPane.rowIndex="7">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreName5" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreName5}" GridPane.rowIndex="6">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreName4" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreName4}" GridPane.rowIndex="5">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreName3" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreName3}" GridPane.rowIndex="4">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreName2" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreName2}" GridPane.rowIndex="3">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreName1" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreName1}" GridPane.rowIndex="2">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="labelHighScoreName0" styleClass="text-value"
+                               text="${HighScoresController.labelHighScoreName0}" GridPane.rowIndex="1">
+                            <font>
+                                <Font size="20.0"/>
+                            </font>
+                        </Label>
+                    </children>
+                </GridPane>
+                <GridPane alignment="CENTER" GridPane.rowIndex="2">
+                    <columnConstraints>
+                        <ColumnConstraints halignment="CENTER" hgrow="NEVER" minWidth="10.0" prefWidth="100.0"/>
+                        <ColumnConstraints halignment="CENTER" hgrow="NEVER" minWidth="10.0" prefWidth="100.0"/>
+                        <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" percentWidth="60.0"
+                                           prefWidth="100.0"/>
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                    </rowConstraints>
+                    <children>
+                        <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="30.0"
+                              styleClass="temporary-element" GridPane.columnIndex="2">
+                            <children>
+                                <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="5.0"
+                                      HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <TextField fx:id="newName" promptText="Enter Name"/>
+                                        <TextField fx:id="newScore" promptText="Enter Score"/>
+                                    </children>
+                                </VBox>
+                                <Button mnemonicParsing="false" onAction="#testNewHighScore"
+                                        text="Test Add New High Score"/>
+                            </children>
+                        </HBox>
+                        <Button mnemonicParsing="false" onAction="#saveHighScores" text="Save High Scores"/>
+                        <Button fx:id="buttonBack" mnemonicParsing="false" onAction="#backToMainMenu" text="Back"
+                                GridPane.columnIndex="1"/>
+                    </children>
+                </GridPane>
+            </children>
+        </GridPane>
+    </children>
+    <stylesheets>
+        <URL value="@../../css/Defaults.css"/>
+        <URL value="@../../css/HighScores.css"/>
+    </stylesheets>
+</StackPane>

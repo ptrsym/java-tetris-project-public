@@ -1,6 +1,7 @@
 package org.pg33;
 
 import javafx.application.Application;
+import javafx.beans.binding.DoubleBinding;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.apache.commons.io.IOUtils;
@@ -15,6 +16,8 @@ import java.util.Objects;
 
 public class Tetris extends Application {
     static final Logger logger = LoggerFactory.getLogger(Tetris.class);
+
+    private static final double ASPECT_RATIO = 743.0 / 881.0; // closest aspect ratio to game screen
 
     public static void main(String[] args) {
         launch(args);
@@ -37,8 +40,22 @@ public class Tetris extends Application {
         stageController.loadScreens();     // Load all screens
 
         // Create scene with StackPane root
-        Scene scene = new Scene(stageController.getRoot(), 700, 750);
+        Scene scene = new Scene(stageController.getRoot(), 743, 881);
         primaryStage.setScene(scene);
+        primaryStage.setMinWidth(743);
+        primaryStage.setMinHeight(881);
+
+        // Maintain aspect Ratio
+        // Listener to adjust height from width changes
+        primaryStage.widthProperty().addListener((observable, oldWidth, newWidth) -> {
+            double newHeight = newWidth.doubleValue() / ASPECT_RATIO;
+            primaryStage.setHeight(newHeight);
+        });
+        // Listener to adjust width from height changes
+        primaryStage.heightProperty().addListener((observable, oldHeight, newHeight) -> {
+            double newWidth = newHeight.doubleValue() * ASPECT_RATIO;
+            primaryStage.setWidth(newWidth);
+        });
 
         // Start with loading screen
         stageController.changeSceneTo("Loading");

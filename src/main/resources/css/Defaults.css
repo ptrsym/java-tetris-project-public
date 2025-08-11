@@ -28,32 +28,42 @@ Button {
 }
 
 .I-block {
-    -fx-background-color: blue;
+    -fx-background-color: cyan;
+    -fx-background-insets: 1;
+}
+
+.T-block {
+    -fx-background-color: purple;
+    -fx-background-insets: 1;
+}
+
+.S-block {
+    -fx-background-color: green;
+    -fx-background-insets: 1;
+}
+
+.Z-block {
+    -fx-background-color: red;
+    -fx-background-insets: 1;
 }
 
 .L-block {
-    -fx-background-color: green;
+    -fx-background-color: blue;
+    -fx-background-insets: 1;
 }
 
 .J-block {
     -fx-background-color: orange;
+    -fx-background-insets: 1;
 }
 
 .O-block {
     -fx-background-color: yellow;
+    -fx-background-insets: 1;
 }
 
-.Z-block {
-    -fx-background-color: purple;
-}
 
-.S-block {
-    -fx-background-color: aqua;
-}
 
-.T-block {
-    -fx-background-color: red;
-}
 
 .text-title {
     -fx-font-size: 60.0;

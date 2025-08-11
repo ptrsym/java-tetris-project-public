@@ -4,17 +4,16 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.effect.BoxBlur;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.RowConstraints;
-import javafx.scene.shape.Rectangle;
-import javafx.scene.paint.Color;
+import javafx.scene.layout.*;
 
+import org.pg33.model.Settings;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import org.pg33.model.Tetromino;
 import org.pg33.util.TetrominoFactory;
+
+import static javafx.scene.layout.Priority.ALWAYS;
 
 
 public class GameController extends ConfigurationController
@@ -22,19 +21,22 @@ public class GameController extends ConfigurationController
     static final Logger logger = LoggerFactory.getLogger(GameController.class);
     private StageController stageController;
 
-    //FXML access to scene components
+    // Settings are saved to the settings instance in settings controller and can be accessed using getters
+    private final Settings settings = Settings.getInstance();
+
     @FXML private GridPane gameGrid;
+
+    //FXML access to scene components
+    @FXML private StackPane gameGridFrame;
 
     //Member Variables / fields
     private Tetromino currentTetromino; // Currently falling piece
     private Tetromino nextTetromino; // next piece to spawn
-    private int[][] boardState; // 2D array representing the game board state
-    private Rectangle[][] visualBlocks;  // visual rectangles for each board position
 
     @FXML
     private void initialize() {
         logger.debug("GameController initialized starting game");
-        initGame();
+        initGame(); //
     }
 
     //Member Functions
@@ -42,49 +44,45 @@ public class GameController extends ConfigurationController
     {
         //Config game
         reconfigureGridPane();
-        //Initialize board state 
-        boardState = new int[20][10]; // 20 rows, 10 columns
-
-        //Spawn first block
-        currentTetromino = TetrominoFactory.createRandomTetromino();
 
         //Show current tetromino on screen
         showTetromino();
-        
+
         //TODO: Spawn preview block
         //TODO: Begin clock
         processTick();
     }
+
     private void showTetromino() {
+        //Spawn first block
+        currentTetromino = TetrominoFactory.createRandomTetromino();
+
         // check if theres a grid and a tetromino if either is missing stop and log warning.
         if (currentTetromino == null || gameGrid == null) {
             logger.warn("Cannot display Tetromino: currentTetromino or gameGrid is null.");
             return;
         }
 
-        // Clear previous visual blocks
-        gameGrid.getChildren().clear();
-
         // Get the shape and position of the current Tetromino
         int[][] shape = currentTetromino.getShape();
         int x = currentTetromino.getX();
         int y = currentTetromino.getY();
-        String color = currentTetromino.getColor(); // gets colour from the tetromino class 
+        String shapeName = currentTetromino.getShapeName(); // gets colour from the tetromino class
 
 
         // Render the Tetromino on the grid idk if this will work honestly??!
         for (int row = 0; row < shape.length; row++) {              // loops each row of the tromino shape
             for (int col = 0; col < shape[row].length; col++) {     // loops each column of the tetromino shape
                 if (shape[row][col] != 0) {                         // Non-zero indicates a block / check if block exists
-                    Rectangle block = new Rectangle();
-                    block.widthProperty().bind(gameGrid.widthProperty().divide(10).subtract(2)); // each block takes up 1/10th of the grid width
-                    block.heightProperty().bind(gameGrid.heightProperty().divide(20).subtract(2)); // each block takes up 1/20th of the grid height
-                    block.setFill(Color.valueOf(color));            // set color 
+                    Pane block = new Pane();
+                    block.getStyleClass().add(shapeName);
                     gameGrid.add(block, x + col, y + row);
                 }
             }
         }
+        gameGrid.setGridLinesVisible(true);
     }
+
     public void injectStageController(StageController stageController) {
         this.stageController = stageController;
         logger.debug("Stage Controller Loaded: {}", this.stageController);
@@ -92,27 +90,33 @@ public class GameController extends ConfigurationController
 
     public void reconfigureGridPane()
     {
-        //Begin reconfigure of rows/cols by clearing old
-        gameGrid.getColumnConstraints().clear();
-        gameGrid.getRowConstraints().clear();
+        //Begin reconfigure game grid, remove old grid and add required number of rows/cols
+        gameGridFrame.getChildren().clear();                // Removes existing game gameGrid
+        this.gameGrid = new GridPane();                     // Creates new gameGrid
+        gameGrid.getStyleClass().add("grid-background");    // Add CSS class to style grid
+        gameGrid.setGridLinesVisible(true);                 // Show grid lines
 
         //Init new rows/cols
-        int numCols =  10;   //config.getWidth();    TODO: Have configurationController object initialised in main for access here
-        int numRows =  20;   //config.getHeight();   TODO: Have configurationController object initialised in main for access here
+        int numCols = settings.getFieldSize();
+        int numRows =  numCols * 2; // Height always double width TODO: separate options for height and width?
 
-        //Apply new grid config
+        //Apply new grid rows and cols config
         for (int i = 0; i < numCols; i++)
         {
             ColumnConstraints col = new ColumnConstraints();
             col.setPercentWidth(100.0 / numCols);
+            col.setHgrow(ALWAYS);
             gameGrid.getColumnConstraints().add(col);
         }
         for (int i = 0; i < numRows; i++)
         {
             RowConstraints row = new RowConstraints();
             row.setPercentHeight(100.0 / numRows);
+            row.setVgrow(ALWAYS);
             gameGrid.getRowConstraints().add(row);
         }
+
+        gameGridFrame.getChildren().add(gameGrid); // Add new grid to screen inside the gameGridFrame StackPane
     }
 
     public void processTick()
@@ -137,7 +141,7 @@ public class GameController extends ConfigurationController
 
     private void setScreenVisibliity(String screen, Boolean mode) {
         // fx:id of screen pane need to follow "{nameofscreenlowercase}Screen"
-        // E.G. pauseScreen
+        // E.G. pauseScreen=pause, gameoverScreen=gameover, newhighscoreScreen=newhighscore
         String lookup = "#" + screen + "Screen";
         stageController.getScene().lookup(lookup).setVisible(mode);
     }
@@ -184,5 +188,10 @@ public class GameController extends ConfigurationController
         logger.debug("Game Over!");
         blurGameScreen(true);
         setScreenVisibliity("gameover", true);
+    }
+
+    public void newBlock(ActionEvent actionEvent) {
+        logger.debug("Clicked New Block Button");
+        showTetromino();
     }
 }

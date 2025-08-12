@@ -1,0 +1,40 @@
+package org.pg33.model;
+
+public class Settings {
+    private static final Settings instance = new Settings();
+    private Boolean aiPlayEnabled;
+    private Boolean extendedPlayEnabled;
+    private Boolean musicEnabled;
+    private Boolean soundFXEnabled;
+    private Integer fieldSize;
+    private Integer level;
+    private Integer musicVolume;
+    private Integer soundFXVolume;
+
+    private Settings() {
+    }
+
+    public static Settings getInstance() {
+        return instance;
+    }
+
+    // Member Functions: Getters
+    public Boolean getAiPlayEnabled() { return aiPlayEnabled; }
+    public Boolean getExtendedPlayEnabled() { return extendedPlayEnabled; }
+    public Boolean getMusicEnabled() { return musicEnabled; }
+    public Boolean getSoundFXEnabled() { return soundFXEnabled; }
+    public Integer getFieldSize() { return fieldSize; }
+    public Integer getLevel() { return level; }
+    public Integer getMusicVolume() { return musicVolume; }
+    public Integer getSoundFXVolume() { return soundFXVolume; }
+
+    // Member Functions: Setters
+    public void setAiPlayEnabled(Boolean status) { this.aiPlayEnabled = status; }
+    public void setExtendedPlayEnabled(Boolean status) { this.extendedPlayEnabled = status; }
+    public void setMusicEnabled(Boolean status) { this.musicEnabled = status; }
+    public void setSoundFXEnabled(Boolean status) { this.soundFXEnabled = status; }
+    public void setFieldSize(Integer fieldSize) { this.fieldSize = fieldSize; }
+    public void setLevel(Integer level) { this.level = level; }
+    public void setMusicVolume(Integer volume) { this.musicVolume = volume; }
+    public void setSoundFXVolume(Integer volume) { this.soundFXVolume = volume; }
+}

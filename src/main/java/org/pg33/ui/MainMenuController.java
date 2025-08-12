@@ -2,7 +2,6 @@ package org.pg33.ui;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
-import javafx.scene.Scene;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -11,8 +10,6 @@ public class MainMenuController {
 
     private StageController stageController;
 
-    public Scene sceneMainMenu;
-
     public void injectStageController(StageController stageController) {
         this.stageController = stageController;
         logger.debug("Stage Controller Loaded: {}", this.stageController);
@@ -20,6 +17,7 @@ public class MainMenuController {
     public void playGame(ActionEvent actionEvent) {
         logger.debug("Stage Controller change scene from MainMenu to: Game");
         this.stageController.changeSceneTo("Game");
+        this.stageController.gameController.initGame();
     }
 
     public void changeToSettings(ActionEvent actionEvent) {

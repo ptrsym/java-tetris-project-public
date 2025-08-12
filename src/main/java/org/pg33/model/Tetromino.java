@@ -7,14 +7,14 @@ public class Tetromino {
     private int[][] shape; // 2D array for the shape
     private int x;          // x position on the game board (left-right)
     private int y;          // y position on the game board (top-bottom)
-    private String color;   // color of the Tetris piece
+    private String shapeName;   // shapeName of the Tetris piece
 
     // contructor runs when a tetromino is created
-    public Tetromino(int[][] shape, int x, int y, String color) {
+    public Tetromino(int[][] shape, int x, int y, String shapeName) {
         this.shape = shape;
         this.x = x;
         this.y = y;
-        this.color = color;
+        this.shapeName = shapeName;
     }
     // getters for each of the fields let the other parts of the code to read values
     public int[][] getShape() {
@@ -29,8 +29,8 @@ public class Tetromino {
         return y;
     }
 
-    public String getColor() {
-        return color;
+    public String getShapeName() {
+        return shapeName;
     }
     // setters for each of the fields let the other parts of the code to change values
     public void setX(int x) {

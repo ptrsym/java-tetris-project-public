@@ -1,49 +1,82 @@
 package org.pg33.util;
 
 import javafx.animation.AnimationTimer;
+import org.pg33.model.Tetromino;
+import org.pg33.ui.GameController;
 
 public class GameLoop extends AnimationTimer {
-    private long StartTime = -1;
-    private long lastActionTime = -1;
-    private double currentInterval = 2.0;
-    private int difficulty = 1;
+    private long ticks = 0;
+    private long lastTick = 0;
+    private int level = 1;
+    private double interval = 120;
+    private double dropStep = 12;
+    private int rampRate = 1800;
+    private boolean paused = true;
+    private GameController game;
+
+    public GameLoop(GameController game) {
+        this.game = game;
+    }
 
     @Override
     public void handle(long now) {
-        if (StartTime == -1) {
-            StartTime = now;
-            lastActionTime = now;
+        if (!paused) {
+            ticks++;
         }
 
-        double elapsedTime = (now - StartTime) / 1_000_000_000.0;
-        double timeSinceLastAction = (now - lastActionTime) / 1_000_000_000.0;
-        double intervalDrop = 0.2;
+        int steps = (int) (ticks / rampRate);
+        double newInterval = 120 - steps * dropStep;
 
-        int dropPeriod = switch (difficulty) {
-            case 3 -> 10;
-            case 2 -> 20;
-            case 1 -> 30;
-            default -> 31;
-        };
-
-        int drops = (int) (elapsedTime / dropPeriod);
-        double newInterval = 2.0 - drops * intervalDrop;
-
-        if (newInterval < 0.3) {
-            newInterval = 0.3;
+        // Clamp to minimum interval
+        if (newInterval < 18) {
+            newInterval = 18;
         }
 
-        currentInterval = newInterval;
+        interval = newInterval;
 
-        // Perform action if enough time has passed
-        if (timeSinceLastAction >= currentInterval) {
-            lastActionTime = now;
-            //block.move() ();
+        // Perform action if enough ticks have passed
+        if ((ticks - lastTick) >= interval) {
+            lastTick = ticks;
+            drop();
         }
-
     }
 
-    public void setDifficulty(int level) {
-        this.difficulty = level;
+    private void drop() {
+        System.out.println("move " + ticks);
+        Tetromino piece = game.getCurrentTetromino();
+        piece.moveDown();
+        game.showTetromino();
+        System.out.println("Current drop interval: " + interval);
+    }
+
+    public void setLevel(int lvl) {
+        this.level = lvl;
+        rampRate = switch (level) {
+            case 1 -> 1800;
+            case 2 -> 1620;
+            case 3 -> 1440;
+            case 4 -> 1260;
+            case 5 -> 1080;
+            case 6 -> 900;
+            case 7 -> 720;
+            case 8 -> 540;
+            case 9 -> 360;
+            case 10 -> 180;
+            default -> 1860;
+        };
+    }
+
+    public void reset() {
+        ticks = 0;
+        lastTick = 0;
+        interval = 120;
+    }
+
+    public void pause() {
+        paused = true;
+    }
+
+    public void resume() {
+        paused = false;
     }
 }

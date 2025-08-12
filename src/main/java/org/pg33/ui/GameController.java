@@ -3,6 +3,7 @@ package org.pg33.ui;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.TextField;
 import javafx.scene.effect.BoxBlur;
 import javafx.scene.layout.*;
 import org.pg33.model.Settings;
@@ -19,11 +20,13 @@ import static javafx.scene.layout.Priority.ALWAYS;
 public class GameController extends ConfigurationController
 {
     static final Logger logger = LoggerFactory.getLogger(GameController.class);
+    //    public StackPane startScreen;
     private StageController stageController;
 
     // Settings are saved to the settings instance in settings controller and can be accessed using getters
     private final Settings settings = Settings.getInstance();
 
+    @FXML public TextField enterNameField;
     @FXML private GridPane gameGrid;
 
     //FXML access to scene components
@@ -33,7 +36,6 @@ public class GameController extends ConfigurationController
     private Tetromino currentTetromino; // Currently falling piece
     private Tetromino nextTetromino; // next piece to spawn
     private int[][] boardState; // 2D array representing the game board state
-    private Rectangle[][] visualBlocks;  // visual rectangles for each board position
     private GameLoop gameLoop;
     public Tetromino getCurrentTetromino() {
         return currentTetromino;
@@ -51,6 +53,9 @@ public class GameController extends ConfigurationController
         //Config game
         reconfigureGridPane();
 
+        //Spawn first block
+        currentTetromino = TetrominoFactory.createRandomTetromino();
+
         //Show current tetromino on screen
         showTetromino();
 
@@ -60,11 +65,8 @@ public class GameController extends ConfigurationController
     }
 
 
-    private void showTetromino() {
-        //Spawn first block
-        currentTetromino = TetrominoFactory.createRandomTetromino();
-        
     public void showTetromino() {
+
         // check if theres a grid and a tetromino if either is missing stop and log warning.
         if (currentTetromino == null || gameGrid == null) {
             logger.warn("Cannot display Tetromino: currentTetromino or gameGrid is null.");
@@ -144,6 +146,7 @@ public class GameController extends ConfigurationController
                 case UP -> rotate();
             }
         });
+        setScreenVisibliity("start", false);
     }
 
     //Member FXML onAction Functions
@@ -178,6 +181,8 @@ public class GameController extends ConfigurationController
         blurGameScreen(false);
         setScreenVisibliity("pause", false);
         setScreenVisibliity("gameover", false);
+        setScreenVisibliity("start", true);
+        enterNameField.setText(null);
         gameLoop.reset();
         gameLoop.stop();
         stageController.changeSceneTo("MainMenu");
@@ -197,8 +202,13 @@ public class GameController extends ConfigurationController
         logger.debug("Restart Game.");
         blurGameScreen(false);
         gameLoop.reset();
+        gameLoop.stop();
         setScreenVisibliity("gameover", false);
+        setScreenVisibliity("start", true);
+//        enterNameField.setText(null);
+        initGame();
     }
+
 
     public void pauseGame(ActionEvent actionEvent) {
         // show the pause menu and blur the game screen behind it

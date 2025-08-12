@@ -52,6 +52,19 @@ public class Tetromino {
         this.x = this.x + 1;     // Move the piece right by 1 column
     }
 
+    public void rotateClockwise()
+    {
+        int rows = shape.length;
+        int cols = shape[0].length;
+        int[][] rotated = new int[cols][rows];
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                rotated[j][rows - 1 - i] = shape[i][j];
+            }
+        }
+        shape = rotated;
+    }
+
 }
 
 

@@ -10,6 +10,7 @@ import javafx.scene.layout.RowConstraints;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.paint.Color;
 
+import org.pg33.util.GameLoop;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -30,6 +31,10 @@ public class GameController extends ConfigurationController
     private Tetromino nextTetromino; // next piece to spawn
     private int[][] boardState; // 2D array representing the game board state
     private Rectangle[][] visualBlocks;  // visual rectangles for each board position
+    private GameLoop gameLoop;
+    public Tetromino getCurrentTetromino() {
+        return currentTetromino;
+    }
 
     @FXML
     private void initialize() {
@@ -50,12 +55,12 @@ public class GameController extends ConfigurationController
 
         //Show current tetromino on screen
         showTetromino();
-        
+
+        gameLoop = new GameLoop(this);
         //TODO: Spawn preview block
-        //TODO: Begin clock
         processTick();
     }
-    private void showTetromino() {
+    public void showTetromino() {
         // check if theres a grid and a tetromino if either is missing stop and log warning.
         if (currentTetromino == null || gameGrid == null) {
             logger.warn("Cannot display Tetromino: currentTetromino or gameGrid is null.");
@@ -117,7 +122,21 @@ public class GameController extends ConfigurationController
 
     public void processTick()
     {
-        //TODO: Add gameState processing
+        gameLoop.start();
+    }
+
+    public void startGame() {
+        gameLoop.start();
+        gameLoop.resume();
+
+        stageController.getScene().setOnKeyPressed(event -> {
+            switch (event.getCode()) {
+                case LEFT -> moveLeft();
+                case RIGHT -> moveRight();
+                case DOWN -> moveDown();
+                case UP -> rotate();
+            }
+        });
     }
 
     //Member FXML onAction Functions
@@ -130,8 +149,10 @@ public class GameController extends ConfigurationController
     private void blurGameScreen(Boolean mode) {
         if (mode) {
             stageController.getScene().lookup("#gameScreen").setEffect(new BoxBlur());
+            gameLoop.pause();
         } else {
             stageController.getScene().lookup("#gameScreen").setEffect(null);
+            gameLoop.resume();
         }
     }
 
@@ -150,12 +171,13 @@ public class GameController extends ConfigurationController
         blurGameScreen(false);
         setScreenVisibliity("pause", false);
         setScreenVisibliity("gameover", false);
+        gameLoop.reset();
+        gameLoop.stop();
         stageController.changeSceneTo("MainMenu");
     }
 
     public void resumeGame(ActionEvent actionEvent) {
         // Unblur Game screen and hide pause menu
-        // TODO: trigger game clock to start again
         logger.debug("Resume Game.");
         blurGameScreen(false);
         setScreenVisibliity("pause", false);
@@ -167,6 +189,7 @@ public class GameController extends ConfigurationController
         // TODO: trigger clearing everything game related back to new game settings
         logger.debug("Restart Game.");
         blurGameScreen(false);
+        gameLoop.reset();
         setScreenVisibliity("gameover", false);
     }
 
@@ -185,4 +208,27 @@ public class GameController extends ConfigurationController
         blurGameScreen(true);
         setScreenVisibliity("gameover", true);
     }
+
+    private void moveLeft() {
+        currentTetromino.moveLeft();
+        showTetromino();
+    }
+
+    private void moveRight() {
+        currentTetromino.moveRight();
+        showTetromino();
+    }
+
+    private void moveDown() {
+        currentTetromino.moveDown();
+        showTetromino();
+    }
+
+    private void rotate() {
+        currentTetromino.rotateClockwise();
+        showTetromino();
+    }
+
+
+
 }

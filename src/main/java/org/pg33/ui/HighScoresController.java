@@ -25,8 +25,8 @@ public class HighScoresController extends HighScores implements Initializable {
     static final Logger logger = LoggerFactory.getLogger(HighScoresController.class);
 
     /*
-        StringProperties are used to update the Labels Text value after the App has started
-        These Properties are bound to the Label Elements on Initialization
+        StringProperty classes are used to update the Labels Text value after the App has started, otherwise they can't be updated
+        These StringProperty Properties are bound to the Label Elements on Initialization
      */
     private final StringProperty textHighScoreName0 = new SimpleStringProperty(this, "textHighScoreName0", "Name0");
     private final StringProperty textHighScoreName1 = new SimpleStringProperty(this, "textHighScoreName1", "Name1");
@@ -143,7 +143,8 @@ public class HighScoresController extends HighScores implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         /*
             Create bindings between the labels for High Score Names and Scores to be able to update them
-            when new High Scores are added
+            when new High Scores are added.
+            The text for the Label elements are bound to the text function matching their name
         */
         labelHighScoreName0.textProperty().bind(textHighScoreName0);
         labelHighScoreName1.textProperty().bind(textHighScoreName1);
@@ -169,7 +170,7 @@ public class HighScoresController extends HighScores implements Initializable {
         updateHighScores();
     }
 
-    // StringProperties getters and setters for High Score Name and Score Labels
+    // Member Functions for binding label text to the value of the StringProperty of the same name
     public StringProperty textHighScoreName0Property() {
         return textHighScoreName0;
     }
@@ -250,6 +251,8 @@ public class HighScoresController extends HighScores implements Initializable {
         return textHighScoreScore9;
     }
 
+
+    // StringProperties getters and setters for High Score Name and Score Labels
     public String getTextHighScoreName0() {
         return textHighScoreName0.getValue();
     }
@@ -410,9 +413,10 @@ public class HighScoresController extends HighScores implements Initializable {
         textHighScoreScore9Property().setValue(value);
     }
 
+
     public void testNewHighScore(ActionEvent actionEvent) {
         /*
-            For testing adding a new high score from the High Scores screen
+            For testing adding a new high score from the High Scores screen button
             //TODO: Remove after adding New High Score is implemented in GameOver Screen
          */
         String name = newName.getText();

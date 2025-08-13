@@ -4,6 +4,8 @@ import javafx.animation.AnimationTimer;
 import org.pg33.model.Tetromino;
 import org.pg33.ui.GameController;
 
+import java.util.List;
+
 public class GameLoop extends AnimationTimer {
     private long ticks = 0;
     private long lastTick = 0;
@@ -43,9 +45,7 @@ public class GameLoop extends AnimationTimer {
 
     private void drop() {
         System.out.println("move " + ticks);
-        Tetromino piece = game.getCurrentTetromino();
-        piece.moveDown();
-        game.showTetromino();
+        game.updateActiveTetrominoOnGrid("down");
         System.out.println("Current drop interval: " + interval);
     }
 
@@ -79,4 +79,6 @@ public class GameLoop extends AnimationTimer {
     public void resume() {
         paused = false;
     }
+
+    public boolean getPaused() { return paused; }
 }

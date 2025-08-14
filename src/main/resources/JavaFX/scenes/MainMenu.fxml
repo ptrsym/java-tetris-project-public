@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import java.net.URL?>
 <StackPane xmlns:fx="http://javafx.com/fxml/1" prefHeight="881.0" prefWidth="743.0" styleClass="background"
-           xmlns="http://javafx.com/javafx/17.0.12" fx:controller="org.pg33.ui.MainMenuController">
+           xmlns="http://javafx.com/javafx/21.0.8" fx:controller="org.pg33.ui.MainMenuController">
     <children>
         <GridPane alignment="CENTER" StackPane.alignment="CENTER">
             <columnConstraints>

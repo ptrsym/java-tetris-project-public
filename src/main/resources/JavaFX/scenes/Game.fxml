@@ -384,7 +384,7 @@
                                 <VBox alignment="CENTER" minHeight="0.0" minWidth="0.0" GridPane.rowIndex="3">
                                     <children>
                                         <Label focusTraversable="false" styleClass="text-heading" text="Level" />
-                                        <Label focusTraversable="false" styleClass="text-value" text="1" />
+                                        <Label fx:id="currentLevel" focusTraversable="false" styleClass="text-value" text="1" />
                                     </children>
                                 </VBox>
                                 <VBox alignment="CENTER" minHeight="0.0" minWidth="0.0" GridPane.rowIndex="4">

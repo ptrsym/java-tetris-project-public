@@ -34,6 +34,8 @@ public class GameController extends ConfigurationController {
     @FXML
     private Label scoreLabel;
     @FXML
+    private Label currentLevel;
+    @FXML
     private StackPane gameGridFrame; // StackPane that contains the Main Game Grid
     @FXML
     private GridPane gameGrid; // Main Game Grid, the Active block can be manipulated here
@@ -351,11 +353,13 @@ public class GameController extends ConfigurationController {
 //        showTetromino();
     }
 
-    public void score(long ticks, int level, int rampRate){
-        long points = (ticks * level) + rampRate / 100;
+    public void score(long ticks, int rampRate, double inter){
+        int clevel = (int) ((120 - inter) / 10 + 1);
+        long points = (ticks * clevel) + rampRate / 100;
         score += points;
-        System.out.println(score+ " " + ticks + " " + level + " " + rampRate);
+        System.out.println(score+ " " + ticks + " " + clevel + " " + rampRate);
         scoreLabel.setText(String.valueOf(score));
+        currentLevel.setText(String.valueOf(clevel));
     }
 
 

@@ -9,11 +9,10 @@ public class GameLoop extends AnimationTimer {
     private long lastTick = 0;
     private int level;
     private double interval = 120;
-    private double dropStep = 12;
+    private double dropStep = 10;
     private int rampRate = 1800;
     private boolean paused = true;
     private GameController game;
-    private int score = 0;
 
     public GameLoop(GameController game) {
         this.game = game;
@@ -31,8 +30,8 @@ public class GameLoop extends AnimationTimer {
         double newInterval = 120 - steps * dropStep;
 
         // Clamp to minimum interval
-        if (newInterval < 9) {
-            newInterval = 9;
+        if (newInterval < 10) {
+            newInterval = 10;
         }
 
         interval = newInterval;
@@ -49,8 +48,8 @@ public class GameLoop extends AnimationTimer {
         game.updateActiveTetrominoOnGrid("down");
         System.out.println("Current drop interval: " + interval + " " + level +  " " + rampRate);
         game.score(ticks,
-                level,
-                rampRate);
+                rampRate,
+                interval);
     }
 
     public void setLevel() {

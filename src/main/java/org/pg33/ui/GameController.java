@@ -184,7 +184,7 @@ public class GameController extends ConfigurationController {
         gameLoop.start();
     }
 
-    private boolean checkCollision(int x, int y, int[][] shape) {
+    public boolean checkCollision(int x, int y, int[][] shape) {
         for (int row = 0; row < shape.length; row++) {          // Loop through each row of the tetromino shape
             for (int col = 0; col < shape[row].length; col++) { // Loop through each column
                 if (shape[row][col] != 0) {                     // Non-zero indicates a block
@@ -197,7 +197,11 @@ public class GameController extends ConfigurationController {
                     }
                     for (Node node : gameGrid.getChildren()) {              // Loop through all nodes in the game grid   
                         Integer nodeRow = GridPane.getRowIndex(node);       // get the row of the existing blocks on the grid
-                        Integer nodeCol = GridPane.getColumnIndex(node);    // get the column of the existing blocks on the grid
+                        Integer nodeCol = GridPane.getColumnIndex(node);
+
+                        if (getActiveTetromino().getShapePanes().contains(node)) {
+                            continue; // Skip this node - it's part of the current piece
+                        }
                         if (nodeRow != null && nodeRow == gridY && nodeCol != null && nodeCol == gridX) { // checks if the calculated position collides with an existing block
                             return true; // Collision with existing block
                         }
@@ -370,9 +374,16 @@ public class GameController extends ConfigurationController {
     }
 
     private void moveDown() {
-        updateActiveTetrominoOnGrid("down");
+        Tetromino active = getActiveTetromino();
+        if (!checkCollision(active.getX(), active.getY() + 1, active.getShape())) {
+            // No collision - safe to move down
+            active.moveDown();
+            updateActiveTetrominoOnGrid("down");
+        } else {
+            // Collision detected - piece can't move down anymore, spawn new piece
+            newActiveTetromino();
+        }
     }
-
     private void rotate() {
         getActiveTetromino().rotateClockwise();
 //        showTetromino();

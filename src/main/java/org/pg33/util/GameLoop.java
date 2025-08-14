@@ -13,6 +13,7 @@ public class GameLoop extends AnimationTimer {
     private int rampRate = 1800;
     private boolean paused = true;
     private GameController game;
+    private int score = 0;
 
     public GameLoop(GameController game) {
         this.game = game;
@@ -47,6 +48,9 @@ public class GameLoop extends AnimationTimer {
         System.out.println("move " + ticks);
         game.updateActiveTetrominoOnGrid("down");
         System.out.println("Current drop interval: " + interval + " " + level +  " " + rampRate);
+        game.score(ticks,
+                level,
+                rampRate);
     }
 
     public void setLevel() {

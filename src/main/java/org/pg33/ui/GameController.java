@@ -4,6 +4,7 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.effect.BoxBlur;
 import javafx.scene.layout.GridPane;
@@ -31,6 +32,8 @@ public class GameController extends ConfigurationController {
     private StageController stageController;
     //FXML access to scene components
     @FXML
+    private Label scoreLabel;
+    @FXML
     private StackPane gameGridFrame; // StackPane that contains the Main Game Grid
     @FXML
     private GridPane gameGrid; // Main Game Grid, the Active block can be manipulated here
@@ -41,6 +44,8 @@ public class GameController extends ConfigurationController {
     //Member Variables / fields
     private ArrayList<Tetromino> tetrominos; // Currently created Tetromino pieces, [0] is active piece, [1] is next piece
     private GameLoop gameLoop;
+    private int score;
+
 
     public Tetromino getActiveTetromino() {
         // returns the active Tetromino controllable by the player
@@ -345,4 +350,13 @@ public class GameController extends ConfigurationController {
         getActiveTetromino().rotateClockwise();
 //        showTetromino();
     }
+
+    public void score(long ticks, int level, int rampRate){
+        long points = (ticks * level) + rampRate / 100;
+        score += points;
+        System.out.println(score+ " " + ticks + " " + level + " " + rampRate);
+        scoreLabel.setText(String.valueOf(score));
+    }
+
+
 }

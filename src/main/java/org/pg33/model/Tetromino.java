@@ -1,5 +1,6 @@
 package org.pg33.model;
 
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import org.pg33.ui.GameController;
 import org.slf4j.Logger;
@@ -87,8 +88,7 @@ public class Tetromino extends Block {
         this.x = this.x + 1;     // Move the piece right by 1 column
     }
 
-    public void rotateClockwise()
-    {
+    public void rotateClockwise() {
         logger.debug("Before Rotate shape clockwise: {}", Arrays.deepToString(shape));
         int rows = shape.length;
         int cols = shape[0].length;
@@ -100,6 +100,17 @@ public class Tetromino extends Block {
         }
         shape = rotated;
         logger.debug("After Rotate shape clockwise: {}", Arrays.deepToString(shape));
+        int I = 0;
+        for (int r = 0; r < shape.length; r++) {
+            for (int c = 0; c < shape[r].length; c++) {
+                if (shape[r][c] != 0) {
+                    Pane blockPane = shapePanes.get(I);
+                    GridPane.setColumnIndex(blockPane, x + c);
+                    GridPane.setRowIndex(blockPane, y + r);
+                    I++;
+                }
+            }
+        }
     }
 
 }

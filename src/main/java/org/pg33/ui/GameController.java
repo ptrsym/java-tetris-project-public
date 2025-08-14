@@ -108,18 +108,21 @@ public class GameController extends ConfigurationController {
             case "start" -> {
             }
             case "down" -> {
+                tetromino.setY(tetromino.getY() + 1);
                 for (Pane block : tetromino.getShapePanes()) {
                     int currentRow = GridPane.getRowIndex(block);
                     GridPane.setRowIndex(block, currentRow + 1);
                 }
             }
             case "left" -> {
+                tetromino.setX(tetromino.getX() - 1);
                 for (Pane block : tetromino.getShapePanes()) {
                     int currentCol = GridPane.getColumnIndex(block);
                     GridPane.setColumnIndex(block, currentCol - 1);
                 }
             }
             case "right" -> {
+                tetromino.setX(tetromino.getX() + 1);
                 for (Pane block : tetromino.getShapePanes()) {
                     int currentCol = GridPane.getColumnIndex(block);
                     GridPane.setColumnIndex(block, currentCol + 1);

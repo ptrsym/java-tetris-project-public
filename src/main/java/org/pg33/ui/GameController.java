@@ -4,6 +4,7 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.effect.BoxBlur;
 import javafx.scene.layout.GridPane;
@@ -31,6 +32,10 @@ public class GameController extends ConfigurationController {
     private StageController stageController;
     //FXML access to scene components
     @FXML
+    private Label scoreLabel;
+    @FXML
+    private Label currentLevel;
+    @FXML
     private StackPane gameGridFrame; // StackPane that contains the Main Game Grid
     @FXML
     private GridPane gameGrid; // Main Game Grid, the Active block can be manipulated here
@@ -41,6 +46,8 @@ public class GameController extends ConfigurationController {
     //Member Variables / fields
     private ArrayList<Tetromino> tetrominos; // Currently created Tetromino pieces, [0] is active piece, [1] is next piece
     private GameLoop gameLoop;
+    private int score;
+
 
     public Tetromino getActiveTetromino() {
         // returns the active Tetromino controllable by the player
@@ -107,18 +114,21 @@ public class GameController extends ConfigurationController {
             case "start" -> {
             }
             case "down" -> {
+                tetromino.setY(tetromino.getY() + 1);
                 for (Pane block : tetromino.getShapePanes()) {
                     int currentRow = GridPane.getRowIndex(block);
                     GridPane.setRowIndex(block, currentRow + 1);
                 }
             }
             case "left" -> {
+                tetromino.setX(tetromino.getX() - 1);
                 for (Pane block : tetromino.getShapePanes()) {
                     int currentCol = GridPane.getColumnIndex(block);
                     GridPane.setColumnIndex(block, currentCol - 1);
                 }
             }
             case "right" -> {
+                tetromino.setX(tetromino.getX() + 1);
                 for (Pane block : tetromino.getShapePanes()) {
                     int currentCol = GridPane.getColumnIndex(block);
                     GridPane.setColumnIndex(block, currentCol + 1);
@@ -388,4 +398,15 @@ public class GameController extends ConfigurationController {
         getActiveTetromino().rotateClockwise();
 //        showTetromino();
     }
+
+    public void score(long ticks, int rampRate, double inter){
+        int clevel = (int) ((120 - inter) / 10 + 1);
+        long points = (ticks * clevel) + rampRate / 100;
+        score += points;
+        System.out.println(score+ " " + ticks + " " + clevel + " " + rampRate);
+        scoreLabel.setText(String.valueOf(score));
+        currentLevel.setText(String.valueOf(clevel));
+    }
+
+
 }

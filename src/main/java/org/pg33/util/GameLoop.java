@@ -50,6 +50,22 @@ public class GameLoop extends AnimationTimer {
         game.score(ticks,
                 rampRate,
                 interval);
+
+        // Get active tetromino 
+        Tetromino active = game.getActiveTetromino();
+        
+        // Check if piece can move down one step
+        if (!game.checkCollision(active.getX(), active.getY() + 1, active.getShape())) {
+            // NO collision - safe to move down
+            active.moveDown();  // Update the tetromino's Y position
+            game.updateActiveTetrominoOnGrid("down");  // Move the visual blocks
+        } else {
+            // Collision detected - piece can't move down anymore
+            System.out.println("Piece hit bottom or other piece - spawning new one");
+            game.newActiveTetromino();
+        }
+        System.out.println("Current drop interval: " + interval);
+
     }
 
     public void setLevel() {

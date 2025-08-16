@@ -87,6 +87,19 @@ public class Tetromino extends Block {
     public void moveRight() {
         this.x = this.x + 1;     // Move the piece right by 1 column
     }
+    public int[][] getNextRotation() { // define public method returns 2d array
+        logger.debug("getting next rotation shape for: {}", Arrays.deepToString(shape)); // logger
+        int rows = shape.length; // gets number of rows in current shape array
+        int cols = shape[0].length; // gets number of columns in current shape array
+        int[][] rotated = new int[cols][rows];  // creates new 2D array for rotated shape swapped cols and rows for first step in rotating
+        for (int i = 0; i < rows; i++) {        // loops through each row of orignal shape
+            for (int j = 0; j < cols; j++) {    // loops through each column of the orignal shape
+                rotated[j][rows - 1 - i] = shape[i][j]; // takes value from orignal shape and places it in its new rotated position
+            }
+        }
+        return rotated;
+    }
+
 
     public void rotateClockwise() {
         logger.debug("Before Rotate shape clockwise: {}", Arrays.deepToString(shape));

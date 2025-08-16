@@ -42,6 +42,8 @@ public class GameController extends ConfigurationController {
     private ArrayList<Tetromino> tetrominos; // Currently created Tetromino pieces, [0] is active piece, [1] is next piece
     private GameLoop gameLoop;
 
+    private GameGrid activeGrid;
+
     public Tetromino getActiveTetromino() {
         // returns the active Tetromino controllable by the player
         return tetrominos.getFirst();
@@ -166,6 +168,7 @@ public class GameController extends ConfigurationController {
         gameGridFrame.getChildren().clear();                // Clears existing gameGrid
         GameGrid newGrid = new GameGrid(settings.getFieldSize()); // Create new Game Grid as per the field size setting
         gameGrid = newGrid.getGrid();
+        activeGrid = newGrid;
 
         gameGridFrame.getChildren().add(gameGrid); // Add new grid to screen inside the gridFrame StackPane
         showTetromino();
@@ -211,6 +214,52 @@ public class GameController extends ConfigurationController {
         }
         return false; // No collision detected
     }
+
+    private int findLowestFullRow(GridPane grid) {
+        for (int row = activeGrid.getRows()-1; row >= 0; row--) {
+            int filledCells = 0;
+            for (Node node : grid.getChildren()) {
+                Integer nodeRow = GridPane.getRowIndex(node);
+                if (nodeRow != null && nodeRow == row) {
+                    filledCells ++;
+                }
+            }
+            if (filledCells == activeGrid.getCols()) {
+                return row;
+            }
+        }
+        return -1;
+    }
+
+    private void clearRow(GridPane grid, int row) {
+        List<Node> toRemove = new ArrayList<>();
+        for (Node node : grid.getChildren()) {
+            Integer nodeRow = GridPane.getRowIndex(node);
+            if (nodeRow != null && nodeRow == row){
+                toRemove.add(node);
+            }
+        }
+        grid.getChildren().removeAll(toRemove);
+    }
+
+
+    private void shiftRowsDown(GridPane grid, int clearedRow) {
+        for (Node node : grid.getChildren()) {
+            Integer nodeRow = GridPane.getRowIndex(node);
+            if (nodeRow != null && nodeRow < clearedRow) {
+                GridPane.setRowIndex(node, nodeRow + 1);
+            }
+        }
+    }
+
+    public void clearFullRows(GridPane grid) {
+        while(true) {
+            int fullRow = findLowestFullRow(grid)
+        }
+    }
+
+
+
 
     public void startGame() {
         gameLoop.start();

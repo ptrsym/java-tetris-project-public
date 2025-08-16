@@ -107,6 +107,7 @@ public class GameController extends ConfigurationController {
         }
     }
 
+
     public void updateActiveTetrominoOnGrid(String direction) {
         Tetromino tetromino = getActiveTetromino();
 
@@ -114,21 +115,21 @@ public class GameController extends ConfigurationController {
             case "start" -> {
             }
             case "down" -> {
-                tetromino.setY(tetromino.getY() + 1);
+                tetromino.setY(tetromino.getY());
                 for (Pane block : tetromino.getShapePanes()) {
                     int currentRow = GridPane.getRowIndex(block);
                     GridPane.setRowIndex(block, currentRow + 1);
                 }
             }
             case "left" -> {
-                tetromino.setX(tetromino.getX() - 1);
+                tetromino.setX(tetromino.getX());
                 for (Pane block : tetromino.getShapePanes()) {
                     int currentCol = GridPane.getColumnIndex(block);
                     GridPane.setColumnIndex(block, currentCol - 1);
                 }
             }
             case "right" -> {
-                tetromino.setX(tetromino.getX() + 1);
+                tetromino.setX(tetromino.getX());
                 for (Pane block : tetromino.getShapePanes()) {
                     int currentCol = GridPane.getColumnIndex(block);
                     GridPane.setColumnIndex(block, currentCol + 1);

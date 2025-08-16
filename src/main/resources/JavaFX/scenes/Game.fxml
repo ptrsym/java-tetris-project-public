@@ -378,13 +378,13 @@
                                 <VBox alignment="CENTER" minHeight="0.0" minWidth="0.0" GridPane.rowIndex="2">
                                     <children>
                                         <Label focusTraversable="false" styleClass="text-heading" text="Score" />
-                                        <Label  fx:id="scoreLabel" focusTraversable="false" styleClass="text-value" text="0" />
+                                        <Label focusTraversable="false" styleClass="text-value" text="109878097" />
                                     </children>
                                 </VBox>
                                 <VBox alignment="CENTER" minHeight="0.0" minWidth="0.0" GridPane.rowIndex="3">
                                     <children>
                                         <Label focusTraversable="false" styleClass="text-heading" text="Level" />
-                                        <Label fx:id="currentLevel" focusTraversable="false" styleClass="text-value" text="1" />
+                                        <Label focusTraversable="false" styleClass="text-value" text="1" />
                                     </children>
                                 </VBox>
                                 <VBox alignment="CENTER" minHeight="0.0" minWidth="0.0" GridPane.rowIndex="4">

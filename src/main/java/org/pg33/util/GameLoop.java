@@ -1,23 +1,23 @@
 package org.pg33.util;
 
 import javafx.animation.AnimationTimer;
-import org.pg33.model.Settings;
+import org.pg33.model.Tetromino;
 import org.pg33.ui.GameController;
+
+import java.util.List;
 
 public class GameLoop extends AnimationTimer {
     private long ticks = 0;
     private long lastTick = 0;
-    private int level;
+    private int level = 1;
     private double interval = 120;
-    private double dropStep = 10;
+    private double dropStep = 12;
     private int rampRate = 1800;
     private boolean paused = true;
     private GameController game;
 
     public GameLoop(GameController game) {
         this.game = game;
-        this.level = Settings.getInstance().getLevel();
-        setLevel();
     }
 
     @Override
@@ -30,8 +30,8 @@ public class GameLoop extends AnimationTimer {
         double newInterval = 120 - steps * dropStep;
 
         // Clamp to minimum interval
-        if (newInterval < 10) {
-            newInterval = 10;
+        if (newInterval < 18) {
+            newInterval = 18;
         }
 
         interval = newInterval;
@@ -45,12 +45,6 @@ public class GameLoop extends AnimationTimer {
 
     private void drop() {
         System.out.println("move " + ticks);
-        game.updateActiveTetrominoOnGrid("down");
-        System.out.println("Current drop interval: " + interval + " " + level +  " " + rampRate);
-        game.score(ticks,
-                rampRate,
-                interval);
-
         // Get active tetromino 
         Tetromino active = game.getActiveTetromino();
         
@@ -65,10 +59,10 @@ public class GameLoop extends AnimationTimer {
             game.newActiveTetromino();
         }
         System.out.println("Current drop interval: " + interval);
-
     }
 
-    public void setLevel() {
+    public void setLevel(int lvl) {
+        this.level = lvl;
         rampRate = switch (level) {
             case 1 -> 1800;
             case 2 -> 1620;

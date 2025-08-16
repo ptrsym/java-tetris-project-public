@@ -108,6 +108,7 @@ public class GameController extends ConfigurationController {
     }
 
 
+
     public void updateActiveTetrominoOnGrid(String direction) {
         Tetromino tetromino = getActiveTetromino();
 

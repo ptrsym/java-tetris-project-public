@@ -254,11 +254,12 @@ public class GameController extends ConfigurationController {
 
     public void clearFullRows(GridPane grid) {
         while(true) {
-            int fullRow = findLowestFullRow(grid)
+            int fullRow = findLowestFullRow(grid);
+                    if (fullRow == -1) break;
+                    clearRow(grid, fullRow);
+                    shiftRowsDown(grid, fullRow);
         }
     }
-
-
 
 
     public void startGame() {

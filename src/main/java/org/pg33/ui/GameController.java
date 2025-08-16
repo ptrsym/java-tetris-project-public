@@ -74,7 +74,6 @@ public class GameController extends ConfigurationController {
         processTick();
     }
 
-
     public void showTetromino() {
 
         Tetromino tetromino = getActiveTetromino();
@@ -183,6 +182,34 @@ public class GameController extends ConfigurationController {
 
     public void processTick() {
         gameLoop.start();
+    }
+
+    public boolean checkCollision(int x, int y, int[][] shape) {
+        for (int row = 0; row < shape.length; row++) {          // Loop through each row of the tetromino shape
+            for (int col = 0; col < shape[row].length; col++) { // Loop through each column
+                if (shape[row][col] != 0) {                     // Non-zero indicates a block
+                    int gridX = x + col;                        // Calculate the grid X position where the block would land
+                    int gridY = y + row;                        // Calculate the grid Y position where the block would land
+
+                    // Check if the block is out of bounds or collides with existing blocks
+                    if (gridX < 0 || gridX >= gameGrid.getColumnCount() || gridY < 0 || gridY >= gameGrid.getRowCount()) { // checks if the calcualted values are outside the visable game area
+                        return true; // Out of bounds
+                    }
+                    for (Node node : gameGrid.getChildren()) {              // Loop through all nodes in the game grid   
+                        Integer nodeRow = GridPane.getRowIndex(node);       // get the row of the existing blocks on the grid
+                        Integer nodeCol = GridPane.getColumnIndex(node);
+
+                        if (getActiveTetromino().getShapePanes().contains(node)) {
+                            continue; // Skip this node - it's part of the current piece
+                        }
+                        if (nodeRow != null && nodeRow == gridY && nodeCol != null && nodeCol == gridX) { // checks if the calculated position collides with an existing block
+                            return true; // Collision with existing block
+                        }
+                    }
+                }
+            }
+        }
+        return false; // No collision detected
     }
 
     public void startGame() {
@@ -327,17 +354,36 @@ public class GameController extends ConfigurationController {
     }
 
     private void moveLeft() {
-        updateActiveTetrominoOnGrid("left");
+        Tetromino active = getActiveTetromino();
+        if (!checkCollision(active.getX() - 1, active.getY(), active.getShape())) {
+            active.moveLeft();
+            updateActiveTetrominoOnGrid("left");
+        } else {
+            logger.debug("Collision detected when moving left, cannot move.");
+        }
     }
 
     private void moveRight() {
-        updateActiveTetrominoOnGrid("right");
+        Tetromino active = getActiveTetromino();
+        if (!checkCollision(active.getX() + 1, active.getY(), active.getShape())) {
+            active.moveRight();
+            updateActiveTetrominoOnGrid("right");
+        } else {
+            logger.debug("Collision detected when moving right, cannot move.");
+        }
     }
 
     private void moveDown() {
-        updateActiveTetrominoOnGrid("down");
+        Tetromino active = getActiveTetromino();
+        if (!checkCollision(active.getX(), active.getY() + 1, active.getShape())) {
+            // No collision - safe to move down
+            active.moveDown();
+            updateActiveTetrominoOnGrid("down");
+        } else {
+            // Collision detected - piece can't move down anymore, spawn new piece
+            newActiveTetromino();
+        }
     }
-
     private void rotate() {
         getActiveTetromino().rotateClockwise();
 //        showTetromino();

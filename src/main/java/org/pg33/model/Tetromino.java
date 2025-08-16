@@ -99,8 +99,6 @@ public class Tetromino extends Block {
         }
         return rotated;
     }
-
-
     public void rotateClockwise() {
         logger.debug("Before Rotate shape clockwise: {}", Arrays.deepToString(shape));
         int rows = shape.length;

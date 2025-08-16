@@ -2,7 +2,9 @@ package org.pg33.util;
 
 import javafx.animation.AnimationTimer;
 import org.pg33.model.Settings;
+import org.pg33.model.Tetromino;
 import org.pg33.ui.GameController;
+
 
 public class GameLoop extends AnimationTimer {
     private long ticks = 0;
@@ -45,7 +47,6 @@ public class GameLoop extends AnimationTimer {
 
     private void drop() {
         System.out.println("move " + ticks);
-        game.updateActiveTetrominoOnGrid("down");
         System.out.println("Current drop interval: " + interval + " " + level +  " " + rampRate);
         game.score(ticks,
                 rampRate,
@@ -57,6 +58,7 @@ public class GameLoop extends AnimationTimer {
         // Check if piece can move down one step
         if (!game.checkCollision(active.getX(), active.getY() + 1, active.getShape())) {
             // NO collision - safe to move down
+            System.out.println(active.getX() + " " + active.getY() + " " + active.getShape());
             active.moveDown();  // Update the tetromino's Y position
             game.updateActiveTetrominoOnGrid("down");  // Move the visual blocks
         } else {

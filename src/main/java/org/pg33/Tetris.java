@@ -1,5 +1,4 @@
 package org.pg33;
-
 import javafx.application.Application;
 import javafx.beans.binding.DoubleBinding;
 import javafx.scene.Scene;
@@ -8,7 +7,6 @@ import org.apache.commons.io.IOUtils;
 import org.pg33.ui.StageController;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;

@@ -1,23 +1,25 @@
 package org.pg33.util;
 
 import javafx.animation.AnimationTimer;
+import org.pg33.model.Settings;
 import org.pg33.model.Tetromino;
 import org.pg33.ui.GameController;
 
-import java.util.List;
 
 public class GameLoop extends AnimationTimer {
     private long ticks = 0;
     private long lastTick = 0;
-    private int level = 1;
+    private int level;
     private double interval = 120;
-    private double dropStep = 12;
+    private double dropStep = 10;
     private int rampRate = 1800;
     private boolean paused = true;
     private GameController game;
 
     public GameLoop(GameController game) {
         this.game = game;
+        this.level = Settings.getInstance().getLevel();
+        setLevel();
     }
 
     @Override
@@ -30,8 +32,8 @@ public class GameLoop extends AnimationTimer {
         double newInterval = 120 - steps * dropStep;
 
         // Clamp to minimum interval
-        if (newInterval < 18) {
-            newInterval = 18;
+        if (newInterval < 10) {
+            newInterval = 10;
         }
 
         interval = newInterval;
@@ -45,12 +47,18 @@ public class GameLoop extends AnimationTimer {
 
     private void drop() {
         System.out.println("move " + ticks);
+        System.out.println("Current drop interval: " + interval + " " + level +  " " + rampRate);
+        game.score(ticks,
+                rampRate,
+                interval);
+
         // Get active tetromino 
         Tetromino active = game.getActiveTetromino();
         
         // Check if piece can move down one step
         if (!game.checkCollision(active.getX(), active.getY() + 1, active.getShape())) {
             // NO collision - safe to move down
+            System.out.println(active.getX() + " " + active.getY() + " " + active.getShape());
             active.moveDown();  // Update the tetromino's Y position
             game.updateActiveTetrominoOnGrid("down");  // Move the visual blocks
         } else {
@@ -60,10 +68,10 @@ public class GameLoop extends AnimationTimer {
             game.newActiveTetromino();
         }
         System.out.println("Current drop interval: " + interval);
+
     }
 
-    public void setLevel(int lvl) {
-        this.level = lvl;
+    public void setLevel() {
         rampRate = switch (level) {
             case 1 -> 1800;
             case 2 -> 1620;

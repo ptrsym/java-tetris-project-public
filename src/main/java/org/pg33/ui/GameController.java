@@ -270,7 +270,9 @@ public class GameController extends ConfigurationController {
             int fullRow = findLowestFullRow(grid);
                     if (fullRow == -1) break;
                     clearRow(grid, fullRow);
-                    shiftRowsDown(grid, fullRow);
+            if (fullRow == -1) break;
+            clearRow(grid, fullRow);
+            shiftRowsDown(grid, fullRow);
         }
     }
 

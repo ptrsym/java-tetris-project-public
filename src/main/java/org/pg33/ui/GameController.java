@@ -207,6 +207,7 @@ public class GameController extends ConfigurationController {
 
                     // Check if the block is out of bounds or collides with existing blocks
                     if (gridX < 0 || gridX >= gameGrid.getColumnCount() || gridY < 0 || gridY >= gameGrid.getRowCount()) { // checks if the calcualted values are outside the visable game area
+                        clearFullRows(gameGrid);
                         return true; // Out of bounds
                     }
                     for (Node node : gameGrid.getChildren()) {              // Loop through all nodes in the game grid   
@@ -217,6 +218,7 @@ public class GameController extends ConfigurationController {
                             continue; // Skip this node - it's part of the current piece
                         }
                         if (nodeRow != null && nodeRow == gridY && nodeCol != null && nodeCol == gridX) { // checks if the calculated position collides with an existing block
+                            clearFullRows(gameGrid);
                             return true; // Collision with existing block
                         }
                     }

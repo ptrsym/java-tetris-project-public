@@ -2,10 +2,9 @@ package org.pg33.model;
 
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
-import org.pg33.ui.GameController;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
+import org.pg33.model.Settings;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -111,6 +110,25 @@ public class Tetromino extends Block {
         }
         shape = rotated;
         logger.debug("After Rotate shape clockwise: {}", Arrays.deepToString(shape));
+
+        int rightmostX = 0;
+        for (int r = 0; r < shape.length; r++) {
+            for (int c = 0; c < shape[r].length; c++) {
+                if (shape[r][c] != 0) {
+                    if (c > rightmostX) {
+                        rightmostX = c;
+                    }
+                }
+            }
+        }
+        int gridCols;
+        gridCols = Settings.getInstance().getFieldSize();
+        int rightEdge = x + rightmostX;
+        int offGridBy = rightEdge - (gridCols - 1);
+        if (offGridBy > 0) {
+            x-=offGridBy;
+        }
+
         int I = 0;
         for (int r = 0; r < shape.length; r++) {
             for (int c = 0; c < shape[r].length; c++) {

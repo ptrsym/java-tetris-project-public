@@ -294,6 +294,7 @@ public class GameController extends ConfigurationController {
                         pauseGame();
                     }
                 }
+                case NUMPAD0 -> drop();
             }
         });
         gameGrid.requestFocus();
@@ -460,8 +461,19 @@ public class GameController extends ConfigurationController {
         score += points;
         System.out.println(score+ " " + ticks + " " + clevel + " " + rampRate);
         scoreLabel.setText(String.valueOf(score));
-        currentLevel.setText(String.valueOf(clevel));
     }
 
+    public void cLevel(double inter){
+        int cLevel = (int) ((120 - inter) / 10 + 1);
+        currentLevel.setText(String.valueOf(cLevel));
+    }
 
+    public void drop() {
+        Tetromino active = getActiveTetromino();
+        while (!checkCollision(active.getX(), active.getY() + 1, active.getShape())) {
+            active.moveDown();
+            updateActiveTetrominoOnGrid("down");
+        }
+        newActiveTetromino();
+    }
 }

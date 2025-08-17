@@ -52,6 +52,8 @@ public class GameLoop extends AnimationTimer {
                 rampRate,
                 interval);
 
+        game.cLevel(interval);
+
         // Get active tetromino 
         Tetromino active = game.getActiveTetromino();
         

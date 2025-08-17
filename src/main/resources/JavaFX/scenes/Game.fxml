@@ -8,17 +8,17 @@
 
 <StackPane fx:id="screenGame" prefHeight="881.0" prefWidth="743.0" styleClass="background" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.ui.GameController">
     <children>
-      <GridPane>
-        <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-        </columnConstraints>
-        <rowConstraints>
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-        </rowConstraints>
-      </GridPane>
+        <GridPane>
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            </rowConstraints>
+        </GridPane>
         <GridPane fx:id="gameScreen">
             <columnConstraints>
                 <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" minWidth="10.0" percentWidth="64.0" prefWidth="100.0" />
@@ -489,75 +489,75 @@
                 </VBox>
             </children>
         </StackPane>
-      <StackPane fx:id="startScreen" layoutX="10.0" layoutY="10.0" minHeight="0.0" minWidth="0.0" styleClass="pause-background">
-         <children>
-            <GridPane alignment="CENTER">
-              <columnConstraints>
-                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
-               <children>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="50.0" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
-                     <children>
-                        <TextField fx:id="enterNameField" alignment="CENTER" promptText="Name" styleClass="text-subtitle">
-                           <opaqueInsets>
-                              <Insets />
-                           </opaqueInsets></TextField>
-                        <Button mnemonicParsing="false" onAction="#startGame" text="Start Game" />
-                     </children>
-                     <padding>
-                        <Insets left="50.0" right="50.0" />
-                     </padding>
-                  </VBox>
-                  <Label styleClass="text-title" text="Enter your name:" />
-               </children>
-            </GridPane>
-         </children>
-      </StackPane>
-      <StackPane fx:id="exitScreen" layoutX="10.0" layoutY="10.0" minHeight="0.0" minWidth="0.0" styleClass="pause-background" visible="false">
-         <children>
-            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" StackPane.alignment="CENTER">
-               <children>
-                  <HBox alignment="CENTER" VBox.vgrow="ALWAYS">
-                     <children>
-                        <Label alignment="CENTER" styleClass="text-title" text="Paused" textAlignment="CENTER" />
-                     </children>
-                  </HBox>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="40.0" VBox.vgrow="ALWAYS">
-                     <children>
-                        <StackPane prefHeight="150.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
-                           <children>
-                              <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" StackPane.alignment="CENTER">
-                                 <children>
-                                    <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
-                                       <children>
-                                          <Button fx:id="buttonResume1" alignment="CENTER" mnemonicParsing="false" onAction="#resumeGame" text="Resume" />
-                                       </children>
-                                    </HBox>
-                                    <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" styleClass="pauseText">
-                                       <children>
-                                          <Button fx:id="buttonQuitGame1" alignment="CENTER" mnemonicParsing="false" onAction="#quitToMainMenu" text="Return to Main Menu" />
-                                       </children>
-                                    </HBox>
-                                    <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
-                                       <children>
-                                          <Button fx:id="buttonExitGame1" alignment="CENTER" mnemonicParsing="false" onAction="#exitGame" text="Exit Game" />
-                                       </children>
-                                    </HBox>
-                                 </children>
-                              </VBox>
-                           </children>
-                        </StackPane>
-                     </children>
-                  </VBox>
-               </children>
-            </VBox>
-         </children>
-      </StackPane>
+        <StackPane fx:id="startScreen" layoutX="10.0" layoutY="10.0" minHeight="0.0" minWidth="0.0" styleClass="pause-background">
+            <children>
+                <GridPane alignment="CENTER">
+                    <columnConstraints>
+                        <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                    <children>
+                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="50.0" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                            <children>
+                                <TextField fx:id="enterNameField" alignment="CENTER" promptText="Name" styleClass="text-subtitle">
+                                    <opaqueInsets>
+                                        <Insets />
+                                    </opaqueInsets></TextField>
+                                <Button mnemonicParsing="false" onAction="#startGame" text="Start Game" />
+                            </children>
+                            <padding>
+                                <Insets left="50.0" right="50.0" />
+                            </padding>
+                        </VBox>
+                        <Label styleClass="text-title" text="Enter your name:" />
+                    </children>
+                </GridPane>
+            </children>
+        </StackPane>
+        <StackPane fx:id="exitScreen" layoutX="10.0" layoutY="10.0" minHeight="0.0" minWidth="0.0" styleClass="pause-background" visible="false">
+            <children>
+                <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" StackPane.alignment="CENTER">
+                    <children>
+                        <HBox alignment="CENTER" VBox.vgrow="ALWAYS">
+                            <children>
+                                <Label alignment="CENTER" styleClass="text-title" text="Paused" textAlignment="CENTER" />
+                            </children>
+                        </HBox>
+                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="40.0" VBox.vgrow="ALWAYS">
+                            <children>
+                                <StackPane prefHeight="150.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+                                    <children>
+                                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" StackPane.alignment="CENTER">
+                                            <children>
+                                                <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                                                    <children>
+                                                        <Button fx:id="buttonResume1" alignment="CENTER" mnemonicParsing="false" onAction="#resumeGame" text="Resume" />
+                                                    </children>
+                                                </HBox>
+                                                <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" styleClass="pauseText">
+                                                    <children>
+                                                        <Button fx:id="buttonQuitGame1" alignment="CENTER" mnemonicParsing="false" onAction="#quitToMainMenu" text="Return to Main Menu" />
+                                                    </children>
+                                                </HBox>
+                                                <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                                                    <children>
+                                                        <Button fx:id="buttonExitGame1" alignment="CENTER" mnemonicParsing="false" onAction="#exitGame" text="Exit Game" />
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </StackPane>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </children>
+        </StackPane>
 
     </children>
     <stylesheets>

@@ -41,6 +41,14 @@ abstract class BaseGrid extends GridPane {
         }
     }
 
+    public int getRows() {
+        return this.rows;
+    }
+
+    public int getCols() {
+        return this.cols;
+    }
+
     public GridPane getGrid() {
         return grid;
     }

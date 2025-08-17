@@ -63,6 +63,7 @@ public class GameLoop extends AnimationTimer {
             game.updateActiveTetrominoOnGrid("down");  // Move the visual blocks
         } else {
             // Collision detected - piece can't move down anymore
+            game.clearFullRows(game.getGameGrid());
             System.out.println("Piece hit bottom or other piece - spawning new one");
             game.newActiveTetromino();
         }

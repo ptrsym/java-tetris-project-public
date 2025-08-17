@@ -48,6 +48,7 @@ public class GameController extends ConfigurationController {
     private GameLoop gameLoop;
     private int score;
 
+    private GameGrid activeGrid;
 
     public Tetromino getActiveTetromino() {
         // returns the active Tetromino controllable by the player
@@ -178,6 +179,7 @@ public class GameController extends ConfigurationController {
         gameGridFrame.getChildren().clear();                // Clears existing gameGrid
         GameGrid newGrid = new GameGrid(settings.getFieldSize()); // Create new Game Grid as per the field size setting
         gameGrid = newGrid.getGrid();
+        activeGrid = newGrid;
 
         gameGridFrame.getChildren().add(gameGrid); // Add new grid to screen inside the gridFrame StackPane
         showTetromino();
@@ -205,6 +207,7 @@ public class GameController extends ConfigurationController {
 
                     // Check if the block is out of bounds or collides with existing blocks
                     if (gridX < 0 || gridX >= gameGrid.getColumnCount() || gridY < 0 || gridY >= gameGrid.getRowCount()) { // checks if the calcualted values are outside the visable game area
+                        clearFullRows(gameGrid);
                         return true; // Out of bounds
                     }
                     for (Node node : gameGrid.getChildren()) {              // Loop through all nodes in the game grid   
@@ -215,6 +218,7 @@ public class GameController extends ConfigurationController {
                             continue; // Skip this node - it's part of the current piece
                         }
                         if (nodeRow != null && nodeRow == gridY && nodeCol != null && nodeCol == gridX) { // checks if the calculated position collides with an existing block
+                            clearFullRows(gameGrid);
                             return true; // Collision with existing block
                         }
                     }
@@ -223,6 +227,55 @@ public class GameController extends ConfigurationController {
         }
         return false; // No collision detected
     }
+
+    private int findLowestFullRow(GridPane grid) {
+        for (int row = activeGrid.getRows()-1; row >= 0; row--) {
+            int filledCells = 0;
+            for (Node node : grid.getChildren()) {
+                Integer nodeRow = GridPane.getRowIndex(node);
+                if (nodeRow != null && nodeRow == row) {
+                    filledCells ++;
+                }
+            }
+            if (filledCells == activeGrid.getCols()) {
+                return row;
+            }
+        }
+        return -1;
+    }
+
+    private void clearRow(GridPane grid, int row) {
+        List<Node> toRemove = new ArrayList<>();
+        for (Node node : grid.getChildren()) {
+            Integer nodeRow = GridPane.getRowIndex(node);
+            if (nodeRow != null && nodeRow == row){
+                toRemove.add(node);
+            }
+        }
+        grid.getChildren().removeAll(toRemove);
+    }
+
+
+    private void shiftRowsDown(GridPane grid, int clearedRow) {
+        for (Node node : grid.getChildren()) {
+            Integer nodeRow = GridPane.getRowIndex(node);
+            if (nodeRow != null && nodeRow < clearedRow) {
+                GridPane.setRowIndex(node, nodeRow + 1);
+            }
+        }
+    }
+
+    public void clearFullRows(GridPane grid) {
+        while(true) {
+            int fullRow = findLowestFullRow(grid);
+                    if (fullRow == -1) break;
+                    clearRow(grid, fullRow);
+            if (fullRow == -1) break;
+            clearRow(grid, fullRow);
+            shiftRowsDown(grid, fullRow);
+        }
+    }
+
 
     public void startGame() {
         gameLoop.start();

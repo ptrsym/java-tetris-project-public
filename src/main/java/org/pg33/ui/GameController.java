@@ -284,7 +284,7 @@ public class GameController extends ConfigurationController {
                         pauseGame();
                     }
                 }
-                case NUMPAD0 -> drop();
+                case SPACE -> drop();
             }
         });
         gameGrid.requestFocus();

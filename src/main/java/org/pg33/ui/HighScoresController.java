@@ -7,7 +7,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
 import org.pg33.util.HighScores;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -52,8 +51,6 @@ public class HighScoresController extends HighScores implements Initializable {
     // FXML elements from HighScores.fxml
     @FXML
     public Button buttonBack;
-    public TextField newName;
-    public TextField newScore;
     @FXML
     Label labelHighScoreName0;
     @FXML
@@ -411,16 +408,5 @@ public class HighScoresController extends HighScores implements Initializable {
 
     public void setTextHighScoreScore9(String value) {
         textHighScoreScore9Property().setValue(value);
-    }
-
-
-    public void testNewHighScore(ActionEvent actionEvent) {
-        /*
-            For testing adding a new high score from the High Scores screen button
-            //TODO: Remove after adding New High Score is implemented in GameOver Screen
-         */
-        String name = newName.getText();
-        long score = Long.parseLong(newScore.getText());
-        addHighScore(name, score);
     }
 }

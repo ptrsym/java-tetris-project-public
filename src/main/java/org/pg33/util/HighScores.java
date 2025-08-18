@@ -33,7 +33,7 @@ public class HighScores {
     public void updateHighScores() {
     }
 
-    public void addHighScore(String name, Long score) {
+    public void addHighScore(String name, Integer score) {
         HighScore newScore = new HighScore(name, score);
         newHighScore(newScore);
     }
@@ -106,6 +106,32 @@ public class HighScores {
          */
         this.highScores.sort(Collections.reverseOrder());
         logger.debug("High Scores sorted: {}", highScores);
+    }
+
+    public ArrayList<Integer> getScores() {
+        ArrayList<Integer> scores = new ArrayList<>();
+        for (HighScore highScore : highScores) {
+            scores.add(highScore.getScore());
+        }
+        return scores;
+    }
+
+    public Boolean checkHighScore(Integer score) {
+        for (Integer highscore : getScores()) {
+            if (score >= highscore) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public int getHighScorePosition(String name) {
+        for (int i = 0; i < highScores.size(); i++) {
+            if (highScores.get(i).getName().equals(name)) {
+                return i + 1; // return the index +1 to show the position of the High Score
+            }
+        }
+        return -1; // If not found return -1
     }
 
     public ArrayList<HighScore> getHighScores() {

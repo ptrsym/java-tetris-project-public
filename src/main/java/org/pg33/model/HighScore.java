@@ -2,9 +2,9 @@ package org.pg33.model;
 
 public class HighScore implements Comparable<org.pg33.model.HighScore> {
     private String name;
-    private Long score;
+    private Integer score;
 
-    public HighScore(String name, long score) {
+    public HighScore(String name, Integer score) {
         this.name = name;
         this.score = score;
     }
@@ -17,11 +17,11 @@ public class HighScore implements Comparable<org.pg33.model.HighScore> {
         this.name = name;
     }
 
-    public Long getScore() {
+    public Integer getScore() {
         return score;
     }
 
-    public void setScore(Long score) {
+    public void setScore(Integer score) {
         this.score = score;
     }
 
@@ -32,6 +32,6 @@ public class HighScore implements Comparable<org.pg33.model.HighScore> {
 
     @Override
     public int compareTo(HighScore o) {
-        return Long.compare(this.score, o.score);
+        return Integer.compare(this.score, o.score);
     }
 }

@@ -6,7 +6,8 @@ public class Settings {
     private Boolean extendedPlayEnabled;
     private Boolean musicEnabled;
     private Boolean soundFXEnabled;
-    private Integer fieldSize;
+    private Integer fieldWidth;
+    private Integer fieldHeight;
     private Integer level;
     private Integer musicVolume;
     private Integer soundFXVolume;
@@ -23,7 +24,8 @@ public class Settings {
     public Boolean getExtendedPlayEnabled() { return extendedPlayEnabled; }
     public Boolean getMusicEnabled() { return musicEnabled; }
     public Boolean getSoundFXEnabled() { return soundFXEnabled; }
-    public Integer getFieldSize() { return fieldSize; }
+    public Integer getFieldWidth() { return fieldWidth; }
+    public Integer getFieldHeight() { return fieldHeight; }
     public Integer getLevel() { return level; }
     public Integer getMusicVolume() { return musicVolume; }
     public Integer getSoundFXVolume() { return soundFXVolume; }
@@ -33,7 +35,8 @@ public class Settings {
     public void setExtendedPlayEnabled(Boolean status) { this.extendedPlayEnabled = status; }
     public void setMusicEnabled(Boolean status) { this.musicEnabled = status; }
     public void setSoundFXEnabled(Boolean status) { this.soundFXEnabled = status; }
-    public void setFieldSize(Integer fieldSize) { this.fieldSize = fieldSize; }
+    public void setFieldWidth(Integer fieldWidth) { this.fieldWidth = fieldWidth; }
+    public void setFieldHeight(Integer fieldHeight) { this.fieldHeight = fieldHeight; }
     public void setLevel(Integer level) { this.level = level; }
     public void setMusicVolume(Integer volume) { this.musicVolume = volume; }
     public void setSoundFXVolume(Integer volume) { this.soundFXVolume = volume; }

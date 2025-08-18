@@ -4,9 +4,12 @@ package org.pg33.model;
 import static javafx.scene.layout.Priority.ALWAYS;
 
 public class GameGrid extends BaseGrid {
-    public GameGrid(int cols) {
+    public GameGrid(int cols, int rows) {
         super();
-        int rows = cols * 2;
+        if (rows != cols * 2) {
+            // TODO: remove this once the fieldHeight settings correctly adjusts to the window size
+            rows = cols * 2;
+        }
         double percent = (double) 100 / cols;
         this.hGrow = ALWAYS;
         this.vGrow = ALWAYS;

@@ -4,6 +4,7 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.effect.BoxBlur;
@@ -15,6 +16,7 @@ import org.pg33.model.NextBlockGrid;
 import org.pg33.model.Settings;
 import org.pg33.model.Tetromino;
 import org.pg33.util.GameLoop;
+import org.pg33.util.GameScore;
 import org.pg33.util.TetrominoFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,6 +24,7 @@ import org.slf4j.LoggerFactory;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 public class GameController extends ConfigurationController {
     static final Logger logger = LoggerFactory.getLogger(GameController.class);
@@ -34,7 +37,13 @@ public class GameController extends ConfigurationController {
     @FXML
     private Label scoreLabel;
     @FXML
-    private Label currentLevel;
+    private Label currentLevelLabel;
+    @FXML
+    private Label linesClearedLabel;
+    @FXML
+    private Label playerScoreLabel;
+    @FXML
+    private Label playerNameLabel;
     @FXML
     private StackPane gameGridFrame; // StackPane that contains the Main Game Grid
     @FXML
@@ -43,10 +52,12 @@ public class GameController extends ConfigurationController {
     private StackPane nextGridFrame; // StackPane that contains the Main Game Grid
     @FXML
     private GridPane nextGrid; // Smaller Grid to display the Next Block
+
     //Member Variables / fields
     private ArrayList<Tetromino> tetrominos; // Currently created Tetromino pieces, [0] is active piece, [1] is next piece
     private GameLoop gameLoop;
-    private int score;
+    private GameScore currentScore;
+    private Integer linesCleared; //
 
     private GameGrid activeGrid;
 
@@ -70,52 +81,47 @@ public class GameController extends ConfigurationController {
     public void initGame() {
         // Initialise the tetrominos array for a new game and Spawn active block and next block
         tetrominos = new ArrayList<>();
-        tetrominos.add(TetrominoFactory.createRandomTetromino()); // will be [0]
-        tetrominos.add(TetrominoFactory.createRandomTetromino()); // will be [1]
+        tetrominos.add(TetrominoFactory.createRandomTetromino(settings.getFieldWidth())); // will be [0]
+        tetrominos.add(TetrominoFactory.createRandomTetromino(settings.getFieldWidth())); // will be [1]
 
         //Config game
         reconfigureGameGrid(); // Recreates the Game Grid and adds the active Tetromino to it
         reconfigureNextGrid(); // Recreates the next Block Grid and adds the next Tetromino to it
-
+        currentScore = new GameScore();
+        linesCleared = 0;
+        scoreLabel.setText(String.valueOf(0));
+        currentLevelLabel.setText(String.valueOf(settings.getLevel()));
+        linesClearedLabel.setText(String.valueOf(linesCleared));
         gameLoop = new GameLoop(this);
-        //TODO: Spawn preview block
         processTick();
     }
 
     public void showTetromino() {
 
-        Tetromino tetromino = getActiveTetromino();
-        // check if theres a grid and a tetromino if either is missing stop and log warning.
-        if (tetromino == null || gameGrid == null) {
-            logger.warn("Cannot display Tetromino: currentTetromino or gameGrid is null.");
-            return;
-        }
+        Tetromino active = getActiveTetromino();
 
         // Get the shape and position of the current Tetromino
-        int[][] shape = tetromino.getShape();
-        int x = tetromino.getX();
-        int y = tetromino.getY();
+        int[][] shape = active.getShape();
+        int x = active.getX();
+        int y = active.getY();
 
         // Render the Tetromino on the grid and add reference to the Pane in the Tetromino.shapePanes Arraylist
         for (int row = 0; row < shape.length; row++) {              // loops each row of the tromino shape
             for (int col = 0; col < shape[row].length; col++) {     // loops each column of the tetromino shape
                 if (shape[row][col] != 0) {                         // Non-zero indicates a block / check if block exists
-                    Pane block = tetromino.getBlock();
+                    Pane block = active.getBlock();
                     gameGrid.add(block, x + col, y + row);
-                    tetromino.addShapePane(block);
+                    active.addShapePane(block);
                 }
             }
         }
     }
 
-
-
     public void updateActiveTetrominoOnGrid(String direction) {
         Tetromino tetromino = getActiveTetromino();
 
         switch (direction) {
-            case "start" -> {
-            }
+            case "start" -> {}
             case "down" -> {
                 tetromino.setY(tetromino.getY());
                 for (Pane block : tetromino.getShapePanes()) {
@@ -137,34 +143,7 @@ public class GameController extends ConfigurationController {
                     GridPane.setColumnIndex(block, currentCol + 1);
                 }
             }
-            case "rotate" -> {
-                // not sure on this bit yet
-//                // Get the shape and position of the current Tetromino
-//                int[][] shape = tetromino.getShape();
-//                int x = tetromino.getX();
-//                int y = tetromino.getY();
-//
-//
-//                int rows = shape.length;
-//                int cols = shape[0].length;
-//                int[][] rotated = new int[cols][rows];
-//                for (int i = 0; i < rows; i++) {
-//                    for (int j = 0; j < cols; j++) {
-//                        rotated[j][rows - 1 - i] = shape[i][j];
-//                    }
-//                }
-//
-//                // Render the Tetromino on the grid with after rotating
-//                for (int row = 0; row < shape.length; row++) {              // loops each row of the tromino shape
-//                    for (int col = 0; col < shape[row].length; col++) {     // loops each column of the tetromino shape
-//                        if (shape[row][col] != 0) {                         // Non-zero indicates a block / check if block exists
-//                            Pane block = tetromino.getBlock();
-//                            gameGrid.add(block, x + col, y + row);
-//                            tetromino.addShapePane(block);
-//                        }
-//                    }
-//                }
-            }
+            case "rotate" -> {}
         }
         gameGrid.requestFocus();
     }
@@ -177,7 +156,7 @@ public class GameController extends ConfigurationController {
     public void reconfigureGameGrid() {
         //Begin reconfigure game grid, remove old grid and add required number of rows/cols
         gameGridFrame.getChildren().clear();                // Clears existing gameGrid
-        GameGrid newGrid = new GameGrid(settings.getFieldSize()); // Create new Game Grid as per the field size setting
+        GameGrid newGrid = new GameGrid(settings.getFieldWidth(), settings.getFieldHeight()); // Create new Game Grid as per the field size settings
         gameGrid = newGrid.getGrid();
         activeGrid = newGrid;
 
@@ -266,13 +245,24 @@ public class GameController extends ConfigurationController {
     }
 
     public void clearFullRows(GridPane grid) {
+        int rowsCleared = 0;
         while(true) {
             int fullRow = findLowestFullRow(grid);
-                    if (fullRow == -1) break;
-                    clearRow(grid, fullRow);
+//                    if (fullRow == -1) break; // Wasn't sure if these were a required duplicate
+//                    clearRow(grid, fullRow);  // or accidental duplicate
             if (fullRow == -1) break;
+            rowsCleared += 1;
             clearRow(grid, fullRow);
             shiftRowsDown(grid, fullRow);
+        }
+        logger.debug("Rows Cleared: {}", rowsCleared);
+        if (rowsCleared != 0) {
+            logger.debug("Score Before: {}", getCurrentScore());
+            currentScore.processScore(1000, rowsCleared);
+            scoreLabel.setText(String.valueOf(currentScore.getScore()));
+            logger.debug("Score After: {}", getCurrentScore());
+            linesCleared += rowsCleared;
+            linesClearedLabel.setText(linesCleared.toString());
         }
     }
 
@@ -299,6 +289,7 @@ public class GameController extends ConfigurationController {
         });
         gameGrid.requestFocus();
         setScreenVisibility("start", false);
+        playerNameLabel.setText(enterNameField.getText());
     }
 
     public GridPane getGameGrid() {
@@ -329,8 +320,13 @@ public class GameController extends ConfigurationController {
     //Member FXML onAction Functions
     @FXML
     public void exitGame(ActionEvent actionEvent) {
-        logger.debug("Exit Game.");
-        Platform.exit();
+        logger.debug("Exit Game?");
+        stageController.exitConfirmation.showAndWait().ifPresent( response -> {
+            if (response == ButtonType.YES) {
+                logger.debug("Exit Game: Yes");
+                Platform.exit();
+            }
+        });
     }
 
     private void blurGameScreen(Boolean mode) {
@@ -350,18 +346,28 @@ public class GameController extends ConfigurationController {
         stageController.getScene().lookup(lookup).setVisible(mode);
     }
 
+    public boolean quitToMainMenu() {
+        // Unblur game screen and hide pause and game over screen
+        Optional<ButtonType> response = stageController.quitConfirmation.showAndWait();
+         if (response.get() == ButtonType.YES) {
+             logger.debug("Stage Controller change scene from Game to: MainMenu");
+             blurGameScreen(false);
+             setScreenVisibility("pause", false);
+             setScreenVisibility("newHighscore", false);
+             setScreenVisibility("gameover", false);
+             setScreenVisibility("start", true);
+             enterNameField.setText(null);
+             gameLoop.reset();
+             gameLoop.stop();
+             stageController.changeSceneTo("MainMenu");
+             return true;
+         } else {
+             return false;
+         }
+    }
 
     public void quitToMainMenu(ActionEvent actionEvent) {
-        // Unblur game screen and hide pause and game over screen
-        logger.debug("Stage Controller change scene from Game to: MainMenu");
-        blurGameScreen(false);
-        setScreenVisibility("pause", false);
-        setScreenVisibility("gameover", false);
-        setScreenVisibility("start", true);
-        enterNameField.setText(null);
-        gameLoop.reset();
-        gameLoop.stop();
-        stageController.changeSceneTo("MainMenu");
+        quitToMainMenu();
     }
 
 
@@ -382,6 +388,7 @@ public class GameController extends ConfigurationController {
         blurGameScreen(false);
         gameLoop.reset();
         gameLoop.stop();
+        setScreenVisibility("newHighscore", false);
         setScreenVisibility("gameover", false);
         setScreenVisibility("start", true);
         initGame();
@@ -398,21 +405,76 @@ public class GameController extends ConfigurationController {
         pauseGame();
     }
 
-    public void gameOver(ActionEvent actionEvent) {
+    public void gameOver() {
         // show the game over menu and blur the game screen behind it
-        // TODO: add New Highscore screen on game over screen that allows entering name and OK button to add it
         logger.debug("Game Over!");
         blurGameScreen(true);
         setScreenVisibility("gameover", true);
     }
 
+    public void gameOver(ActionEvent actionEvent) {
+        // Game over triggered by Temp Game Over Button
+        gameOver();
+    }
+
+    public void newHighScoreGameOver() {
+        // show the New High Score game over screen, displays the players name and their currentScore
+        logger.debug("New High Score by {}!!! but also, Game Over.", playerNameLabel.getText());
+        stageController.highScoresController.addHighScore(playerNameLabel.getText(), currentScore.getScore());
+        Integer position = stageController.highScoresController.getHighScorePosition(playerNameLabel.getText());
+        String scoreText;
+        switch (position) {
+            case 1: {
+                scoreText = position + "st: " + String.valueOf(currentScore.getScore());
+            }
+            case 2: {
+                scoreText = position + "nd: " + String.valueOf(currentScore.getScore());
+            }
+            case 3: {
+                scoreText = position + "rd: " + String.valueOf(currentScore.getScore());
+            }
+            default: {
+                scoreText = position + "th: " + String.valueOf(currentScore.getScore());
+            }
+        }
+        playerScoreLabel.setText(scoreText);
+        blurGameScreen(true);
+        setScreenVisibility("newHighscore", true);
+    }
+
+    public void endGame() {
+        // TODO: Travel back in time and prevent Thanos from getting the Infinity Stones
+        if (stageController.highScoresController.checkHighScore(currentScore.getScore())) {
+            newHighScoreGameOver();
+        } else {
+            gameOver();
+        }
+    }
+
     public void newActiveTetromino() {
         // Remove the current activeTetromino from the tetrominos array and add a new next block
-        logger.debug("Clicked New Block Button");
+        logger.debug("Tetromino position on grid finalised. Swap Next to Active and add new Next");
+
         tetrominos.removeFirst();
-        showTetromino();
-        tetrominos.add(TetrominoFactory.createRandomTetromino());
-        reconfigureNextGrid();
+        Tetromino active = getActiveTetromino();
+
+        // Get the shape and position of the current Tetromino
+        int[][] shape = active.getShape();
+        int x = active.getX();
+        int y = active.getY();
+
+        // Check Next Tetromino can be added to gameGrid
+        if (!checkCollision(x, y, shape)) {
+            // Render the Current Next Tetromino on the grid and create a new Next Tetromino to show in Next Block Grid
+            logger.debug("Next Tetromino fits on grid.");
+            showTetromino();
+            tetrominos.add(TetrominoFactory.createRandomTetromino(settings.getFieldWidth()));
+            reconfigureNextGrid();
+        } else {
+            // Next Tetromino can't be placed, trigger endGame.
+            logger.debug("Collision detected when placing Tetromino on grid.");
+            endGame();
+        }
     }
 
     public void newActiveTetromino(ActionEvent actionEvent) {
@@ -452,20 +514,11 @@ public class GameController extends ConfigurationController {
     }
     private void rotate() {
         getActiveTetromino().rotateClockwise();
-//        showTetromino();
-    }
-
-    public void score(long ticks, int rampRate, double inter){
-        int clevel = (int) ((120 - inter) / 10 + 1);
-        long points = (ticks * clevel) + rampRate / 100;
-        score += points;
-        System.out.println(score+ " " + ticks + " " + clevel + " " + rampRate);
-        scoreLabel.setText(String.valueOf(score));
     }
 
     public void cLevel(double inter){
         int cLevel = (int) ((120 - inter) / 10 + 1);
-        currentLevel.setText(String.valueOf(cLevel));
+        currentLevelLabel.setText(String.valueOf(cLevel));
     }
 
     public void drop() {
@@ -475,5 +528,17 @@ public class GameController extends ConfigurationController {
             updateActiveTetrominoOnGrid("down");
         }
         newActiveTetromino();
+    }
+
+    public void quitButtonPressed(ActionEvent actionEvent) {
+        // Quit button pressed in game while playing. Pause game and show quit confirmation, if no resume game.
+        pauseGame();
+        if (!quitToMainMenu()) {
+            resumeGame();
+        }
+    }
+
+    public int getCurrentScore() {
+        return currentScore.getScore();
     }
 }

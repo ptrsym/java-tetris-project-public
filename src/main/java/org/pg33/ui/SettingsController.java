@@ -17,7 +17,8 @@ public class SettingsController {
     @FXML private CheckBox settingExtendedPlayEnabled;
     @FXML private CheckBox settingMusicEnabled;
     @FXML private CheckBox settingSoundFXEnabled;
-    @FXML private Slider settingFieldSize;
+    @FXML private Slider settingFieldWidth;
+    @FXML private Slider settingFieldHeight;
     @FXML private Slider settingStartLevel;
     @FXML private Slider settingMusicVolume;
     @FXML private Slider settingSoundFXVolume;
@@ -45,7 +46,8 @@ public class SettingsController {
         settingExtendedPlayEnabled.setSelected(settings.getExtendedPlayEnabled());
         settingMusicEnabled.setSelected(settings.getMusicEnabled());
         settingSoundFXEnabled.setSelected(settings.getSoundFXEnabled());
-        settingFieldSize.setValue(settings.getFieldSize());
+        settingFieldWidth.setValue(settings.getFieldWidth());
+        settingFieldHeight.setValue(settings.getFieldHeight());
         settingStartLevel.setValue(settings.getLevel());
         settingMusicVolume.setValue(settings.getMusicVolume());
         settingSoundFXVolume.setValue(settings.getSoundFXVolume());
@@ -65,7 +67,8 @@ public class SettingsController {
         settings.setExtendedPlayEnabled(settingExtendedPlayEnabled.isSelected());
         settings.setMusicEnabled(settingMusicEnabled.isSelected());
         settings.setSoundFXEnabled(settingSoundFXEnabled.isSelected());
-        settings.setFieldSize((int) settingFieldSize.getValue());
+        settings.setFieldWidth((int) settingFieldWidth.getValue());
+        settings.setFieldHeight((int) settingFieldHeight.getValue());
         settings.setLevel((int) settingStartLevel.getValue());
         settings.setMusicVolume((int) settingMusicVolume.getValue());
         settings.setSoundFXVolume((int) settingSoundFXVolume.getValue());

@@ -27,6 +27,10 @@ Button {
     -fx-background-color: #00335577;
 }
 
+.newhighscore-background {
+    -fx-background-color: #00900077;
+}
+
 .I-block {
     -fx-background-color: cyan;
     -fx-background-insets: 1;

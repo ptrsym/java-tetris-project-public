@@ -2,6 +2,7 @@ package org.pg33.ui;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
+import javafx.scene.control.ButtonType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -31,7 +32,12 @@ public class MainMenuController {
     }
 
     public void exitGame(ActionEvent actionEvent) {
-        logger.debug("Exit Game.");
-        Platform.exit();
+        logger.debug("Exit Game?");
+        stageController.exitConfirmation.showAndWait().ifPresent( response -> {
+            if (response == ButtonType.YES) {
+                logger.debug("Exit Game: Yes");
+                Platform.exit();
+            }
+        });
     }
 }

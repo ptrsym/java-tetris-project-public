@@ -4,7 +4,6 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.pg33.model.Settings;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -122,7 +121,7 @@ public class Tetromino extends Block {
             }
         }
         int gridCols;
-        gridCols = Settings.getInstance().getFieldSize();
+        gridCols = Settings.getInstance().getFieldWidth();
         int rightEdge = x + rightmostX;
         int offGridBy = rightEdge - (gridCols - 1);
         if (offGridBy > 0) {

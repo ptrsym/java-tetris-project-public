@@ -48,9 +48,6 @@ public class GameLoop extends AnimationTimer {
     private void drop() {
         System.out.println("move " + ticks);
         System.out.println("Current drop interval: " + interval + " " + level +  " " + rampRate);
-        game.score(ticks,
-                rampRate,
-                interval);
 
         game.cLevel(interval);
 

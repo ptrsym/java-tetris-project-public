@@ -3,6 +3,8 @@ package org.pg33.ui;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import org.slf4j.Logger;
@@ -23,6 +25,8 @@ public class StageController {
     public SettingsController settingsController;
     public GameController gameController;
     public HighScoresController highScoresController;
+    public Alert exitConfirmation;
+    public Alert quitConfirmation;
 
     // List of names for screen FXML files to load
     private final String[] screenList = {"Loading", "MainMenu", "Settings", "Game", "HighScores"};
@@ -33,6 +37,9 @@ public class StageController {
 
     public void initializeRoot() {
         this.root = new StackPane();  // Create the main container
+        // creates confirmation alert windows for quiting or exiting game
+        this.exitConfirmation = new Alert(Alert.AlertType.CONFIRMATION, "Are you sure you want to exit the game?", ButtonType.YES, ButtonType.NO);
+        this.quitConfirmation = new Alert(Alert.AlertType.CONFIRMATION, "Are you sure you want to quit your current game?", ButtonType.YES, ButtonType.NO);
     }
 
     public void loadScreens() throws IOException {

@@ -28,8 +28,8 @@ public class Tetris extends Application {
 
     @Override
     public void start(Stage primaryStage) throws IOException {
-        logger.info("Starting Tetris.");
-        primaryStage.setTitle("Tetris");
+        logger.info("Starting Betris.");
+        primaryStage.setTitle("Betris");
 
         // Create StackPane-based navigation
         StageController stageController = new StageController();

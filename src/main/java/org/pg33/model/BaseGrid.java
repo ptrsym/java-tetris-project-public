@@ -10,6 +10,8 @@ import javafx.scene.layout.RowConstraints;
 // grid is created, a new instance of the implementing class will be used, allowing for different
 // configurations and behaviors.
 
+
+
 abstract class BaseGrid implements GridContainer {
     protected final GridPane grid;
     protected int cols = 0;

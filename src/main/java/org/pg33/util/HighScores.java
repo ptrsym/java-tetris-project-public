@@ -111,7 +111,7 @@ public class HighScores {
     public ArrayList<Integer> getScores() {
         ArrayList<Integer> scores = new ArrayList<>();
         for (HighScore highScore : highScores) {
-            scores.add(highScore.getScore());
+            scores.add(highScore.score());
         }
         return scores;
     }
@@ -127,7 +127,7 @@ public class HighScores {
 
     public int getHighScorePosition(String name) {
         for (int i = 0; i < highScores.size(); i++) {
-            if (highScores.get(i).getName().equals(name)) {
+            if (highScores.get(i).name().equals(name)) {
                 return i + 1; // return the index +1 to show the position of the High Score
             }
         }

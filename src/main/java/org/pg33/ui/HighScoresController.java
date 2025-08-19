@@ -106,26 +106,26 @@ public class HighScoresController extends HighScores implements Initializable {
             Because they no longer exist
          */
         logger.debug("Update High Scores table.");
-        setTextHighScoreName0(highScores.get(0).getName());
-        setTextHighScoreName1(highScores.get(1).getName());
-        setTextHighScoreName2(highScores.get(2).getName());
-        setTextHighScoreName3(highScores.get(3).getName());
-        setTextHighScoreName4(highScores.get(4).getName());
-        setTextHighScoreName5(highScores.get(5).getName());
-        setTextHighScoreName6(highScores.get(6).getName());
-        setTextHighScoreName7(highScores.get(7).getName());
-        setTextHighScoreName8(highScores.get(8).getName());
-        setTextHighScoreName9(highScores.get(9).getName());
-        setTextHighScoreScore0(Long.toString(highScores.get(0).getScore()));
-        setTextHighScoreScore1(Long.toString(highScores.get(1).getScore()));
-        setTextHighScoreScore2(Long.toString(highScores.get(2).getScore()));
-        setTextHighScoreScore3(Long.toString(highScores.get(3).getScore()));
-        setTextHighScoreScore4(Long.toString(highScores.get(4).getScore()));
-        setTextHighScoreScore5(Long.toString(highScores.get(5).getScore()));
-        setTextHighScoreScore6(Long.toString(highScores.get(6).getScore()));
-        setTextHighScoreScore7(Long.toString(highScores.get(7).getScore()));
-        setTextHighScoreScore8(Long.toString(highScores.get(8).getScore()));
-        setTextHighScoreScore9(Long.toString(highScores.get(9).getScore()));
+        setTextHighScoreName0(highScores.get(0).name());
+        setTextHighScoreName1(highScores.get(1).name());
+        setTextHighScoreName2(highScores.get(2).name());
+        setTextHighScoreName3(highScores.get(3).name());
+        setTextHighScoreName4(highScores.get(4).name());
+        setTextHighScoreName5(highScores.get(5).name());
+        setTextHighScoreName6(highScores.get(6).name());
+        setTextHighScoreName7(highScores.get(7).name());
+        setTextHighScoreName8(highScores.get(8).name());
+        setTextHighScoreName9(highScores.get(9).name());
+        setTextHighScoreScore0(Long.toString(highScores.get(0).score()));
+        setTextHighScoreScore1(Long.toString(highScores.get(1).score()));
+        setTextHighScoreScore2(Long.toString(highScores.get(2).score()));
+        setTextHighScoreScore3(Long.toString(highScores.get(3).score()));
+        setTextHighScoreScore4(Long.toString(highScores.get(4).score()));
+        setTextHighScoreScore5(Long.toString(highScores.get(5).score()));
+        setTextHighScoreScore6(Long.toString(highScores.get(6).score()));
+        setTextHighScoreScore7(Long.toString(highScores.get(7).score()));
+        setTextHighScoreScore8(Long.toString(highScores.get(8).score()));
+        setTextHighScoreScore9(Long.toString(highScores.get(9).score()));
         logger.info("HighScores Updated.");
     }
 

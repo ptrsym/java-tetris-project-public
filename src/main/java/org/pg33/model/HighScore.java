@@ -35,3 +35,21 @@ public class HighScore implements Comparable<org.pg33.model.HighScore> {
         return Integer.compare(this.score, o.score);
     }
 }
+
+/* Record version of highscore needs to be checked please
+    Uses java record to get high score name and score with new high score constructor.
+package org.pg33.model;
+
+public record HighScore(String name, Integer score) implements Comparable<HighScore> {
+    
+    @Override
+    public String toString() {
+        return String.format("%1s:%2$,d", this.name(), this.score());
+    }
+
+    @Override
+    public int compareTo(HighScore other) {
+        return Integer.compare(this.score(), other.score());
+    }
+}
+ */

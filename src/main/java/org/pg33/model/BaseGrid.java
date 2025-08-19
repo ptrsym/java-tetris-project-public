@@ -6,16 +6,19 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.RowConstraints;
 
-import java.util.List;
-import java.util.Objects;
+// Refactored to change to interface to allow for more flexible implementation. Each time the 
+// grid is created, a new instance of the implementing class will be used, allowing for different
+// configurations and behaviors.
 
-abstract class BaseGrid extends GridPane {
-    final GridPane grid;
-    int cols = 0;
-    int rows = 0;
-    Priority hGrow = null;
-    Priority vGrow = null;
-    double cellPercentageSize = 0;
+
+
+abstract class BaseGrid implements GridContainer {
+    protected final GridPane grid;
+    protected int cols = 0;
+    protected int rows = 0;
+    protected Priority hGrow = null;
+    protected Priority vGrow = null;
+    protected double cellPercentageSize = 0;
 
     public BaseGrid() {
         this.grid = new GridPane();

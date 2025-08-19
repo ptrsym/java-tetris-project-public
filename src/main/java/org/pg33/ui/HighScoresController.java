@@ -100,6 +100,10 @@ public class HighScoresController extends HighScores implements Initializable {
     public void updateHighScores() {
         /*
             Updates the High Score Labels for Name and Score from the HighScores Array
+
+            Change to // To: setTextHighScoreScore0(Long.toString(highScores.get(0).score())); if adding new record
+            and setTextHighScoreName0(highScores.get(0).name());
+            Because they no longer exist
          */
         logger.debug("Update High Scores table.");
         setTextHighScoreName0(highScores.get(0).getName());

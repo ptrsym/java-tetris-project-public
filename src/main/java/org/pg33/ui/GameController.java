@@ -28,12 +28,14 @@ import java.util.Optional;
 
 public class GameController extends ConfigurationController {
     static final Logger logger = LoggerFactory.getLogger(GameController.class);
+
     // Settings are saved to the settings instance in settings controller and can be accessed using getters
     private final Settings settings = Settings.getInstance();
+    private StageController stageController;
+
+    //FXML access to scene components
     @FXML
     public TextField enterNameField;
-    private StageController stageController;
-    //FXML access to scene components
     @FXML
     private Label scoreLabel;
     @FXML
@@ -58,7 +60,6 @@ public class GameController extends ConfigurationController {
     private GameLoop gameLoop;
     private GameScore currentScore;
     private Integer linesCleared; //
-
     private GameGrid activeGrid;
 
     public Tetromino getActiveTetromino() {
@@ -79,7 +80,11 @@ public class GameController extends ConfigurationController {
 
     //Member Functions
     public void initGame() {
-        // Initialise the tetrominos array for a new game and Spawn active block and next block
+        /*
+         *  Sets up the initial game setting for every new game
+         */
+
+        // Initialise the tetrominos array and Spawn active block and next block
         tetrominos = new ArrayList<>();
         tetrominos.add(TetrominoFactory.createRandomTetromino(settings.getFieldWidth())); // will be [0]
         tetrominos.add(TetrominoFactory.createRandomTetromino(settings.getFieldWidth())); // will be [1]
@@ -87,16 +92,23 @@ public class GameController extends ConfigurationController {
         //Config game
         reconfigureGameGrid(); // Recreates the Game Grid and adds the active Tetromino to it
         reconfigureNextGrid(); // Recreates the next Block Grid and adds the next Tetromino to it
+
+        // Reset Scores, Lines Cleared and Labels to 0
         currentScore = new GameScore();
         linesCleared = 0;
         scoreLabel.setText(String.valueOf(0));
-        currentLevelLabel.setText(String.valueOf(settings.getLevel()));
         linesClearedLabel.setText(String.valueOf(linesCleared));
+        currentLevelLabel.setText(String.valueOf(settings.getLevel()));
+
+        // Reset gameLoop
         gameLoop = new GameLoop(this);
         processTick();
     }
 
     public void showTetromino() {
+        /*
+         *  Adds the Active Tetromino to the gameGrid at the top line, about at the center
+         */
 
         Tetromino active = getActiveTetromino();
 
@@ -118,10 +130,15 @@ public class GameController extends ConfigurationController {
     }
 
     public void updateActiveTetrominoOnGrid(String direction) {
+        /*
+         *  Updates the Active Tetromino's current position on the grid in the direction given
+         */
+
         Tetromino tetromino = getActiveTetromino();
 
         switch (direction) {
-            case "start" -> {}
+            case "start" -> {
+            }
             case "down" -> {
                 tetromino.setY(tetromino.getY());
                 for (Pane block : tetromino.getShapePanes()) {
@@ -143,19 +160,26 @@ public class GameController extends ConfigurationController {
                     GridPane.setColumnIndex(block, currentCol + 1);
                 }
             }
-            case "rotate" -> {}
         }
         gameGrid.requestFocus();
     }
 
     public void injectStageController(StageController stageController) {
+        /*
+         *  Adds the StageController Class instance to this class to easily access it, and other Controller Classes
+         *
+         */
         this.stageController = stageController;
         logger.debug("Stage Controller Loaded: {}", this.stageController);
     }
 
     public void reconfigureGameGrid() {
-        //Begin reconfigure game grid, remove old grid and add required number of rows/cols
-        gameGridFrame.getChildren().clear();                // Clears existing gameGrid
+        /*
+         *  Reconfigures the gameGrid
+         *  Creates a new gameGrid with the required number of rows/cols
+         *  Removes all children before recreating to not leave orphaned Panes
+         */
+        gameGridFrame.getChildren().clear();
         GameGrid newGrid = new GameGrid(settings.getFieldWidth(), settings.getFieldHeight()); // Create new Game Grid as per the field size settings
         gameGrid = newGrid.getGrid();
         activeGrid = newGrid;
@@ -165,12 +189,17 @@ public class GameController extends ConfigurationController {
     }
 
     public void reconfigureNextGrid() {
-        //Begin reconfigure game grid, remove old grid and add required number of rows/cols
-        nextGridFrame.getChildren().clear();                // Clears existing nextGrid
-        NextBlockGrid newGrid = new NextBlockGrid(getNextTetromino()); // Create new Next Block Grid of the same size as the next block. Centers block in next block frame
-        nextGrid = newGrid.getGrid();
+        /*
+         *  Reconfigures the nextGrid
+         *  Creates a new nextGrid with only the number of rows/cols as the Next Tetromino has
+         *  Centers the Next Tetromino in the center of the nextGrid
+         *  Removes all children before recreating to not leave orphaned Panes
+         */
 
-        nextGridFrame.getChildren().add(nextGrid); // Add new grid to screen inside the nextGridFrame StackPane
+        nextGridFrame.getChildren().clear();
+        NextBlockGrid newGrid = new NextBlockGrid(getNextTetromino()); // Create new Next Block Grid of the same size as the next Tetromino. Centers Tetromino in next block frame
+
+        nextGridFrame.getChildren().add(newGrid.getGrid()); // Add new grid to screen inside the nextGridFrame StackPane
     }
 
     public void processTick() {
@@ -178,6 +207,9 @@ public class GameController extends ConfigurationController {
     }
 
     public boolean checkCollision(int x, int y, int[][] shape) {
+        /*
+         *  Check if the Panes of the Active Tetromino collides with any existing gameGrid Panes or the gameGrid boundaries
+         */
         for (int row = 0; row < shape.length; row++) {          // Loop through each row of the tetromino shape
             for (int col = 0; col < shape[row].length; col++) { // Loop through each column
                 if (shape[row][col] != 0) {                     // Non-zero indicates a block
@@ -189,7 +221,7 @@ public class GameController extends ConfigurationController {
                         clearFullRows(gameGrid);
                         return true; // Out of bounds
                     }
-                    for (Node node : gameGrid.getChildren()) {              // Loop through all nodes in the game grid   
+                    for (Node node : gameGrid.getChildren()) {              // Loop through all nodes in the game grid
                         Integer nodeRow = GridPane.getRowIndex(node);       // get the row of the existing blocks on the grid
                         Integer nodeCol = GridPane.getColumnIndex(node);
 
@@ -208,12 +240,15 @@ public class GameController extends ConfigurationController {
     }
 
     private int findLowestFullRow(GridPane grid) {
-        for (int row = activeGrid.getRows()-1; row >= 0; row--) {
+        /*
+         *  Checks gameGrid for Lowest full row and returns the row number
+         */
+        for (int row = activeGrid.getRows() - 1; row >= 0; row--) {
             int filledCells = 0;
             for (Node node : grid.getChildren()) {
                 Integer nodeRow = GridPane.getRowIndex(node);
                 if (nodeRow != null && nodeRow == row) {
-                    filledCells ++;
+                    filledCells++;
                 }
             }
             if (filledCells == activeGrid.getCols()) {
@@ -224,10 +259,13 @@ public class GameController extends ConfigurationController {
     }
 
     private void clearRow(GridPane grid, int row) {
+        /*
+         *  Removes the all the placed block from the row number given
+         */
         List<Node> toRemove = new ArrayList<>();
         for (Node node : grid.getChildren()) {
             Integer nodeRow = GridPane.getRowIndex(node);
-            if (nodeRow != null && nodeRow == row){
+            if (nodeRow != null && nodeRow == row) {
                 toRemove.add(node);
             }
         }
@@ -236,6 +274,9 @@ public class GameController extends ConfigurationController {
 
 
     private void shiftRowsDown(GridPane grid, int clearedRow) {
+        /*
+         *  Moves all existing blocks on the gameGrid down to the row number given
+         */
         for (Node node : grid.getChildren()) {
             Integer nodeRow = GridPane.getRowIndex(node);
             if (nodeRow != null && nodeRow < clearedRow) {
@@ -245,6 +286,11 @@ public class GameController extends ConfigurationController {
     }
 
     public void clearFullRows(GridPane grid) {
+        /*
+         *  Finds full rows and rows them
+         *  Adds the score from the rows removed to the gameScore
+         */
+
         int rowsCleared = 0;
         while(true) {
             int fullRow = findLowestFullRow(grid);
@@ -257,10 +303,9 @@ public class GameController extends ConfigurationController {
         }
         logger.debug("Rows Cleared: {}", rowsCleared);
         if (rowsCleared != 0) {
-            logger.debug("Score Before: {}", getCurrentScore());
             currentScore.processScore(1000, rowsCleared);
             scoreLabel.setText(String.valueOf(currentScore.getScore()));
-            logger.debug("Score After: {}", getCurrentScore());
+            logger.debug("Score Updated: {}", getCurrentScore());
             linesCleared += rowsCleared;
             linesClearedLabel.setText(linesCleared.toString());
         }
@@ -268,6 +313,9 @@ public class GameController extends ConfigurationController {
 
 
     public void startGame() {
+        /*
+         *  Starts the game timers and key events
+         */
         gameLoop.start();
         gameLoop.resume();
 
@@ -296,32 +344,14 @@ public class GameController extends ConfigurationController {
         return gameGrid;
     }
 
-    public void removeGameGridCell(int col, int row) {
-        for (Node node : gameGrid.getChildren()) {
-            Integer nodeRow = GridPane.getRowIndex(node);
-            Integer nodeCol = GridPane.getRowIndex(node);
-
-            logger.debug("nodeRow: {}, nodeCol: {}", nodeRow, nodeCol);
-            if (nodeRow != null && nodeRow == row && nodeCol != null && nodeCol == col) {
-                logger.debug("node: {}", node);
-                gameGrid.getChildren().remove(node);
-            }
-        }
-    }
-
-    public void removeGameGridCell(List<Integer> list) {
-        gameGrid.getChildren().removeIf(node -> Objects.equals(GridPane.getColumnIndex(node), list.getFirst()) && Objects.equals(GridPane.getRowIndex(node), list.get(1)));
-    }
-
-    public void removeGameGridCell(Pane pane) {
-        gameGrid.getChildren().remove(pane);
-    }
-
     //Member FXML onAction Functions
     @FXML
     public void exitGame(ActionEvent actionEvent) {
+        /*
+         *  Confirms if user wants to exit the game, then exits, or dismisses the confirmation window
+         */
         logger.debug("Exit Game?");
-        stageController.exitConfirmation.showAndWait().ifPresent( response -> {
+        stageController.exitConfirmation.showAndWait().ifPresent(response -> {
             if (response == ButtonType.YES) {
                 logger.debug("Exit Game: Yes");
                 Platform.exit();
@@ -347,26 +377,32 @@ public class GameController extends ConfigurationController {
     }
 
     public boolean quitToMainMenu() {
+        /*
+         *  Confirms if user wants to quit the game, then returns to the main menu, or dismisses the confirmation window
+         */
         // Unblur game screen and hide pause and game over screen
         Optional<ButtonType> response = stageController.quitConfirmation.showAndWait();
-         if (response.get() == ButtonType.YES) {
-             logger.debug("Stage Controller change scene from Game to: MainMenu");
-             blurGameScreen(false);
-             setScreenVisibility("pause", false);
-             setScreenVisibility("newHighscore", false);
-             setScreenVisibility("gameover", false);
-             setScreenVisibility("start", true);
-             enterNameField.setText(null);
-             gameLoop.reset();
-             gameLoop.stop();
-             stageController.changeSceneTo("MainMenu");
-             return true;
-         } else {
-             return false;
-         }
+        if (response.get() == ButtonType.YES) {
+            logger.debug("Stage Controller change scene from Game to: MainMenu");
+            blurGameScreen(false);
+            setScreenVisibility("pause", false);
+            setScreenVisibility("newHighscore", false);
+            setScreenVisibility("gameover", false);
+            setScreenVisibility("start", true);
+            enterNameField.setText(null);
+            gameLoop.reset();
+            gameLoop.stop();
+            stageController.changeSceneTo("MainMenu");
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public void quitToMainMenu(ActionEvent actionEvent) {
+        /*
+         *  Triggered by Return to Main Menu button on Pause, New High Score and Game Over screens
+         */
         quitToMainMenu();
     }
 
@@ -425,16 +461,16 @@ public class GameController extends ConfigurationController {
         String scoreText;
         switch (position) {
             case 1: {
-                scoreText = position + "st: " + String.valueOf(currentScore.getScore());
+                scoreText = position + "st: " + currentScore.getScore();
             }
             case 2: {
-                scoreText = position + "nd: " + String.valueOf(currentScore.getScore());
+                scoreText = position + "nd: " + currentScore.getScore();
             }
             case 3: {
-                scoreText = position + "rd: " + String.valueOf(currentScore.getScore());
+                scoreText = position + "rd: " + currentScore.getScore();
             }
             default: {
-                scoreText = position + "th: " + String.valueOf(currentScore.getScore());
+                scoreText = position + "th: " + currentScore.getScore();
             }
         }
         playerScoreLabel.setText(scoreText);
@@ -512,11 +548,12 @@ public class GameController extends ConfigurationController {
             newActiveTetromino();
         }
     }
+
     private void rotate() {
         getActiveTetromino().rotateClockwise();
     }
 
-    public void cLevel(double inter){
+    public void cLevel(double inter) {
         int cLevel = (int) ((120 - inter) / 10 + 1);
         currentLevelLabel.setText(String.valueOf(cLevel));
     }

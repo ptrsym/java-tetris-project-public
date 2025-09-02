@@ -1,4 +1,4 @@
-package org.pg33.model;
+package org.pg33.model.scores;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;

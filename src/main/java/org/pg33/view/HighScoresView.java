@@ -8,7 +8,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import org.pg33.controller.StageController;
-import org.pg33.model.HighScoresModel;
+import org.pg33.model.scores.HighScoresModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

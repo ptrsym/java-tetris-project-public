@@ -11,12 +11,12 @@ import javafx.scene.effect.BoxBlur;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
-import org.pg33.model.GameGrid;
-import org.pg33.model.NextBlockGrid;
+import org.pg33.model.grid.GameGrid;
+import org.pg33.model.grid.NextBlockGrid;
 import org.pg33.model.SettingsModel;
-import org.pg33.tetromino.Tetromino;
-import org.pg33.model.GameScoreModel;
-import org.pg33.tetromino.TetrominoFactory;
+import org.pg33.model.tetromino.Tetromino;
+import org.pg33.model.scores.GameScoreModel;
+import org.pg33.model.tetromino.TetrominoFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

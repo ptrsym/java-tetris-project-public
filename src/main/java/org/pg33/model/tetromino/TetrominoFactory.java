@@ -1,4 +1,4 @@
-package org.pg33.tetromino;
+package org.pg33.model.tetromino;
 
 public class TetrominoFactory {
     // static method to call method without creating a tetromino factory object

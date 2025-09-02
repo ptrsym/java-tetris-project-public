@@ -1,7 +1,7 @@
 /*
 package org.pg33.model;
 
-public class HighScore implements Comparable<org.pg33.model.HighScore> {
+public class HighScore implements Comparable<org.pg33.model.highscore.HighScore> {
     private String name;
     private Integer score;
 
@@ -41,7 +41,7 @@ public class HighScore implements Comparable<org.pg33.model.HighScore> {
     Record version of highscore needs to be checked please
     Uses java record to get high score name and score with new high score constructor.
 */
-package org.pg33.model;
+package org.pg33.model.scores;
 
 public record HighScore(String name, Integer score) implements Comparable<HighScore> {
 

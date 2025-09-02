@@ -1,7 +1,7 @@
-package org.pg33.model;
+package org.pg33.model.grid;
 
 
-import org.pg33.tetromino.Tetromino;
+import org.pg33.model.tetromino.Tetromino;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

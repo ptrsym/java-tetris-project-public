@@ -1,4 +1,4 @@
-package org.pg33.model;
+package org.pg33.model.grid;
 
 import javafx.scene.layout.GridPane;
 

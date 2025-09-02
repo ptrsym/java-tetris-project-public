@@ -1,4 +1,6 @@
-package org.pg33.model;
+package org.pg33.model.scores;
+
+import org.pg33.model.SettingsModel;
 
 public class GameScoreModel
 {

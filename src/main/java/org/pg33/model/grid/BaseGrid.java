@@ -1,4 +1,4 @@
-package org.pg33.model;
+package org.pg33.model.grid;
 
 import javafx.geometry.Pos;
 import javafx.scene.layout.ColumnConstraints;

@@ -2,7 +2,7 @@ package org.pg33.controller;
 
 import javafx.animation.AnimationTimer;
 import org.pg33.model.SettingsModel;
-import org.pg33.tetromino.Tetromino;
+import org.pg33.model.tetromino.Tetromino;
 
 
 public class TimeController extends AnimationTimer {

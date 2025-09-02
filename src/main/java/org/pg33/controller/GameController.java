@@ -1,4 +1,4 @@
-package org.pg33.ui;
+package org.pg33.controller;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -13,24 +13,22 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import org.pg33.model.GameGrid;
 import org.pg33.model.NextBlockGrid;
-import org.pg33.model.Settings;
-import org.pg33.model.Tetromino;
-import org.pg33.util.GameLoop;
-import org.pg33.util.GameScore;
-import org.pg33.util.TetrominoFactory;
+import org.pg33.model.SettingsModel;
+import org.pg33.tetromino.Tetromino;
+import org.pg33.model.GameScoreModel;
+import org.pg33.tetromino.TetrominoFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 
 public class GameController extends ConfigurationController {
     static final Logger logger = LoggerFactory.getLogger(GameController.class);
 
     // Settings are saved to the settings instance in settings controller and can be accessed using getters
-    private final Settings settings = Settings.getInstance();
+    private final SettingsModel settingsModel = SettingsModel.getInstance();
     private StageController stageController;
 
     //FXML access to scene components
@@ -57,8 +55,8 @@ public class GameController extends ConfigurationController {
 
     //Member Variables / fields
     private ArrayList<Tetromino> tetrominos; // Currently created Tetromino pieces, [0] is active piece, [1] is next piece
-    private GameLoop gameLoop;
-    private GameScore currentScore;
+    private TimeController timeController;
+    private GameScoreModel currentScore;
     private Integer linesCleared; //
     private GameGrid activeGrid;
 
@@ -86,22 +84,22 @@ public class GameController extends ConfigurationController {
 
         // Initialise the tetrominos array and Spawn active block and next block
         tetrominos = new ArrayList<>();
-        tetrominos.add(TetrominoFactory.createRandomTetromino(settings.getFieldWidth())); // will be [0]
-        tetrominos.add(TetrominoFactory.createRandomTetromino(settings.getFieldWidth())); // will be [1]
+        tetrominos.add(TetrominoFactory.createRandomTetromino(settingsModel.getFieldWidth())); // will be [0]
+        tetrominos.add(TetrominoFactory.createRandomTetromino(settingsModel.getFieldWidth())); // will be [1]
 
         //Config game
         reconfigureGameGrid(); // Recreates the Game Grid and adds the active Tetromino to it
         reconfigureNextGrid(); // Recreates the next Block Grid and adds the next Tetromino to it
 
         // Reset Scores, Lines Cleared and Labels to 0
-        currentScore = new GameScore();
+        currentScore = new GameScoreModel();
         linesCleared = 0;
         scoreLabel.setText(String.valueOf(0));
         linesClearedLabel.setText(String.valueOf(linesCleared));
-        currentLevelLabel.setText(String.valueOf(settings.getLevel()));
+        currentLevelLabel.setText(String.valueOf(settingsModel.getLevel()));
 
         // Reset gameLoop
-        gameLoop = new GameLoop(this);
+        timeController = new TimeController(this);
         processTick();
     }
 
@@ -180,7 +178,7 @@ public class GameController extends ConfigurationController {
          *  Removes all children before recreating to not leave orphaned Panes
          */
         gameGridFrame.getChildren().clear();
-        GameGrid newGrid = new GameGrid(settings.getFieldWidth(), settings.getFieldHeight()); // Create new Game Grid as per the field size settings
+        GameGrid newGrid = new GameGrid(settingsModel.getFieldWidth(), settingsModel.getFieldHeight()); // Create new Game Grid as per the field size settings
         gameGrid = newGrid.getGrid();
         activeGrid = newGrid;
 
@@ -203,7 +201,7 @@ public class GameController extends ConfigurationController {
     }
 
     public void processTick() {
-        gameLoop.start();
+        timeController.start();
     }
 
     public boolean checkCollision(int x, int y, int[][] shape) {
@@ -316,8 +314,8 @@ public class GameController extends ConfigurationController {
         /*
          *  Starts the game timers and key events
          */
-        gameLoop.start();
-        gameLoop.resume();
+        timeController.start();
+        timeController.resume();
 
         stageController.getScene().setOnKeyPressed(event -> {
             switch (event.getCode()) {
@@ -326,7 +324,7 @@ public class GameController extends ConfigurationController {
                 case DOWN -> moveDown();
                 case UP -> rotate();
                 case P -> {
-                    if (gameLoop.getPaused()) {
+                    if (timeController.getPaused()) {
                         resumeGame();
                     } else {
                         pauseGame();
@@ -362,10 +360,10 @@ public class GameController extends ConfigurationController {
     private void blurGameScreen(Boolean mode) {
         if (mode) {
             stageController.getScene().lookup("#gameScreen").setEffect(new BoxBlur());
-            gameLoop.pause();
+            timeController.pause();
         } else {
             stageController.getScene().lookup("#gameScreen").setEffect(null);
-            gameLoop.resume();
+            timeController.resume();
         }
     }
 
@@ -390,8 +388,8 @@ public class GameController extends ConfigurationController {
             setScreenVisibility("gameover", false);
             setScreenVisibility("start", true);
             enterNameField.setText(null);
-            gameLoop.reset();
-            gameLoop.stop();
+            timeController.reset();
+            timeController.stop();
             stageController.changeSceneTo("MainMenu");
             return true;
         } else {
@@ -422,8 +420,8 @@ public class GameController extends ConfigurationController {
         // Click button to start a new game of Tetris with the same settings as before
         logger.debug("Restart Game.");
         blurGameScreen(false);
-        gameLoop.reset();
-        gameLoop.stop();
+        timeController.reset();
+        timeController.stop();
         setScreenVisibility("newHighscore", false);
         setScreenVisibility("gameover", false);
         setScreenVisibility("start", true);
@@ -456,8 +454,8 @@ public class GameController extends ConfigurationController {
     public void newHighScoreGameOver() {
         // show the New High Score game over screen, displays the players name and their currentScore
         logger.debug("New High Score by {}!!! but also, Game Over.", playerNameLabel.getText());
-        stageController.highScoresController.addHighScore(playerNameLabel.getText(), currentScore.getScore());
-        Integer position = stageController.highScoresController.getHighScorePosition(playerNameLabel.getText());
+        stageController.highScoresView.addHighScore(playerNameLabel.getText(), currentScore.getScore());
+        Integer position = stageController.highScoresView.getHighScorePosition(playerNameLabel.getText());
         String scoreText;
         switch (position) {
             case 1: {
@@ -480,7 +478,7 @@ public class GameController extends ConfigurationController {
 
     public void endGame() {
         // TODO: Travel back in time and prevent Thanos from getting the Infinity Stones
-        if (stageController.highScoresController.checkHighScore(currentScore.getScore())) {
+        if (stageController.highScoresView.checkHighScore(currentScore.getScore())) {
             newHighScoreGameOver();
         } else {
             gameOver();
@@ -504,7 +502,7 @@ public class GameController extends ConfigurationController {
             // Render the Current Next Tetromino on the grid and create a new Next Tetromino to show in Next Block Grid
             logger.debug("Next Tetromino fits on grid.");
             showTetromino();
-            tetrominos.add(TetrominoFactory.createRandomTetromino(settings.getFieldWidth()));
+            tetrominos.add(TetrominoFactory.createRandomTetromino(settingsModel.getFieldWidth()));
             reconfigureNextGrid();
         } else {
             // Next Tetromino can't be placed, trigger endGame.

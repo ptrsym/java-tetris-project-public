@@ -1,4 +1,4 @@
-package org.pg33.ui;
+package org.pg33.controller;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -7,6 +7,10 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import org.pg33.view.HighScoresView;
+import org.pg33.view.LoadingView;
+import org.pg33.view.MainMenuView;
+import org.pg33.view.SettingsView;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,11 +24,11 @@ public class StageController {
     private Stage stage;
     private StackPane root;  // Main container for all screens
     private final Map<String, Parent> screens = new HashMap<>();  // Store loaded screens
-    public MainMenuController mainMenuController;
-    public LoadingController loadingController;
-    public SettingsController settingsController;
+    public MainMenuView mainMenuView;
+    public LoadingView loadingView;
+    public SettingsView settingsView;
     public GameController gameController;
-    public HighScoresController highScoresController;
+    public HighScoresView highScoresView;
     public Alert exitConfirmation;
     public Alert quitConfirmation;
 
@@ -59,25 +63,25 @@ public class StageController {
 
         // Inject this StageController into the screen's controller
         Object controller = loader.getController();
-        if (controller instanceof LoadingController) {
-            ((LoadingController) controller).injectStageController(this);
-            this.loadingController = (LoadingController) controller;
+        if (controller instanceof LoadingView) {
+            ((LoadingView) controller).injectStageController(this);
+            this.loadingView = (LoadingView) controller;
         }
-        if (controller instanceof MainMenuController) {
-            ((MainMenuController) controller).injectStageController(this);
-            this.mainMenuController = (MainMenuController) controller;
+        if (controller instanceof MainMenuView) {
+            ((MainMenuView) controller).injectStageController(this);
+            this.mainMenuView = (MainMenuView) controller;
         }
-        if (controller instanceof SettingsController) {
-            ((SettingsController) controller).injectStageController(this);
-            this.settingsController = (SettingsController) controller;
+        if (controller instanceof SettingsView) {
+            ((SettingsView) controller).injectStageController(this);
+            this.settingsView = (SettingsView) controller;
         }
         if (controller instanceof GameController) {
             ((GameController) controller).injectStageController(this);
             this.gameController = (GameController) controller;
         }
-        if (controller instanceof HighScoresController) {
-            ((HighScoresController) controller).injectStageController(this);
-            this.highScoresController = (HighScoresController) controller;
+        if (controller instanceof HighScoresView) {
+            ((HighScoresView) controller).injectStageController(this);
+            this.highScoresView = (HighScoresView) controller;
         }
         // Add other controller types as needed here and in the screensList.
 

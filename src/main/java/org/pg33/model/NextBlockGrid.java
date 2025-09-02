@@ -1,7 +1,7 @@
 package org.pg33.model;
 
 
-import org.pg33.ui.GameController;
+import org.pg33.tetromino.Tetromino;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

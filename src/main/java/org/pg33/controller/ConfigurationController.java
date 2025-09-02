@@ -1,4 +1,4 @@
-package org.pg33.ui;
+package org.pg33.controller;
 
 
 public class ConfigurationController {

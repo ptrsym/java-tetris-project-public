@@ -1,17 +1,16 @@
-package org.pg33.util;
-import org.pg33.model.Settings;
+package org.pg33.model;
 
-public class GameScore
+public class GameScoreModel
 {
     //Constructors
-    public GameScore() { this.score = 0; this.settings = Settings.getInstance(); }
-    public GameScore(int gscore, Settings gsettings) { this.score = gscore; this.settings = gsettings; }
+    public GameScoreModel() { this.score = 0; this.settingsModel = SettingsModel.getInstance(); }
+    public GameScoreModel(int gscore, SettingsModel gsettings) { this.score = gscore; this.settingsModel = gsettings; }
 
     //Variables: Local
     private int score;
 
     //Variables: Object
-    private Settings settings;
+    private SettingsModel settingsModel;
 
     //Methods: Setters
     public void setScore(int score) { this.score = score; }
@@ -27,7 +26,7 @@ public class GameScore
         int current_score = this.getScore();
         for(int i = 0; i < multiplier; i++)
         {
-            current_score += points * settings.getLevel();
+            current_score += points * settingsModel.getLevel();
         }
         this.setScore(current_score);
     }

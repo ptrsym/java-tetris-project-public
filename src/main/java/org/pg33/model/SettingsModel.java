@@ -1,7 +1,7 @@
 package org.pg33.model;
 
-public class Settings {
-    private static final Settings instance = new Settings();
+public class SettingsModel {
+    private static final SettingsModel instance = new SettingsModel();
     private Boolean aiPlayEnabled;
     private Boolean extendedPlayEnabled;
     private Boolean musicEnabled;
@@ -12,10 +12,10 @@ public class Settings {
     private Integer musicVolume;
     private Integer soundFXVolume;
 
-    private Settings() {
+    private SettingsModel() {
     }
 
-    public static Settings getInstance() {
+    public static SettingsModel getInstance() {
         return instance;
     }
 

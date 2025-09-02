@@ -6,7 +6,7 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<StackPane fx:id="screenGame" prefHeight="881.0" prefWidth="743.0" styleClass="background" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.ui.GameController">
+<StackPane fx:id="screenGame" prefHeight="881.0" prefWidth="743.0" styleClass="background" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.controller.GameController">
     <children>
         <GridPane fx:id="gameScreen">
             <columnConstraints>

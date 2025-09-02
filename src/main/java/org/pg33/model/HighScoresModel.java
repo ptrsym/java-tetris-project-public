@@ -1,8 +1,8 @@
-package org.pg33.util;
+package org.pg33.model;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import org.pg33.model.HighScore;
+import org.pg33.util.CheckFile;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -17,12 +17,12 @@ import java.util.Collections;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-public class HighScores {
+public class HighScoresModel {
 
-    private static final Logger logger = LoggerFactory.getLogger(HighScores.class);
+    private static final Logger logger = LoggerFactory.getLogger(HighScoresModel.class);
     protected ArrayList<HighScore> highScores = new ArrayList<>();
 
-    public HighScores() throws NoSuchFieldException, IllegalAccessException {
+    public HighScoresModel() throws NoSuchFieldException, IllegalAccessException {
         try {
             this.loadHighScores();
         } catch (IOException | URISyntaxException e) {

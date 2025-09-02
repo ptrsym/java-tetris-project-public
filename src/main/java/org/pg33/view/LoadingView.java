@@ -1,4 +1,4 @@
-package org.pg33.ui;
+package org.pg33.view;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
@@ -8,14 +8,15 @@ import javafx.fxml.Initializable;
 import javafx.scene.Scene;
 import javafx.scene.control.ProgressBar;
 import javafx.util.Duration;
+import org.pg33.controller.StageController;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class LoadingController implements Initializable {
-    static final Logger logger = LoggerFactory.getLogger(LoadingController.class);
+public class LoadingView implements Initializable {
+    static final Logger logger = LoggerFactory.getLogger(LoadingView.class);
     
     @FXML private ProgressBar loadingProgressBar;
     public Scene sceneLoading;

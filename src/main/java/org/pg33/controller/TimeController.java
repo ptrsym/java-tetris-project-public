@@ -1,12 +1,11 @@
-package org.pg33.util;
+package org.pg33.controller;
 
 import javafx.animation.AnimationTimer;
-import org.pg33.model.Settings;
-import org.pg33.model.Tetromino;
-import org.pg33.ui.GameController;
+import org.pg33.model.SettingsModel;
+import org.pg33.tetromino.Tetromino;
 
 
-public class GameLoop extends AnimationTimer {
+public class TimeController extends AnimationTimer {
     private long ticks = 0;
     private long lastTick = 0;
     private int level;
@@ -16,9 +15,9 @@ public class GameLoop extends AnimationTimer {
     private boolean paused = true;
     private GameController game;
 
-    public GameLoop(GameController game) {
+    public TimeController(GameController game) {
         this.game = game;
-        this.level = Settings.getInstance().getLevel();
+        this.level = SettingsModel.getInstance().getLevel();
         setLevel();
     }
 

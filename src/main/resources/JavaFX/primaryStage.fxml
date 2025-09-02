@@ -4,7 +4,7 @@
 <?import javafx.scene.Scene?>
 <?import javafx.stage.Stage?>
 <Stage xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21.0.8"
-       fx:controller="org.pg33.ui.StageController">
+       fx:controller="org.pg33.controller.StageController">
     <scene>
         <Scene>
             <AnchorPane prefHeight="750" prefWidth="700"/>

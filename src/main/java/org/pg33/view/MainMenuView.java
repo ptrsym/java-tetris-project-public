@@ -1,13 +1,14 @@
-package org.pg33.ui;
+package org.pg33.view;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.scene.control.ButtonType;
+import org.pg33.controller.StageController;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class MainMenuController {
-    static final Logger logger = LoggerFactory.getLogger(MainMenuController.class);
+public class MainMenuView {
+    static final Logger logger = LoggerFactory.getLogger(MainMenuView.class);
 
     private StageController stageController;
 

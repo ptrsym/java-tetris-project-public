@@ -1,7 +1,8 @@
-package org.pg33.model;
+package org.pg33.tetromino;
 
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
+import org.pg33.model.SettingsModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.util.ArrayList;
@@ -121,7 +122,7 @@ public class Tetromino extends Block {
             }
         }
         int gridCols;
-        gridCols = Settings.getInstance().getFieldWidth();
+        gridCols = SettingsModel.getInstance().getFieldWidth();
         int rightEdge = x + rightmostX;
         int offGridBy = rightEdge - (gridCols - 1);
         if (offGridBy > 0) {

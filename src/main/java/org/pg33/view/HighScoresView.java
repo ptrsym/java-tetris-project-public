@@ -1,4 +1,4 @@
-package org.pg33.ui;
+package org.pg33.view;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
@@ -7,21 +7,22 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import org.pg33.util.HighScores;
+import org.pg33.controller.StageController;
+import org.pg33.model.HighScoresModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class HighScoresController extends HighScores implements Initializable {
+public class HighScoresView extends HighScoresModel implements Initializable {
     /*
         Controller the HighScores Screen and Table
         Loads High Scores either from Tetris-HighScores.json file in Resources or Same Directory as .jar file if it exists
         Controls adding new High Scores and Updating the High Scores Table
      */
 
-    static final Logger logger = LoggerFactory.getLogger(HighScoresController.class);
+    static final Logger logger = LoggerFactory.getLogger(HighScoresView.class);
 
     /*
         StringProperty classes are used to update the Labels Text value after the App has started, otherwise they can't be updated
@@ -94,7 +95,7 @@ public class HighScoresController extends HighScores implements Initializable {
 
     private StageController stageController;
 
-    public HighScoresController() throws NoSuchFieldException, IllegalAccessException {
+    public HighScoresView() throws NoSuchFieldException, IllegalAccessException {
     }
 
     public void updateHighScores() {

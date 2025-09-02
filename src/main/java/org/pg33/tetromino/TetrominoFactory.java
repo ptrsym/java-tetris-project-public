@@ -1,6 +1,4 @@
-package org.pg33.util;
-
-import org.pg33.model.Tetromino; // import tetromino object
+package org.pg33.tetromino;
 
 public class TetrominoFactory {
     // static method to call method without creating a tetromino factory object

@@ -1,4 +1,4 @@
-package org.pg33.model;
+package org.pg33.tetromino;
 
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;

@@ -24,7 +24,7 @@ public class ShapeFactory {
             case O -> {
                 return new OShape();
             }
-            default -> throw new IllegalArgumentException("Unknown Tetromino type: " + type);
+        return  null;
         }
     }
 }

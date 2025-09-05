@@ -17,6 +17,7 @@ import org.pg33.model.SettingsModel;
 import org.pg33.model.tetromino.Tetromino;
 import org.pg33.model.scores.GameScoreModel;
 import org.pg33.model.tetromino.TetrominoFactory;
+import org.pg33.view.SettingsView;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -25,6 +26,15 @@ import java.util.List;
 import java.util.Optional;
 
 public class GameController extends ConfigurationController {
+    /**
+     * The Logger for this class.
+     * <br><br>
+     * The Logger uses org.slf4j.LoggerFactory and logback.xml to enable the class to log events using the Class,
+     * and Method name where the logger is used.<br><br>
+     * Usage: {@code logger.{LogLevel}("String to send to log.");}<br>
+     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<br><br>
+     * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
+     */
     static final Logger logger = LoggerFactory.getLogger(GameController.class);
 
     // Settings are saved to the settings instance in settings controller and can be accessed using getters

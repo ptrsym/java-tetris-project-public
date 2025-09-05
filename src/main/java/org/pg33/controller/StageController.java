@@ -19,6 +19,15 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class StageController {
+    /**
+     * The Logger for this class.
+     * <br><br>
+     * The Logger uses org.slf4j.LoggerFactory and logback.xml to enable the class to log events using the Class,
+     * and Method name where the logger is used.<br><br>
+     * Usage: {@code logger.{LogLevel}("String to send to log.");}<br>
+     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<br><br>
+     * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
+     */
     static final Logger logger = LoggerFactory.getLogger(StageController.class);
 
     private Stage stage;
@@ -31,6 +40,7 @@ public class StageController {
     public HighScoresView highScoresView;
     public Alert exitConfirmation;
     public Alert quitConfirmation;
+    public Alert saveSettingsConfirmation;
 
     // List of names for screen FXML files to load
     private final String[] screenList = {"Loading", "MainMenu", "Settings", "Game", "HighScores"};
@@ -44,6 +54,7 @@ public class StageController {
         // creates confirmation alert windows for quiting or exiting game
         this.exitConfirmation = new Alert(Alert.AlertType.CONFIRMATION, "Are you sure you want to exit the game?", ButtonType.YES, ButtonType.NO);
         this.quitConfirmation = new Alert(Alert.AlertType.CONFIRMATION, "Are you sure you want to quit your current game?", ButtonType.YES, ButtonType.NO);
+        this.saveSettingsConfirmation = new Alert(Alert.AlertType.CONFIRMATION, "Do you want to save the settings?", ButtonType.YES, ButtonType.NO);
     }
 
     public void loadScreens() throws IOException {
@@ -57,7 +68,7 @@ public class StageController {
 
     private Parent loadScreen(String screenName) throws IOException {
         logger.info("Loading Screen fxml: {}", screenName);
-        String fxmlPath = "/JavaFX/scenes/" + screenName + ".fxml";
+        String fxmlPath = "/fxml/" + screenName + ".fxml";
         FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
         Parent screen = loader.load();
 
@@ -93,9 +104,7 @@ public class StageController {
         if (screen != null) {
             // Replace all children with new screen
             root.getChildren().setAll(screen);
-            logger.debug("Root - Current StyleSheets: {}", root.getStylesheets());
-            logger.debug("screen - Current StyleSheets: {}", screen.getStylesheets());
-            logger.info("Changed to screen: {}", screenName);
+            logger.debug("Changed to screen: {}", screenName);
         } else {
             logger.error(" Screen not found: {}", screenName);
         }

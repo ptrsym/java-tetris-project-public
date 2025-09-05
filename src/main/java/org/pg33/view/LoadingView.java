@@ -16,6 +16,15 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 public class LoadingView implements Initializable {
+    /**
+     * The Logger for this class.
+     * <br><br>
+     * The Logger uses org.slf4j.LoggerFactory and logback.xml to enable the class to log events using the Class,
+     * and Method name where the logger is used.<br><br>
+     * Usage: {@code logger.{LogLevel}("String to send to log.");}<br>
+     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<br><br>
+     * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
+     */
     static final Logger logger = LoggerFactory.getLogger(LoadingView.class);
     
     @FXML private ProgressBar loadingProgressBar;

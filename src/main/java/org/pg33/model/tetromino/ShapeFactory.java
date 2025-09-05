@@ -24,7 +24,9 @@ public class ShapeFactory {
             case O -> {
                 return new OShape();
             }
-        return  null;
+            default -> {
+                return null;
+            }
         }
     }
 }

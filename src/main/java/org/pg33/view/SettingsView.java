@@ -86,7 +86,8 @@ public class SettingsView {
 
     /**
      * This method is used to inject the StageController into the instance of this class, allowing it to access it to change screens etc.
-     *<br>
+     * <br>
+     *
      * @param stageController This is the main application StageController
      */
     public void injectStageController(StageController stageController) {
@@ -151,5 +152,5 @@ public class SettingsView {
         });
     }
 
-    // TODO: add getters for each setting or method to change/update that need to be updated by them
+    // TODO: Add save settings to json file. Add File saving class in util to be able to pass the object and file name to it
 }

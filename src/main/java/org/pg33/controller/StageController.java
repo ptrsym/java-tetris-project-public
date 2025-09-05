@@ -29,10 +29,9 @@ public class StageController {
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     static final Logger logger = LoggerFactory.getLogger(StageController.class);
-
-    private Stage stage;
-    private StackPane root;  // Main container for all screens
     private final Map<String, Parent> screens = new HashMap<>();  // Store loaded screens
+    // List of names for screen FXML files to load
+    private final String[] screenList = {"Loading", "MainMenu", "Settings", "Game", "HighScores"};
     public MainMenuView mainMenuView;
     public LoadingView loadingView;
     public SettingsView settingsView;
@@ -41,9 +40,9 @@ public class StageController {
     public Alert exitConfirmation;
     public Alert quitConfirmation;
     public Alert saveSettingsConfirmation;
-
-    // List of names for screen FXML files to load
-    private final String[] screenList = {"Loading", "MainMenu", "Settings", "Game", "HighScores"};
+    public Alert saveHighScoresConfirmation;
+    private Stage stage;
+    private StackPane root;  // Main container for all screens
 
     public void setStage(Stage stage) {
         this.stage = stage;
@@ -55,6 +54,7 @@ public class StageController {
         this.exitConfirmation = new Alert(Alert.AlertType.CONFIRMATION, "Are you sure you want to exit the game?", ButtonType.YES, ButtonType.NO);
         this.quitConfirmation = new Alert(Alert.AlertType.CONFIRMATION, "Are you sure you want to quit your current game?", ButtonType.YES, ButtonType.NO);
         this.saveSettingsConfirmation = new Alert(Alert.AlertType.CONFIRMATION, "Do you want to save the settings?", ButtonType.YES, ButtonType.NO);
+        this.saveHighScoresConfirmation = new Alert(Alert.AlertType.CONFIRMATION, "Do you want to save the your High Score?", ButtonType.YES, ButtonType.NO);
     }
 
     public void loadScreens() throws IOException {
@@ -66,6 +66,15 @@ public class StageController {
         logger.info("All screens loaded: {}", screens.keySet());
     }
 
+    /**
+     * This Method loads screen from the FXML file for the given string.
+     * <br><br>
+     * After Loading the FXML File and
+     *
+     * @param screenName The String of the FXML file to load (without the .fxml extension)
+     * @return The JavaFX Parent element from the FXML file
+     * @throws IOException If an issue with file occurs
+     */
     private Parent loadScreen(String screenName) throws IOException {
         logger.info("Loading Screen fxml: {}", screenName);
         String fxmlPath = "/fxml/" + screenName + ".fxml";
@@ -93,6 +102,7 @@ public class StageController {
         if (controller instanceof HighScoresView) {
             ((HighScoresView) controller).injectStageController(this);
             this.highScoresView = (HighScoresView) controller;
+            this.highScoresView.updateHighScores(this.gameController.highScoresModel.getHighScores());
         }
         // Add other controller types as needed here and in the screensList.
 

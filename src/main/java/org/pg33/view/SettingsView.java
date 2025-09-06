@@ -136,7 +136,8 @@ public class SettingsView {
     /**
      * Method to Return to the Main Menu, and get user to confirm whether to save the settings or not.
      *
-     * @param actionEvent The actionEvent produced by the FXML Element
+     * @param actionEvent
+     * The actionEvent produced by the FXML Element
      */
     public void backButtonClicked(ActionEvent actionEvent) {
         logger.debug("Return to Main Menu. Save Settings, Yes or No?");

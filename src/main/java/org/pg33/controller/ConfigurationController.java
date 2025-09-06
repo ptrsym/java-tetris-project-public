@@ -2,6 +2,7 @@ package org.pg33.controller;
 
 
 public class ConfigurationController {
+
     //Constructor
     ConfigurationController() { width = 10 ; height = 20; }    //FIXME: Other attributes will need to be added into the constructor as they pop up. e.g. game-difficulty
 

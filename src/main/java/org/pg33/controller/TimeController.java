@@ -3,20 +3,33 @@ package org.pg33.controller;
 import javafx.animation.AnimationTimer;
 import org.pg33.model.SettingsModel;
 import org.pg33.model.tetromino.Tetromino;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 
 public class TimeController extends AnimationTimer {
+    /**
+     * The Logger for this class.
+     * <br><br>
+     * The Logger uses org.slf4j.LoggerFactory and logback.xml to enable the class to log events using the Class,
+     * and Method name where the logger is used.<br><br>
+     * Usage: {@code logger.{LogLevel}("String to send to log.");}<br>
+     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<br><br>
+     * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
+     */
+    static final Logger logger = LoggerFactory.getLogger(TimeController.class);
+
     private long ticks = 0;
     private long lastTick = 0;
-    private int level;
+    private final int level;
     private double interval = 120;
     private double dropStep = 10;
     private int rampRate = 1800;
     private boolean paused = true;
-    private GameController game;
+    private final GameController gameController;
 
-    public TimeController(GameController game) {
-        this.game = game;
+    public TimeController(GameController gameController) {
+        this.gameController = gameController;
         this.level = SettingsModel.getInstance().getLevel();
         setLevel();
     }
@@ -48,22 +61,20 @@ public class TimeController extends AnimationTimer {
         System.out.println("move " + ticks);
         System.out.println("Current drop interval: " + interval + " " + level +  " " + rampRate);
 
-        game.cLevel(interval);
+        gameController.cLevel(interval);
 
         // Get active tetromino 
-        Tetromino active = game.getActiveTetromino();
+        Tetromino active = gameController.getActiveTetromino();
         
         // Check if piece can move down one step
-        if (!game.checkCollision(active.getX(), active.getY() + 1, active.getShape())) {
+        if (!gameController.checkCollision(active.getX(), active.getY() + 1, active.getShape())) {
             // NO collision - safe to move down
             System.out.println(active.getX() + " " + active.getY() + " " + active.getShape());
             active.moveDown();  // Update the tetromino's Y position
-            game.updateActiveTetrominoOnGrid("down");  // Move the visual blocks
+            gameController.updateActiveTetrominoOnGrid("down");  // Move the visual blocks
         } else {
             // Collision detected - piece can't move down anymore
-            game.clearFullRows(game.getGameGrid());
-            System.out.println("Piece hit bottom or other piece - spawning new one");
-            game.newActiveTetromino();
+            gameController.setTetrominoPosition();
         }
         System.out.println("Current drop interval: " + interval);
 

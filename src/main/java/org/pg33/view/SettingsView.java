@@ -86,7 +86,7 @@ public class SettingsView {
 
     /**
      * This method is used to inject the StageController into the instance of this class, allowing it to access it to change screens etc.
-     *
+     *<br>
      * @param stageController This is the main application StageController
      */
     public void injectStageController(StageController stageController) {

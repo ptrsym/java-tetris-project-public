@@ -1,23 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.*?>
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-<?import java.net.URL?>
-<StackPane xmlns:fx="http://javafx.com/fxml/1" fx:id="screenGame" prefHeight="881.0" prefWidth="743.0"
-           styleClass="background" xmlns="http://javafx.com/javafx/21.0.8"
-           fx:controller="org.pg33.controller.GameController">
+
+<StackPane fx:id="screenGame" prefHeight="881.0" prefWidth="743.0" styleClass="background" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.GameView">
     <children>
         <GridPane fx:id="gameScreen">
             <columnConstraints>
-                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" minWidth="10.0" percentWidth="64.0"
-                                   prefWidth="100.0"/>
-                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" minWidth="10.0" percentWidth="42.66487213997308"
-                                   prefWidth="100.0"/>
+                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" minWidth="10.0" percentWidth="64.0" prefWidth="100.0" />
+                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" minWidth="10.0" percentWidth="42.66487213997308" prefWidth="100.0" />
             </columnConstraints>
             <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
             </rowConstraints>
             <children>
                 <StackPane fx:id="gameGridFrame" styleClass="grid-border">
@@ -26,499 +23,420 @@
                         <!-- Scene Builder doesn't like the calculations for height and width so it goes huge -->
                         <!-- The calculated hieght and width allow the grids to keep their aspect ratio when the screen is resized -->
                         <!--                                              <GridPane fx:id="gameGrid" gridLinesVisible="true" maxHeight="${gameGridPane.height}" maxWidth="${gameGrid.height*0.5}" minHeight="${gameGridPane.height}" minWidth="${gameGrid.height*0.5}" styleClass="grid">-->
-                        <GridPane fx:id="gameGrid" gridLinesVisible="true" styleClass="grid-background">
+                        <GridPane fx:id="gameGridPane" gridLinesVisible="true" styleClass="grid-background">
                             <columnConstraints>
-                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10"/>
-                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10"/>
-                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10"/>
-                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10"/>
-                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10"/>
-                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10"/>
-                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10"/>
-                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10"/>
-                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10"/>
-                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10"/>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="10" />
                             </columnConstraints>
                             <rowConstraints>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
-                                <RowConstraints percentHeight="5" vgrow="ALWAYS"/>
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
+                                <RowConstraints percentHeight="5" vgrow="ALWAYS" />
                             </rowConstraints>
                             <children>
-                                <Pane fx:id="testImageView" GridPane.columnIndex="1" GridPane.hgrow="NEVER"
-                                      GridPane.rowIndex="1" GridPane.vgrow="NEVER">
+                                <Pane fx:id="testImageView" GridPane.columnIndex="1" GridPane.hgrow="NEVER" GridPane.rowIndex="1" GridPane.vgrow="NEVER">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/O-block.png"/>
+                                                <Image url="@../images/O-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView1" layoutX="53.0" layoutY="139.0" GridPane.columnIndex="2"
-                                      GridPane.rowIndex="1">
+                                <Pane fx:id="testImageView1" layoutX="53.0" layoutY="139.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/O-block.png"/>
+                                                <Image url="@../images/O-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView2" layoutX="53.0" layoutY="139.0" GridPane.columnIndex="1"
-                                      GridPane.rowIndex="2">
+                                <Pane fx:id="testImageView2" layoutX="53.0" layoutY="139.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/O-block.png"/>
+                                                <Image url="@../images/O-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView3" layoutX="53.0" layoutY="139.0" GridPane.columnIndex="2"
-                                      GridPane.rowIndex="2">
+                                <Pane fx:id="testImageView3" layoutX="53.0" layoutY="139.0" GridPane.columnIndex="2" GridPane.rowIndex="2">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/O-block.png"/>
+                                                <Image url="@../images/O-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView31" layoutX="95.0" layoutY="96.0" GridPane.columnIndex="4"
-                                      GridPane.rowIndex="1">
+                                <Pane fx:id="testImageView31" layoutX="95.0" layoutY="96.0" GridPane.columnIndex="4" GridPane.rowIndex="1">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/L-block.png"/>
+                                                <Image url="@../images/L-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView311" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="4"
-                                      GridPane.rowIndex="2">
+                                <Pane fx:id="testImageView311" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="4" GridPane.rowIndex="2">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/L-block.png"/>
+                                                <Image url="@../images/L-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView312" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="4"
-                                      GridPane.rowIndex="3">
+                                <Pane fx:id="testImageView312" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="4" GridPane.rowIndex="3">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/L-block.png"/>
+                                                <Image url="@../images/L-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView313" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="4"
-                                      GridPane.rowIndex="4">
+                                <Pane fx:id="testImageView313" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="4" GridPane.rowIndex="4">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/L-block.png"/>
+                                                <Image url="@../images/L-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView3131" layoutX="180.0" layoutY="182.0" GridPane.columnIndex="6"
-                                      GridPane.rowIndex="1">
+                                <Pane fx:id="testImageView3131" layoutX="180.0" layoutY="182.0" GridPane.columnIndex="6" GridPane.rowIndex="1">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/S-block.png"/>
+                                                <Image url="@../images/S-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView31311" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="6"
-                                      GridPane.rowIndex="2">
+                                <Pane fx:id="testImageView31311" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="6" GridPane.rowIndex="2">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/S-block.png"/>
+                                                <Image url="@../images/S-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView31312" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="6"
-                                      GridPane.rowIndex="3">
+                                <Pane fx:id="testImageView31312" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="6" GridPane.rowIndex="3">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/S-block.png"/>
+                                                <Image url="@../images/S-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView31313" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="7"
-                                      GridPane.rowIndex="3">
+                                <Pane fx:id="testImageView31313" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="7" GridPane.rowIndex="3">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/S-block.png"/>
+                                                <Image url="@../images/S-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView313131" layoutX="308.0" layoutY="139.0"
-                                      GridPane.columnIndex="1" GridPane.rowIndex="4">
+                                <Pane fx:id="testImageView313131" layoutX="308.0" layoutY="139.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/J-block.png"/>
+                                                <Image url="@../images/J-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView3131311" layoutX="10.0" layoutY="10.0"
-                                      GridPane.columnIndex="1" GridPane.rowIndex="5">
+                                <Pane fx:id="testImageView3131311" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/J-block.png"/>
+                                                <Image url="@../images/J-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView3131312" layoutX="10.0" layoutY="10.0"
-                                      GridPane.columnIndex="1" GridPane.rowIndex="6">
+                                <Pane fx:id="testImageView3131312" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="1" GridPane.rowIndex="6">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/J-block.png"/>
+                                                <Image url="@../images/J-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView3131313" layoutX="10.0" layoutY="10.0"
-                                      GridPane.columnIndex="2" GridPane.rowIndex="6">
+                                <Pane fx:id="testImageView3131313" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="2" GridPane.rowIndex="6">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/J-block.png"/>
+                                                <Image url="@../images/J-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView4" layoutX="53.0" layoutY="53.0" GridPane.columnIndex="3"
-                                      GridPane.rowIndex="7">
+                                <Pane fx:id="testImageView4" layoutX="53.0" layoutY="53.0" GridPane.columnIndex="3" GridPane.rowIndex="7">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/T-block.png"/>
+                                                <Image url="@../images/T-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView41" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="4"
-                                      GridPane.rowIndex="7">
+                                <Pane fx:id="testImageView41" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="4" GridPane.rowIndex="7">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/T-block.png"/>
+                                                <Image url="@../images/T-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView42" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="4"
-                                      GridPane.rowIndex="6">
+                                <Pane fx:id="testImageView42" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="4" GridPane.rowIndex="6">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/T-block.png"/>
+                                                <Image url="@../images/T-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView43" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="5"
-                                      GridPane.rowIndex="6">
+                                <Pane fx:id="testImageView43" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="5" GridPane.rowIndex="6">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/T-block.png"/>
+                                                <Image url="@../images/T-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView5" layoutX="53.0" layoutY="53.0" GridPane.columnIndex="6"
-                                      GridPane.rowIndex="5">
+                                <Pane fx:id="testImageView5" layoutX="53.0" layoutY="53.0" GridPane.columnIndex="6" GridPane.rowIndex="5">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/I-block.png"/>
+                                                <Image url="@../images/I-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView51" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="7"
-                                      GridPane.rowIndex="5">
+                                <Pane fx:id="testImageView51" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="7" GridPane.rowIndex="5">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/I-block.png"/>
+                                                <Image url="@../images/I-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView52" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="7"
-                                      GridPane.rowIndex="6">
+                                <Pane fx:id="testImageView52" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="7" GridPane.rowIndex="6">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/I-block.png"/>
+                                                <Image url="@../images/I-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView53" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="8"
-                                      GridPane.rowIndex="6">
+                                <Pane fx:id="testImageView53" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="8" GridPane.rowIndex="6">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/I-block.png"/>
+                                                <Image url="@../images/I-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView6" layoutX="53.0" layoutY="53.0" GridPane.columnIndex="6"
-                                      GridPane.rowIndex="8">
+                                <Pane fx:id="testImageView6" layoutX="53.0" layoutY="53.0" GridPane.columnIndex="6" GridPane.rowIndex="8">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/Z-block.png"/>
+                                                <Image url="@../images/Z-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView61" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="7"
-                                      GridPane.rowIndex="8">
+                                <Pane fx:id="testImageView61" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="7" GridPane.rowIndex="8">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/Z-block.png"/>
+                                                <Image url="@../images/Z-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView62" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="8"
-                                      GridPane.rowIndex="8">
+                                <Pane fx:id="testImageView62" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="8" GridPane.rowIndex="8">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/Z-block.png"/>
+                                                <Image url="@../images/Z-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane fx:id="testImageView63" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="7"
-                                      GridPane.rowIndex="9">
+                                <Pane fx:id="testImageView63" layoutX="10.0" layoutY="10.0" GridPane.columnIndex="7" GridPane.rowIndex="9">
                                     <children>
-                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true"
-                                                   preserveRatio="true">
+                                        <ImageView fitWidth="${testImageView.height}" pickOnBounds="true" preserveRatio="true">
                                             <image>
-                                                <Image url="@../images/Z-block.png"/>
+                                                <Image url="@../images/Z-block.png" />
                                             </image>
                                         </ImageView>
                                     </children>
                                 </Pane>
-                                <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-background-insets: 2;"
-                                      styleClass="Z-block"/>
+                                <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-background-insets: 2;" styleClass="Z-block" />
                             </children>
                         </GridPane>
                     </children>
                     <padding>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                     </padding>
                 </StackPane>
                 <!--            <Pane prefHeight="${screenGame.height}" style="-fx-background-shapeName: red;">-->
-                <StackPane styleClass="background" GridPane.columnIndex="1" GridPane.hgrow="NEVER"
-                           GridPane.vgrow="NEVER">
+                <StackPane styleClass="background" GridPane.columnIndex="1" GridPane.hgrow="NEVER" GridPane.vgrow="NEVER">
                     <opaqueInsets>
-                        <Insets/>
+                        <Insets />
                     </opaqueInsets>
                     <children>
                         <GridPane>
                             <columnConstraints>
-                                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" minWidth="10.0"
-                                                   prefWidth="100.0"/>
+                                <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0" />
                             </columnConstraints>
                             <rowConstraints>
-                                <RowConstraints maxHeight="136.0" minHeight="10.0" percentHeight="5.0" prefHeight="45.0"
-                                                valignment="CENTER" vgrow="ALWAYS"/>
-                                <RowConstraints maxHeight="356.0" minHeight="244.0" percentHeight="31.4"
-                                                prefHeight="269.0" valignment="CENTER" vgrow="NEVER"/>
-                                <RowConstraints maxHeight="231.0" minHeight="0.0" percentHeight="18.0"
-                                                prefHeight="160.0" vgrow="SOMETIMES"/>
-                                <RowConstraints maxHeight="322.0" minHeight="0.0" percentHeight="18.0"
-                                                prefHeight="156.0" vgrow="SOMETIMES"/>
-                                <RowConstraints maxHeight="310.0" minHeight="0.0" percentHeight="18.0"
-                                                prefHeight="141.0" vgrow="SOMETIMES"/>
-                                <RowConstraints maxHeight="276.0" minHeight="10.0" percentHeight="9.6" prefHeight="90.0"
-                                                vgrow="SOMETIMES"/>
+                                <RowConstraints maxHeight="136.0" minHeight="10.0" percentHeight="5.0" prefHeight="45.0" valignment="CENTER" vgrow="ALWAYS" />
+                                <RowConstraints maxHeight="356.0" minHeight="244.0" percentHeight="31.4" prefHeight="269.0" valignment="CENTER" vgrow="NEVER" />
+                                <RowConstraints maxHeight="231.0" minHeight="0.0" percentHeight="18.0" prefHeight="160.0" vgrow="SOMETIMES" />
+                                <RowConstraints maxHeight="322.0" minHeight="0.0" percentHeight="18.0" prefHeight="156.0" vgrow="SOMETIMES" />
+                                <RowConstraints maxHeight="310.0" minHeight="0.0" percentHeight="18.0" prefHeight="141.0" vgrow="SOMETIMES" />
+                                <RowConstraints maxHeight="276.0" minHeight="10.0" percentHeight="9.6" prefHeight="90.0" vgrow="SOMETIMES" />
                             </rowConstraints>
                             <children>
-                                <Label focusTraversable="false" styleClass="text-heading" text="Next Block"/>
-                                <StackPane fx:id="nextGridFrame" prefHeight="150.0" prefWidth="200.0"
-                                           styleClass="grid-border" GridPane.rowIndex="1">
+                                <Label focusTraversable="false" styleClass="text-heading" text="Next Block" />
+                                <StackPane fx:id="nextGridFrame" prefHeight="150.0" prefWidth="200.0" styleClass="grid-border" GridPane.rowIndex="1">
                                     <children>
                                         <!-- Swap commenting out the below two GridPane elements to switch between editing in SceneBuilder and running the app -->
                                         <!-- Scene Builder doesn't like the calculations for height and width so it goes huge -->
                                         <!-- The calculated hieght and width allow the grids to keep their aspect ratio when the screen is resized -->
                                         <!--                                                                                                    <GridPane gridLinesVisible="true" maxHeight="${gameGridPane.width*0.6}" maxWidth="${gameGridPane.width*0.6}" minHeight="${gameGridPane.width*0.6}" minWidth="${gameGridPane.width*0.6}" styleClass="grid">-->
-                                        <GridPane fx:id="nextGrid" alignment="CENTER" gridLinesVisible="true"
-                                                  styleClass="grid-background">
+                                        <GridPane fx:id="nextGrid" alignment="CENTER" gridLinesVisible="true" styleClass="grid-background">
                                             <columnConstraints>
-                                                <ColumnConstraints hgrow="SOMETIMES" percentWidth="16.66666666666667"/>
-                                                <ColumnConstraints hgrow="SOMETIMES" percentWidth="16.66666666666667"/>
-                                                <ColumnConstraints hgrow="SOMETIMES" percentWidth="16.66666666666667"/>
-                                                <ColumnConstraints hgrow="NEVER" percentWidth="16.66666666666667"/>
+                                                <ColumnConstraints hgrow="SOMETIMES" percentWidth="16.66666666666667" />
+                                                <ColumnConstraints hgrow="SOMETIMES" percentWidth="16.66666666666667" />
+                                                <ColumnConstraints hgrow="SOMETIMES" percentWidth="16.66666666666667" />
+                                                <ColumnConstraints hgrow="NEVER" percentWidth="16.66666666666667" />
                                             </columnConstraints>
                                             <rowConstraints>
-                                                <RowConstraints percentHeight="16.66666666666667" vgrow="SOMETIMES"/>
-                                                <RowConstraints percentHeight="16.66666666666667" vgrow="SOMETIMES"/>
-                                                <RowConstraints percentHeight="16.66666666666667" vgrow="SOMETIMES"/>
-                                                <RowConstraints percentHeight="16.66666666666667" vgrow="SOMETIMES"/>
+                                                <RowConstraints percentHeight="16.66666666666667" vgrow="SOMETIMES" />
+                                                <RowConstraints percentHeight="16.66666666666667" vgrow="SOMETIMES" />
+                                                <RowConstraints percentHeight="16.66666666666667" vgrow="SOMETIMES" />
+                                                <RowConstraints percentHeight="16.66666666666667" vgrow="SOMETIMES" />
                                             </rowConstraints>
                                         </GridPane>
                                     </children>
                                     <padding>
-                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
+                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                     </padding>
                                 </StackPane>
                                 <VBox alignment="CENTER" minHeight="0.0" minWidth="0.0" GridPane.rowIndex="2">
                                     <children>
-                                        <Label focusTraversable="false" styleClass="text-heading" text="Score"/>
-                                        <Label fx:id="scoreLabel" focusTraversable="false" styleClass="text-value"
-                                               text="0"/>
+                                        <Label focusTraversable="false" styleClass="text-heading" text="Score" />
+                                        <Label fx:id="currentScoreLabel" focusTraversable="false" styleClass="text-value" text="0" />
                                     </children>
                                 </VBox>
                                 <VBox alignment="CENTER" minHeight="0.0" minWidth="0.0" GridPane.rowIndex="3">
                                     <children>
-                                        <Label focusTraversable="false" styleClass="text-heading" text="Level"/>
-                                        <Label fx:id="currentLevelLabel" focusTraversable="false"
-                                               styleClass="text-value" text="1"/>
+                                        <Label focusTraversable="false" styleClass="text-heading" text="Level" />
+                                        <Label fx:id="currentLevelLabel" focusTraversable="false" styleClass="text-value" text="1" />
                                     </children>
                                 </VBox>
                                 <VBox alignment="CENTER" minHeight="0.0" minWidth="0.0" GridPane.rowIndex="4">
                                     <children>
-                                        <Label focusTraversable="false" styleClass="text-heading" text="Lines Cleared"/>
-                                        <Label fx:id="linesClearedLabel" focusTraversable="false"
-                                               styleClass="text-value" text="100"/>
+                                        <Label focusTraversable="false" styleClass="text-heading" text="Lines Cleared" />
+                                        <Label fx:id="linesClearedLabel" focusTraversable="false" styleClass="text-value" text="100" />
                                     </children>
                                 </VBox>
-                                <HBox alignment="CENTER" minHeight="0.0" minWidth="0.0" prefHeight="100.0"
-                                      prefWidth="200.0" spacing="30.0" GridPane.rowIndex="5">
+                                <HBox alignment="CENTER" minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="200.0" spacing="30.0" GridPane.rowIndex="5">
                                     <children>
-                                        <Button fx:id="buttonPause" alignment="CENTER" focusTraversable="false"
-                                                mnemonicParsing="false" onAction="#pauseGame" text="Pause"/>
-                                        <Button fx:id="buttonQuit" focusTraversable="false" mnemonicParsing="false"
-                                                onAction="#quitButtonPressed" text="Quit"/>
+                                        <Button fx:id="buttonPause" alignment="CENTER" focusTraversable="false" mnemonicParsing="false" onAction="#pauseGame" text="Pause" />
+                                        <Button fx:id="buttonQuit" focusTraversable="false" mnemonicParsing="false" onAction="#quitButtonPressed" text="Quit" />
                                     </children>
                                 </HBox>
                             </children>
                         </GridPane>
                     </children>
                     <padding>
-                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0"/>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                     </padding>
                 </StackPane>
             </children>
         </GridPane>
-        <StackPane fx:id="startScreen" layoutX="10.0" layoutY="10.0" minHeight="0.0" minWidth="0.0"
-                   styleClass="pause-background">
+        <StackPane fx:id="startScreen" layoutX="10.0" layoutY="10.0" minHeight="0.0" minWidth="0.0" styleClass="pause-background" visible="false">
             <children>
                 <GridPane alignment="CENTER">
                     <columnConstraints>
-                        <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0"/>
+                        <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                     </columnConstraints>
                     <rowConstraints>
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES"/>
-                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" valignment="CENTER" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                     </rowConstraints>
                     <children>
-                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="50.0"
-                              GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="50.0" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                             <children>
-                                <TextField fx:id="enterNameField" alignment="CENTER" onAction="#startGame"
-                                           promptText="Name" styleClass="text-subtitle">
+                                <TextField fx:id="enterNameField" alignment="CENTER" onAction="#startGame" promptText="Name" styleClass="text-subtitle">
                                     <opaqueInsets>
-                                        <Insets/>
+                                        <Insets />
                                     </opaqueInsets>
                                 </TextField>
-                                <Button mnemonicParsing="false" onAction="#startGame" text="Start Game"/>
+                                <Button mnemonicParsing="false" onAction="#startGame" text="Start Game" />
                             </children>
                             <padding>
-                                <Insets left="50.0" right="50.0"/>
+                                <Insets left="50.0" right="50.0" />
                             </padding>
                         </VBox>
-                        <Label styleClass="text-title" text="Enter your name:"/>
+                        <Label styleClass="text-title" text="Enter your name:" />
                     </children>
                 </GridPane>
             </children>
         </StackPane>
-        <StackPane fx:id="gameoverScreen" minHeight="0.0" minWidth="0.0" styleClass="game-over-background"
-                   visible="false" StackPane.alignment="CENTER">
+        <StackPane fx:id="gameoverScreen" minHeight="0.0" minWidth="0.0" styleClass="game-over-background" visible="false" StackPane.alignment="CENTER">
             <children>
                 <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" StackPane.alignment="CENTER">
                     <children>
                         <HBox alignment="CENTER" VBox.vgrow="ALWAYS">
                             <children>
-                                <Label alignment="CENTER" styleClass="text-title" text="Game Over"
-                                       textAlignment="CENTER" textFill="#860000"/>
+                                <Label alignment="CENTER" styleClass="text-title" text="Game Over" textAlignment="CENTER" textFill="#860000" />
                             </children>
                         </HBox>
-                        <VBox alignment="CENTER" fillWidth="false" prefHeight="200.0" prefWidth="100.0"
-                              VBox.vgrow="ALWAYS">
+                        <VBox alignment="CENTER" fillWidth="false" prefHeight="200.0" prefWidth="100.0" VBox.vgrow="ALWAYS">
                             <children>
                                 <StackPane prefHeight="150.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
                                     <children>
@@ -526,23 +444,17 @@
                                             <children>
                                                 <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                                     <children>
-                                                        <Button fx:id="buttonRestartGameOver" alignment="CENTER"
-                                                                mnemonicParsing="false" onAction="#restartGame"
-                                                                text="Restart"/>
+                                                        <Button fx:id="buttonRestartGameOver" alignment="CENTER" mnemonicParsing="false" onAction="#restartGame" text="Restart" />
                                                     </children>
                                                 </HBox>
                                                 <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                                     <children>
-                                                        <Button fx:id="buttonMainMenuGameOver" alignment="CENTER"
-                                                                mnemonicParsing="false" onAction="#quitToMainMenu"
-                                                                text="Return to Main Menu"/>
+                                                        <Button fx:id="buttonMainMenuGameOver" alignment="CENTER" mnemonicParsing="false" onAction="#quitToMainMenu" text="Return to Main Menu" />
                                                     </children>
                                                 </HBox>
                                                 <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                                     <children>
-                                                        <Button fx:id="buttonExitGameGameOver" alignment="CENTER"
-                                                                mnemonicParsing="false" onAction="#exitGame"
-                                                                text="Exit Game"/>
+                                                        <Button fx:id="buttonExitGameGameOver" alignment="CENTER" mnemonicParsing="false" onAction="#exitGame" text="Exit Game" />
                                                     </children>
                                                 </HBox>
                                             </children>
@@ -555,44 +467,34 @@
                 </VBox>
             </children>
         </StackPane>
-        <StackPane fx:id="pauseScreen" minHeight="0.0" minWidth="0.0" styleClass="pause-background" visible="false"
-                   StackPane.alignment="CENTER">
+        <StackPane fx:id="pauseScreen" minHeight="0.0" minWidth="0.0" styleClass="pause-background" visible="false" StackPane.alignment="CENTER">
             <children>
                 <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" StackPane.alignment="CENTER">
                     <children>
                         <HBox alignment="CENTER" VBox.vgrow="ALWAYS">
                             <children>
-                                <Label alignment="CENTER" styleClass="text-title" text="Paused" textAlignment="CENTER"/>
+                                <Label alignment="CENTER" styleClass="text-title" text="Paused" textAlignment="CENTER" />
                             </children>
                         </HBox>
-                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="40.0"
-                              VBox.vgrow="ALWAYS">
+                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="40.0" VBox.vgrow="ALWAYS">
                             <children>
                                 <StackPane prefHeight="150.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
                                     <children>
-                                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0"
-                                              StackPane.alignment="CENTER">
+                                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" StackPane.alignment="CENTER">
                                             <children>
                                                 <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                                     <children>
-                                                        <Button fx:id="buttonResume" alignment="CENTER"
-                                                                mnemonicParsing="false" onAction="#resumeGame"
-                                                                text="Resume"/>
+                                                        <Button fx:id="buttonResume" alignment="CENTER" mnemonicParsing="false" onAction="#resumeGame" text="Resume" />
                                                     </children>
                                                 </HBox>
-                                                <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0"
-                                                      styleClass="pauseText">
+                                                <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" styleClass="pauseText">
                                                     <children>
-                                                        <Button fx:id="buttonQuitGame" alignment="CENTER"
-                                                                mnemonicParsing="false" onAction="#quitToMainMenu"
-                                                                text="Return to Main Menu"/>
+                                                        <Button fx:id="buttonQuitGame" alignment="CENTER" mnemonicParsing="false" onAction="#quitToMainMenu" text="Return to Main Menu" />
                                                     </children>
                                                 </HBox>
                                                 <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                                     <children>
-                                                        <Button fx:id="buttonExitGame" alignment="CENTER"
-                                                                mnemonicParsing="false" onAction="#exitGame"
-                                                                text="Exit Game"/>
+                                                        <Button fx:id="buttonExitGame" alignment="CENTER" mnemonicParsing="false" onAction="#exitGame" text="Exit Game" />
                                                     </children>
                                                 </HBox>
                                             </children>
@@ -605,51 +507,40 @@
                 </VBox>
             </children>
         </StackPane>
-        <StackPane fx:id="newHighscoreScreen" layoutX="10.0" layoutY="10.0" minHeight="0.0" minWidth="0.0"
-                   styleClass="newhighscore-background" visible="false">
+        <StackPane fx:id="newHighscoreScreen" layoutX="10.0" layoutY="10.0" minHeight="0.0" minWidth="0.0" styleClass="newHighscore-background" visible="false">
             <children>
                 <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" StackPane.alignment="CENTER">
                     <children>
                         <HBox alignment="CENTER" VBox.vgrow="ALWAYS">
                             <children>
-                                <Label alignment="CENTER" styleClass="text-title" text="New High Score!!!"
-                                       textAlignment="CENTER"/>
+                                <Label alignment="CENTER" styleClass="text-title" text="New High Score!!!" textAlignment="CENTER" />
                             </children>
                         </HBox>
                         <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
                             <children>
-                                <Label fx:id="playerNameLabel" styleClass="text-title" text="PlayerName"/>
-                                <Label fx:id="playerScoreLabel" styleClass="text-title" text="HighScore"/>
+                                <Label fx:id="playerNameLabel" styleClass="text-title" text="PlayerName" />
+                                <Label fx:id="playerScoreLabel" styleClass="text-title" text="HighScore" />
                             </children>
                         </VBox>
-                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="40.0"
-                              VBox.vgrow="ALWAYS">
+                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="40.0" VBox.vgrow="ALWAYS">
                             <children>
                                 <StackPane prefHeight="150.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
                                     <children>
-                                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0"
-                                              StackPane.alignment="CENTER">
+                                        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" StackPane.alignment="CENTER">
                                             <children>
                                                 <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                                     <children>
-                                                        <Button fx:id="buttonResume1" alignment="CENTER"
-                                                                mnemonicParsing="false" onAction="#restartGame"
-                                                                text="Restart"/>
+                                                        <Button fx:id="buttonResume1" alignment="CENTER" mnemonicParsing="false" onAction="#restartGame" text="Restart" />
                                                     </children>
                                                 </HBox>
-                                                <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0"
-                                                      styleClass="pauseText">
+                                                <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" styleClass="pauseText">
                                                     <children>
-                                                        <Button fx:id="buttonQuitGame1" alignment="CENTER"
-                                                                mnemonicParsing="false" onAction="#quitToMainMenu"
-                                                                text="Return to Main Menu"/>
+                                                        <Button fx:id="buttonQuitGame1" alignment="CENTER" mnemonicParsing="false" onAction="#quitToMainMenu" text="Return to Main Menu" />
                                                     </children>
                                                 </HBox>
                                                 <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                                                     <children>
-                                                        <Button fx:id="buttonExitGame1" alignment="CENTER"
-                                                                mnemonicParsing="false" onAction="#exitGame"
-                                                                text="Exit Game"/>
+                                                        <Button fx:id="buttonExitGame1" alignment="CENTER" mnemonicParsing="false" onAction="#exitGame" text="Exit Game" />
                                                     </children>
                                                 </HBox>
                                             </children>
@@ -665,7 +556,7 @@
 
     </children>
     <stylesheets>
-        <URL value="@../css/Defaults.css"/>
-        <URL value="@../css/Game.css"/>
+        <URL value="@../css/Defaults.css" />
+        <URL value="@../css/Game.css" />
     </stylesheets>
 </StackPane>

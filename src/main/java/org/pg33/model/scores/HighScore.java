@@ -16,8 +16,10 @@ public record HighScore(String name, Integer score) implements Comparable<HighSc
     /**
      * This Method is used to compare this HighScore's score value to another's.
      *
-     * @param other The object to be compared.
-     * @return the value 0 if x == y; a value less than 0 if x < y; and a value greater than 0 if x > y
+     * @param other
+     * The object to be compared.
+     * @return
+     * the value 0 {@code if x == y}; a value less than 0 if {@code x < y}; and a value greater than 0 {@code if x > y}
      */
     @Override
     public int compareTo(HighScore other) {

@@ -45,7 +45,6 @@ public class Tetris extends Application {
         StageController stageController = new StageController();
         stageController.setStage(primaryStage);
         stageController.initializeRoot();  // Create StackPane
-        stageController.loadScreens();     // Load all screens
 
         // Create scene with StackPane root
         Scene scene = new Scene(stageController.getRoot(), 743, 881);

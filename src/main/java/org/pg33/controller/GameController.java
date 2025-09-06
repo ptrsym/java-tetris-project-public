@@ -11,13 +11,13 @@ import javafx.scene.effect.BoxBlur;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
+import org.pg33.model.SettingsModel;
 import org.pg33.model.grid.GameGrid;
 import org.pg33.model.grid.NextBlockGrid;
-import org.pg33.model.SettingsModel;
-import org.pg33.model.tetromino.Tetromino;
 import org.pg33.model.scores.GameScoreModel;
+import org.pg33.model.scores.HighScoresModel;
+import org.pg33.model.tetromino.Tetromino;
 import org.pg33.model.tetromino.TetrominoFactory;
-import org.pg33.view.SettingsView;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -36,14 +36,13 @@ public class GameController extends ConfigurationController {
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     static final Logger logger = LoggerFactory.getLogger(GameController.class);
-
+    public final HighScoresModel highScoresModel = HighScoresModel.getInstance();
     // Settings are saved to the settings instance in settings controller and can be accessed using getters
     private final SettingsModel settingsModel = SettingsModel.getInstance();
-    private StageController stageController;
-
     //FXML access to scene components
     @FXML
     public TextField enterNameField;
+    private StageController stageController;
     @FXML
     private Label scoreLabel;
     @FXML
@@ -300,7 +299,7 @@ public class GameController extends ConfigurationController {
          */
 
         int rowsCleared = 0;
-        while(true) {
+        while (true) {
             int fullRow = findLowestFullRow(grid);
 //                    if (fullRow == -1) break; // Wasn't sure if these were a required duplicate
 //                    clearRow(grid, fullRow);  // or accidental duplicate
@@ -461,11 +460,15 @@ public class GameController extends ConfigurationController {
         gameOver();
     }
 
+    /**
+     * This Method adds the new High Score to the HighScores table and displays the New High Scores Screen
+     */
     public void newHighScoreGameOver() {
-        // show the New High Score game over screen, displays the players name and their currentScore
         logger.debug("New High Score by {}!!! but also, Game Over.", playerNameLabel.getText());
-        stageController.highScoresView.addHighScore(playerNameLabel.getText(), currentScore.getScore());
-        Integer position = stageController.highScoresView.getHighScorePosition(playerNameLabel.getText());
+
+        int position = highScoresModel.addHighScore(playerNameLabel.getText(), currentScore.getScore());
+        stageController.highScoresView.updateHighScores(highScoresModel.getHighScores());
+
         String scoreText;
         switch (position) {
             case 1: {
@@ -484,11 +487,18 @@ public class GameController extends ConfigurationController {
         playerScoreLabel.setText(scoreText);
         blurGameScreen(true);
         setScreenVisibility("newHighscore", true);
+        stageController.highScoresView.updateHighScores(highScoresModel.getHighScores());
     }
 
+    /**
+     * This Method check to see if the current game score is higher than any existing High Score.
+     * <br></br>
+     * If so, the score will be added and the New High Score Screen will be shown.<br>
+     * If not, Game Over Screen will be shown.
+     */
     public void endGame() {
         // TODO: Travel back in time and prevent Thanos from getting the Infinity Stones
-        if (stageController.highScoresView.checkHighScore(currentScore.getScore())) {
+        if (highScoresModel.checkHighScore(currentScore.getScore())) {
             newHighScoreGameOver();
         } else {
             gameOver();

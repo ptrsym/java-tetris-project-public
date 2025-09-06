@@ -1,12 +1,13 @@
 package org.pg33;
+
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import org.apache.commons.io.IOUtils;
 import org.pg33.controller.StageController;
-import org.pg33.view.SettingsView;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -72,7 +73,6 @@ public class Tetris extends Application {
     }
 
     public List<String> getSceneList() {
-        return IOUtils.readLines(Objects.requireNonNull(Tetris.class.getClassLoader()
-                .getResourceAsStream("JavaFX/scenes/")), StandardCharsets.UTF_8);
+        return IOUtils.readLines(Objects.requireNonNull(Tetris.class.getClassLoader().getResourceAsStream("JavaFX/scenes/")), StandardCharsets.UTF_8);
     }
 }

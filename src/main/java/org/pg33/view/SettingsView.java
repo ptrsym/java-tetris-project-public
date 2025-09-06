@@ -135,7 +135,7 @@ public class SettingsView {
 
     /**
      * Method to Return to the Main Menu, and get user to confirm whether to save the settings or not.
-     *
+     * <br><br>
      * @param actionEvent
      * The actionEvent produced by the FXML Element
      */

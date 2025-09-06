@@ -10,7 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Class to control the layout/view of the Settings Screen
+ * Class to control the layout/view of the Main Menu Screen
  */
 public class MainMenuView {
     /**

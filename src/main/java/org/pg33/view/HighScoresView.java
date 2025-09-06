@@ -141,4 +141,13 @@ public class HighScoresView {
             backToMainMenu();
         });
     }
+
+    /**
+     * This method is return this HighScoresView for other classes to utilise.
+     *
+     * @return This HighScoresView
+     */
+    public HighScoresView getHighScoresView() {
+        return this;
+    }
 }

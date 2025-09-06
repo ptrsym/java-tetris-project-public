@@ -7,10 +7,8 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
-import org.pg33.view.HighScoresView;
-import org.pg33.view.LoadingView;
-import org.pg33.view.MainMenuView;
-import org.pg33.view.SettingsView;
+import org.pg33.model.scores.HighScoresModel;
+import org.pg33.view.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -35,8 +33,9 @@ public class StageController {
     public MainMenuView mainMenuView;
     public LoadingView loadingView;
     public SettingsView settingsView;
-    public GameController gameController;
+    public GameView gameView;
     public HighScoresView highScoresView;
+    public GameController gameController;
     public Alert exitConfirmation;
     public Alert quitConfirmation;
     public Alert saveSettingsConfirmation;
@@ -55,12 +54,19 @@ public class StageController {
         this.quitConfirmation = new Alert(Alert.AlertType.CONFIRMATION, "Are you sure you want to quit your current game?", ButtonType.YES, ButtonType.NO);
         this.saveSettingsConfirmation = new Alert(Alert.AlertType.CONFIRMATION, "Do you want to save the settings?", ButtonType.YES, ButtonType.NO);
         this.saveHighScoresConfirmation = new Alert(Alert.AlertType.CONFIRMATION, "Do you want to save the your High Score?", ButtonType.YES, ButtonType.NO);
+        this.loadScreens();
+        this.gameController = new GameController();
+        this.gameController.injectStageController(this);
     }
 
-    public void loadScreens() throws IOException {
+    public void loadScreens() {
         // Load all FXML screens into memory from screenList names
         for (String screen : screenList) {
-            screens.put(screen, loadScreen(screen));
+            try {
+                screens.put(screen, loadScreen(screen));
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         }
 
         logger.info("All screens loaded: {}", screens.keySet());
@@ -81,30 +87,30 @@ public class StageController {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
         Parent screen = loader.load();
 
-        // Inject this StageController into the screen's controller
-        Object controller = loader.getController();
-        if (controller instanceof LoadingView) {
-            ((LoadingView) controller).injectStageController(this);
-            this.loadingView = (LoadingView) controller;
+        // Inject this StageController into the screen's viewController
+        Object viewController = loader.getController();
+        if (viewController instanceof LoadingView) {
+            ((LoadingView) viewController).injectStageController(this);
+            this.loadingView = (LoadingView) viewController;
         }
-        if (controller instanceof MainMenuView) {
-            ((MainMenuView) controller).injectStageController(this);
-            this.mainMenuView = (MainMenuView) controller;
+        if (viewController instanceof MainMenuView) {
+            ((MainMenuView) viewController).injectStageController(this);
+            this.mainMenuView = (MainMenuView) viewController;
         }
-        if (controller instanceof SettingsView) {
-            ((SettingsView) controller).injectStageController(this);
-            this.settingsView = (SettingsView) controller;
+        if (viewController instanceof SettingsView) {
+            ((SettingsView) viewController).injectStageController(this);
+            this.settingsView = (SettingsView) viewController;
         }
-        if (controller instanceof GameController) {
-            ((GameController) controller).injectStageController(this);
-            this.gameController = (GameController) controller;
+        if (viewController instanceof GameView) {
+            ((GameView) viewController).injectStageController(this);
+            this.gameView = (GameView) viewController;
         }
-        if (controller instanceof HighScoresView) {
-            ((HighScoresView) controller).injectStageController(this);
-            this.highScoresView = (HighScoresView) controller;
-            this.highScoresView.updateHighScores(this.gameController.highScoresModel.getHighScores());
+        if (viewController instanceof HighScoresView) {
+            ((HighScoresView) viewController).injectStageController(this);
+            this.highScoresView = (HighScoresView) viewController;
+            this.highScoresView.updateHighScores(HighScoresModel.getInstance().getHighScores());
         }
-        // Add other controller types as needed here and in the screensList.
+        // Add other viewController types as needed here and in the screensList.
 
         return screen;
     }

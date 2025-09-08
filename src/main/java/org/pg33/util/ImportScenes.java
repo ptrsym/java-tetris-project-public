@@ -4,7 +4,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import org.apache.commons.io.IOUtils;
 import org.pg33.Tetris;
-import org.pg33.view.SettingsView;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

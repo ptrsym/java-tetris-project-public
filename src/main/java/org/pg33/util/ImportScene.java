@@ -3,7 +3,6 @@ package org.pg33.util;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import org.pg33.Tetris;
-import org.pg33.view.SettingsView;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -35,6 +34,6 @@ public class ImportScene {
         assert urlScene != null;
         Scene scene = FXMLLoader.load(urlScene);
 
-        return FXMLLoader.load(urlScene);
+        return scene;
     }
 }

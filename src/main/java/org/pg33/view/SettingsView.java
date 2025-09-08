@@ -152,6 +152,4 @@ public class SettingsView {
             backToMainMenu();
         });
     }
-
-    // TODO: Add save settings to json file. Add File saving class in util to be able to pass the object and file name to it
 }

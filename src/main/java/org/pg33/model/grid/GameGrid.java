@@ -7,7 +7,6 @@ public class GameGrid extends BaseGrid {
     public GameGrid(int cols, int rows) {
         super();
         if (rows != cols * 2) {
-            // TODO: remove this once the fieldHeight settings correctly adjusts to the window size
             rows = cols * 2;
         }
         double percent = (double) 100 / cols;

@@ -3,7 +3,6 @@ package org.pg33.model.tetromino;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import org.pg33.model.SettingsModel;
-import org.pg33.view.SettingsView;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.util.ArrayList;

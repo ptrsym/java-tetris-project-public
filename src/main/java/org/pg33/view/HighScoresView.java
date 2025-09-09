@@ -7,6 +7,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import org.pg33.controller.StageController;
 import org.pg33.model.scores.HighScore;
+import org.pg33.model.scores.HighScoresModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -136,7 +137,7 @@ public class HighScoresView {
         stageController.saveSettingsConfirmation.showAndWait().ifPresent(response -> {
             if (response == ButtonType.YES) {
                 logger.debug("Return to Main Menu: Yes");
-                stageController.gameController.highScoresModel.saveHighScores();
+                HighScoresModel.getInstance().saveHighScores();
             }
             backToMainMenu();
         });

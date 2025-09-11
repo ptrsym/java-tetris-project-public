@@ -1,7 +1,11 @@
 package org.pg33.model;
 
+import com.google.gson.Gson;
+import org.pg33.util.CheckFile;
+import org.pg33.util.FileUtil;
+
 public class SettingsModel {
-    private static final SettingsModel instance = new SettingsModel();
+    private static SettingsModel instance = null;
     private Boolean aiPlayEnabled;
     private Boolean extendedPlayEnabled;
     private Boolean musicEnabled;
@@ -12,10 +16,52 @@ public class SettingsModel {
     private Integer musicVolume;
     private Integer soundFXVolume;
 
+    //Default constructor if no file provided
     private SettingsModel() {
+        aiPlayEnabled = false;
+        extendedPlayEnabled = false;
+        musicEnabled = false;
+        soundFXEnabled = false;
+        fieldWidth = 10;
+        fieldHeight = 20;
+        level = 1;
+        musicVolume = 100;
+        soundFXVolume = 100;
+    }
+
+    private SettingsModel(String file)
+    {
+        Gson gson = new Gson();
+        String json_string = FileUtil.loadFromJsonFile(file);
+
+        // Deserialize into a temporary object
+        SettingsModel loaded = gson.fromJson(json_string, SettingsModel.class);
+
+        // Copy loaded values into THIS instance
+        this.aiPlayEnabled = loaded.aiPlayEnabled;
+        this.extendedPlayEnabled = loaded.extendedPlayEnabled;
+        this.musicEnabled = loaded.musicEnabled;
+        this.soundFXEnabled = loaded.soundFXEnabled;
+        this.fieldWidth = loaded.fieldWidth;
+        this.fieldHeight = loaded.fieldHeight;
+        this.level = loaded.level;
+        this.musicVolume = loaded.musicVolume;
+        this.soundFXVolume = loaded.soundFXVolume;
+
+        System.out.println("SettingsModel loaded from file: " + file);
     }
 
     public static SettingsModel getInstance() {
+        //Lazy initialization of Settings model for argumented construction
+        //Lazy because it'll only initialize after something asks for it, not because I'm lazy, which I am.
+        if(instance == null)
+        {
+            if(CheckFile.exists("Tetris-Settings.json")){
+                instance = new SettingsModel("Tetris-Settings.json");
+            }else {
+                instance = new SettingsModel();
+            }
+        }
         return instance;
     }
 

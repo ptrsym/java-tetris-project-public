@@ -18,7 +18,7 @@ import org.slf4j.LoggerFactory;
  * UI controller, game state, and input handler. No longer a god object - 
  * responsibilities are properly separated.
  */
-public class GameController extends ConfigurationController implements TetrisInputHandler.InputCommandHandler {
+public class GameController implements TetrisInputHandler.InputCommandHandler {
     /**
      * The Logger for this class.
      */

@@ -300,7 +300,7 @@ public class GameController extends ConfigurationController implements TetrisInp
     
     // Level management
     public void cLevel(double inter) {
-        int cLevel = (int) ((120 - inter) / 10 + 1);
+        int cLevel = (int) (180 - inter) / 2;
         uiController.updateLevelLabel(String.valueOf(cLevel));
     }
     

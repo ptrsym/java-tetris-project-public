@@ -243,10 +243,30 @@ public class TetrisGameEngine {
         }
         
         if (rowsCleared > 0) {
-            logger.debug("Rows cleared: {}", rowsCleared);
-            currentScore.processScore(1000, rowsCleared);
-            linesCleared += rowsCleared;
-            logger.debug("Score updated: {}", currentScore.getScore());
+            if (rowsCleared == 1) {
+                logger.debug("Rows cleared: {}", rowsCleared);
+                currentScore.processScore(100, rowsCleared);
+                linesCleared += rowsCleared;
+                logger.debug("Score updated: {}", currentScore.getScore());
+            }
+            if (rowsCleared == 2) {
+                logger.debug("Rows cleared: {}", rowsCleared);
+                currentScore.processScore(150, rowsCleared);
+                linesCleared += rowsCleared;
+                logger.debug("Score updated: {}", currentScore.getScore());
+            }
+            if (rowsCleared == 3) {
+                logger.debug("Rows cleared: {}", rowsCleared);
+                currentScore.processScore(200, rowsCleared);
+                linesCleared += rowsCleared;
+                logger.debug("Score updated: {}", currentScore.getScore());
+            }
+            if (rowsCleared == 4) {
+                logger.debug("Rows cleared: {}", rowsCleared);
+                currentScore.processScore(250, rowsCleared);
+                linesCleared += rowsCleared;
+                logger.debug("Score updated: {}", currentScore.getScore());
+            }
         }
         
         return rowsCleared;

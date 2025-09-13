@@ -7,6 +7,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import org.pg33.controller.StageController;
 import org.pg33.model.SettingsModel;
+import org.pg33.util.FileUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -117,7 +118,9 @@ public class SettingsView {
     public void injectStageController(StageController stageController) {
         this.stageController = stageController;
         logger.debug("Stage Controller Loaded: {}", this.stageController);
-        applySettings();
+        //Instead of lazy put constructors eval function here
+        SettingsModel.getInstance();
+        reapplySettings();
     }
 
     /**
@@ -149,7 +152,24 @@ public class SettingsView {
     /**
      * Method to save each property of the settingsView to the corresponding settingsModel values.
      */
-    private void applySettings() {
+    private void reapplySettings() {
+
+        //Set all view elements
+        settingExtendedPlayEnabled.setSelected(settingsModel.getExtendedPlayEnabled());
+        settingMusicEnabled.setSelected(settingsModel.getMusicEnabled());
+        settingSoundFXEnabled.setSelected(settingsModel.getSoundFXEnabled());
+        settingFieldWidth.setValue(settingsModel.getFieldWidth());
+        settingFieldHeight.setValue(settingsModel.getFieldHeight());
+        settingStartLevel.setValue(settingsModel.getLevel());
+        settingMusicVolume.setValue(settingsModel.getMusicVolume());
+        settingSoundFXVolume.setValue(settingsModel.getSoundFXVolume());
+    }
+    /**
+     * Method to save each property of the settingsView to the corresponding settingsModel values.
+     */
+    private void applyToModel(){
+        //Set model values based on what set in view
+        settingsModel.setExtendedPlayEnabled(settingExtendedPlayEnabled.isSelected());
         settingsModel.setMusicEnabled(settingMusicEnabled.isSelected());
         settingsModel.setSoundFXEnabled(settingSoundFXEnabled.isSelected());
         settingsModel.setExtendedPlayEnabled(settingExtendedPlayEnabled.isSelected());
@@ -177,10 +197,11 @@ public class SettingsView {
         stageController.saveSettingsConfirmation.showAndWait().ifPresent(response -> {
             if (response == ButtonType.YES) {
                 logger.debug("Return to Main Menu: Yes");
-                applySettings();
+                applyToModel();
+                FileUtil.saveToJson(SettingsModel.getInstance(), "Tetris-Settings.json");
             } else {
                 logger.debug("Return to Main Menu: No");
-                resetSettings();
+                reapplySettings();
             }
             backToMainMenu();
         });

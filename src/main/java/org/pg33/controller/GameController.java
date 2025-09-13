@@ -15,7 +15,7 @@ import org.slf4j.LoggerFactory;
  * UI controller, game state, and input handler. No longer a god object - 
  * responsibilities are properly separated.
  */
-public class GameController extends ConfigurationController implements TetrisInputHandler.InputCommandHandler {
+public class GameController implements TetrisInputHandler.InputCommandHandler {
     /**
      * The Logger for this class.
      */
@@ -57,7 +57,7 @@ public class GameController extends ConfigurationController implements TetrisInp
 
         // Initialize input handler
         inputHandler = new TetrisInputHandler(this);
-        
+
         // Setup UI when stage controller is available
         if (stageController != null) {
             setupUI();
@@ -69,7 +69,7 @@ public class GameController extends ConfigurationController implements TetrisInp
     public GameController getGameController() {
         return this;
     }
-    
+
     /**
      * Setup UI components after stage controller is injected
      */
@@ -286,7 +286,7 @@ public class GameController extends ConfigurationController implements TetrisInp
     
     // Level management
     public void cLevel(double inter) {
-        int cLevel = (int) ((120 - inter) / 10 + 1);
+        int cLevel = (int) (180 - inter) / 10;
         player1.updateLevelLabel(String.valueOf(cLevel));
     }
     

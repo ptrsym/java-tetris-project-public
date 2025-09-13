@@ -3,7 +3,6 @@ package org.pg33.view;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import org.pg33.controller.StageController;
@@ -136,14 +135,8 @@ public class HighScoresView {
      * @param actionEvent The actionEvent produced by the FXML Element
      */
     public void backButtonClicked(ActionEvent actionEvent) {
-        logger.debug("Return to Main Menu. Save High Scores, Yes or No?");
-        stageController.saveSettingsConfirmation.showAndWait().ifPresent(response -> {
-            if (response == ButtonType.YES) {
-                logger.debug("Return to Main Menu: Yes");
-                HighScoresModel.getInstance().saveHighScores();
-            }
-            backToMainMenu();
-        });
+        HighScoresModel.getInstance().saveHighScores();
+        backToMainMenu();
     }
 
     /**

@@ -39,7 +39,8 @@ public class TimeController extends AnimationTimer {
             cleared = gameController.getLinesCleared();
 
 
-            double newInterval = 180 - cleared * level;
+            double newInterval = 180 - (cleared / 10) * 10 * level;
+
             // Clamp to minimum interval
             if (newInterval < 10) {
                 newInterval = 10;

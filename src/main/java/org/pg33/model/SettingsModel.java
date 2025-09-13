@@ -9,7 +9,6 @@ import org.pg33.util.FileUtil;
  */
 public class SettingsModel {
     private static SettingsModel instance = null;
-    private static final SettingsModel instance = new SettingsModel();
     private Boolean extendedPlayEnabled;
     private Boolean musicEnabled;
     private Boolean soundFXEnabled;

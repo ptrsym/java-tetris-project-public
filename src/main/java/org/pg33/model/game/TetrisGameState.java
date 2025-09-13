@@ -21,6 +21,7 @@ public class TetrisGameState {
     
     private ArrayList<Tetromino> tetrominos;
     private GameScoreModel currentScore;
+    private Integer currentLevel;
     private Integer linesCleared;
     private GameGrid gameGrid;
     private GameStatus gameStatus;

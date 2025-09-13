@@ -24,8 +24,8 @@ public class TimeController extends AnimationTimer {
     private final int level;
     private double interval;
     private boolean paused = true;
-    private int cleared;
     private final GameController gameController;
+    private int currentLevel;
 
     public TimeController(GameController gameController) {
         this.gameController = gameController;
@@ -36,17 +36,14 @@ public class TimeController extends AnimationTimer {
     public void handle(long now) {
         if (!paused) {
             ticks++;
-            cleared = gameController.getLinesCleared();
-
-
-            double newInterval = 180 - (cleared / 10) * 10 * level;
-
+            int cleared = gameController.getLinesCleared() / 10;
+            currentLevel = level + cleared;
+            int newInterval = (200 - ((currentLevel * 10) / 2));
             // Clamp to minimum interval
             if (newInterval < 10) {
                 newInterval = 10;
             }
             interval = newInterval;
-
             // Perform action if enough ticks have passed
             if ((ticks - lastTick) >= interval) {
                 lastTick = ticks;
@@ -56,9 +53,7 @@ public class TimeController extends AnimationTimer {
     }
 
     private void drop() {
-        System.out.println("Current drop interval: " + interval + " " + level  + " " + cleared);
-
-        gameController.cLevel(interval);
+        gameController.cLevel(currentLevel);
 
         // Get active tetromino 
         Tetromino active = gameController.getActiveTetromino();
@@ -78,7 +73,7 @@ public class TimeController extends AnimationTimer {
     public void reset() {
         ticks = 0;
         lastTick = 0;
-        interval = 180;
+        interval = 0;
     }
 
     public void pause() {

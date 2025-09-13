@@ -25,7 +25,8 @@ public class TetrisGameState {
     private GameGrid gameGrid;
     private GameStatus gameStatus;
     private String playerName;
-    
+    private String playerType;
+
     public TetrisGameState() {
         reset();
     }
@@ -110,7 +111,11 @@ public class TetrisGameState {
     public void setPlayerName(String playerName) {
         this.playerName = playerName;
     }
-    
+
+    public String getPlayerType() { return playerType; }
+
+    public void setPlayerType(String playerType) { this.playerType = playerType; }
+
     public boolean isPlaying() {
         return gameStatus == GameStatus.PLAYING;
     }
@@ -122,4 +127,7 @@ public class TetrisGameState {
     public boolean isGameOver() {
         return gameStatus == GameStatus.GAME_OVER;
     }
+
+
+
 }

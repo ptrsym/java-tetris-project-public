@@ -2,10 +2,9 @@ package org.pg33.view;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.Slider;
+import javafx.scene.control.*;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
 import org.pg33.controller.StageController;
 import org.pg33.model.SettingsModel;
 import org.slf4j.Logger;
@@ -25,20 +24,44 @@ public class SettingsView {
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     static final Logger logger = LoggerFactory.getLogger(SettingsView.class);
+
+
     /**
      * The instance of SettingsModel class used to store current game settings.
      */
     private final SettingsModel settingsModel = SettingsModel.getInstance();
+
+
+    /**
+     * FXML HBox element which contains the Radio Buttons for Player 1's Type.
+     */
+    @FXML
+    private HBox player1RadioGroup;
+    /**
+     * FXML HBox element which contains the Radio Buttons for Player 2's Type.
+     */
+    @FXML
+    private HBox player2RadioGroup;
+    /**
+     * FXML ToggleGroup element for the Radio Buttons for Player 1's Type.
+     */
+    @FXML
+    private ToggleGroup player1ToggleGroup;
+    /**
+     * FXML ToggleGroup element for the Radio Buttons for Player 2's Type.
+     */
+    @FXML
+    private ToggleGroup player2ToggleGroup;
+    /**
+     * FXML StackPane element as the root element containing the layout for the settings screen.
+     */
+    @FXML
+    private StackPane screenSettings;
     /**
      * FXML Button element for the Back button.
      */
     @FXML
     private Button buttonBack;
-    /**
-     * FXML Checkbox element for the AI Play Enable setting.
-     */
-    @FXML
-    private CheckBox settingAIPlayEnabled;
     /**
      * FXML Checkbox element for the Extended Play Enable setting.
      */
@@ -84,6 +107,7 @@ public class SettingsView {
      */
     private StageController stageController;
 
+
     /**
      * This method is used to inject the StageController into the instance of this class, allowing it to access it to change screens etc.
      * <br>
@@ -107,7 +131,6 @@ public class SettingsView {
      * Method to reset the settingsView back to the settingsModel values.
      */
     private void resetSettings() {
-        settingAIPlayEnabled.setSelected(settingsModel.getAiPlayEnabled());
         settingExtendedPlayEnabled.setSelected(settingsModel.getExtendedPlayEnabled());
         settingMusicEnabled.setSelected(settingsModel.getMusicEnabled());
         settingSoundFXEnabled.setSelected(settingsModel.getSoundFXEnabled());
@@ -116,28 +139,38 @@ public class SettingsView {
         settingStartLevel.setValue(settingsModel.getLevel());
         settingMusicVolume.setValue(settingsModel.getMusicVolume());
         settingSoundFXVolume.setValue(settingsModel.getSoundFXVolume());
+        player1ToggleGroup.selectToggle(getRadioButtonByText(player1ToggleGroup, settingsModel.getPlayer1Type()));
+        player2ToggleGroup.selectToggle(getRadioButtonByText(player2ToggleGroup, settingsModel.getPlayer2Type()));
+        musicEnableCheckbox();
+        soundFXEnableCheckbox();
+        extendedModeEnableCheckbox();
     }
 
     /**
      * Method to save each property of the settingsView to the corresponding settingsModel values.
      */
     private void applySettings() {
-        settingsModel.setAiPlayEnabled(settingAIPlayEnabled.isSelected());
-        settingsModel.setExtendedPlayEnabled(settingExtendedPlayEnabled.isSelected());
         settingsModel.setMusicEnabled(settingMusicEnabled.isSelected());
         settingsModel.setSoundFXEnabled(settingSoundFXEnabled.isSelected());
+        settingsModel.setExtendedPlayEnabled(settingExtendedPlayEnabled.isSelected());
         settingsModel.setFieldWidth((int) settingFieldWidth.getValue());
         settingsModel.setFieldHeight((int) settingFieldHeight.getValue());
         settingsModel.setLevel((int) settingStartLevel.getValue());
         settingsModel.setMusicVolume((int) settingMusicVolume.getValue());
         settingsModel.setSoundFXVolume((int) settingSoundFXVolume.getValue());
+
+        settingsModel.setPlayer1Type(((RadioButton) player1ToggleGroup.getSelectedToggle()).getText());
+        settingsModel.setPlayer2Type(((RadioButton) player2ToggleGroup.getSelectedToggle()).getText());
+        musicEnableCheckbox();
+        soundFXEnableCheckbox();
+        extendedModeEnableCheckbox();
     }
 
     /**
      * Method to Return to the Main Menu, and get user to confirm whether to save the settings or not.
      * <br><br>
-     * @param actionEvent
-     * The actionEvent produced by the FXML Element
+     *
+     * @param actionEvent The actionEvent produced by the FXML Element
      */
     public void backButtonClicked(ActionEvent actionEvent) {
         logger.debug("Return to Main Menu. Save Settings, Yes or No?");
@@ -151,5 +184,83 @@ public class SettingsView {
             }
             backToMainMenu();
         });
+    }
+
+    /**
+     * Method to update the given Checkbox's text to Enabled/Disabled depending on it's selection state.
+     *
+     * @param checkBox The CheckBox element to update
+     */
+    public void setCheckboxLabel(CheckBox checkBox) {
+        if (checkBox.isSelected()) {
+            checkBox.setText("Enabled");
+        } else {
+            checkBox.setText("Disabled");
+        }
+    }
+
+    /**
+     * Method to set the Music Enable Checkbox Text and enable/disable the volume slider.
+     */
+    public void musicEnableCheckbox() {
+
+        setCheckboxLabel(settingMusicEnabled);
+        settingMusicVolume.setDisable(!settingMusicEnabled.isSelected());
+    }
+
+    /**
+     * Method to set the Sound FX Enable Checkbox Text and enable/disable the volume slider.
+     */
+    public void soundFXEnableCheckbox() {
+
+        setCheckboxLabel(settingSoundFXEnabled);
+        settingSoundFXVolume.setDisable(!settingSoundFXEnabled.isSelected());
+    }
+
+    /**
+     * Method to set the Extended Play Enable Checkbox Text and enable/disable the Radio group.
+     */
+    public void extendedModeEnableCheckbox() {
+
+        setCheckboxLabel(settingExtendedPlayEnabled);
+        player2RadioGroup.setDisable(!settingExtendedPlayEnabled.isSelected());
+    }
+
+    /**
+     * Method triggered by Radio Button to set the Music Enable Checkbox Text and enable/disable the volume slider.
+     */
+    public void musicEnableCheckbox(ActionEvent actionEvent) {
+        musicEnableCheckbox();
+    }
+
+    /**
+     * Method triggered by Radio Button to set the Sound FX Enable Checkbox Text and enable/disable the volume slider.
+     */
+    public void soundFXEnableCheckbox(ActionEvent actionEvent) {
+        soundFXEnableCheckbox();
+    }
+
+    /**
+     * Method triggered by Radio Button to set the Extended Play Enable Checkbox Text and enable/disable the Radio group.
+     */
+    public void extendedModeEnableCheckbox(ActionEvent actionEvent) {
+        extendedModeEnableCheckbox();
+    }
+
+    /**
+     * Method to get the RadioButton in a Toggle Group by its text value.
+     *
+     * @param toggleGroup The ToggleGroup to look for the RadioButton
+     * @param string      The Text String to compare to the RadioButton Text
+     * @return The Matching RadioButton or null if not found
+     */
+    private RadioButton getRadioButtonByText(ToggleGroup toggleGroup, String string) {
+        for (Toggle toggle : toggleGroup.getToggles()) {
+            RadioButton radioButton = (RadioButton) toggle;
+            if (radioButton.getText().equals(string)) {
+                return radioButton;
+            }
+        }
+        return null;
     }
 }

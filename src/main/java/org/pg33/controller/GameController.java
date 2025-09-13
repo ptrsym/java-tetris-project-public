@@ -2,14 +2,11 @@ package org.pg33.controller;
 
 import javafx.fxml.FXML;
 import org.pg33.controller.input.TetrisInputHandler;
-import org.pg33.controller.ui.TetrisUIController;
+import org.pg33.controller.ui.PlayerController;
 import org.pg33.engine.TetrisGameEngine;
 import org.pg33.model.SettingsModel;
 import org.pg33.model.game.TetrisGameState;
-import org.pg33.model.grid.GameGrid;
 import org.pg33.model.tetromino.Tetromino;
-import org.pg33.view.GameView;
-import org.pg33.view.HighScoresView;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -26,11 +23,12 @@ public class GameController extends ConfigurationController implements TetrisInp
     
     // Composed components - no longer god object
     private TetrisGameEngine gameEngine;
-    private TetrisUIController uiController;
     private TetrisInputHandler inputHandler;
     private TetrisGameState gameState;
     private TimeController timeController;
-    
+    private PlayerController player1;
+    private PlayerController player2;
+
     // Dependencies
     private final SettingsModel settingsModel = SettingsModel.getInstance();
     private StageController stageController;
@@ -45,14 +43,20 @@ public class GameController extends ConfigurationController implements TetrisInp
      * Initialize a new game by setting up all components
      */
     public void initGame() {
+        stageController.loadGameView();
+        player1 = new PlayerController(stageController.getStageController(), 1);
+
         // Initialize game state
-        gameState = new TetrisGameState();
+        gameState = player1.getGameState();
         
         // Initialize game engine
-        gameEngine = new TetrisGameEngine();
-        
+        gameEngine = player1.getGameEngine();
+
         // Reset time controller
         timeController = new TimeController(this);
+
+        // Initialize input handler
+        inputHandler = new TetrisInputHandler(this);
         
         // Setup UI when stage controller is available
         if (stageController != null) {
@@ -61,60 +65,40 @@ public class GameController extends ConfigurationController implements TetrisInp
         
         logger.debug("Game initialization complete");
     }
+
+    public GameController getGameController() {
+        return this;
+    }
     
     /**
      * Setup UI components after stage controller is injected
      */
     private void setupUI() {
-        HighScoresView highScoresView = stageController.highScoresView.getHighScoresView();
-        GameView gameView = stageController.gameView.getGameView();
-        gameView.injectGameController(this);
-        
+
+        stageController.changeSceneTo("Game");
+
         // Initialize UI controller
-        uiController = new TetrisUIController(gameView, highScoresView);
-        uiController.initializeGameUI(gameState);
-        
-        // Initialize input handler
-        inputHandler = new TetrisInputHandler(this);
-        
-        // Configure game grid
-        GameGrid gameGrid = configureGameGrid();
-        gameState.setGameGrid(gameGrid);
-        gameEngine.setGameGrid(gameGrid);
-        
+        player1.initializeGameUI(getActiveTetromino());
+
         // Configure next grid
-        configureNextGrid();
+        configureNextGrid(player1);
         
         // Update UI with initial state
-        updateUIFromGameState();
+        updateUILabels(player1);
     }
-    
-    /**
-     * Configure the main game grid
-     */
-    private GameGrid configureGameGrid() {
-        Tetromino activeTetromino = gameEngine.getActiveTetromino();
-        uiController.configureGameGrid(
-            settingsModel.getFieldWidth(), 
-            settingsModel.getFieldHeight(), 
-            activeTetromino
-        );
-        return uiController.getGameView().getGameGrid();
-    }
-    
+
     /**
      * Configure the next tetromino grid
      */
-    private void configureNextGrid() {
-        Tetromino nextTetromino = gameEngine.getNextTetromino();
-        uiController.configureNextGrid(nextTetromino);
+    private void configureNextGrid(PlayerController player) {
+        player.configureNextGrid();
     }
     
     /**
      * Update UI elements from current game state
      */
-    private void updateUIFromGameState() {
-        uiController.updateAllLabels(gameState);
+    private void updateUILabels(PlayerController player) {
+        player.updateAllLabels();
     }
 
     
@@ -137,15 +121,15 @@ public class GameController extends ConfigurationController implements TetrisInp
         
         if (rowsCleared > 0) {
             gameState.addLinesCleared(rowsCleared);
-            uiController.updateScoreLabel(gameEngine.getCurrentScore());
-            uiController.updateLinesClearedLabel(gameState.getLinesClearedString());
+            player1.updateScoreLabel(gameEngine.getCurrentScore());
+            player1.updateLinesClearedLabel(gameState.getLinesClearedString());
         }
         
         if (!gameEngine.spawnNextTetromino()) {
             endGame();
         } else {
-            uiController.showTetromino(gameEngine.getActiveTetromino());
-            configureNextGrid();
+            player1.showTetromino(gameEngine.getActiveTetromino());
+            configureNextGrid(player1);
         }
     }
     
@@ -177,7 +161,8 @@ public class GameController extends ConfigurationController implements TetrisInp
                 }
             }
         }
-        uiController.setGameGridFocus();
+//        stageController.layout();
+        player1.setGameGridFocus();
     }
     
     // InputCommandHandler implementation
@@ -223,10 +208,10 @@ public class GameController extends ConfigurationController implements TetrisInp
     public void togglePause() {
         if (timeController.getPaused()) {
             resumeGame();
-            uiController.resumeGame();
+            player1.resumeGame();
         } else {
             pauseGame();
-            uiController.pauseGame();
+            player1.pauseGame();
         }
     }
     
@@ -245,6 +230,7 @@ public class GameController extends ConfigurationController implements TetrisInp
     
     // Game state management methods
     public void startGame() {
+        gameState.setPlayerName(player1.getPlayerName());
         gameState.setGameStatus(TetrisGameState.GameStatus.PLAYING);
         timeController.start();
         timeController.resume();
@@ -255,7 +241,7 @@ public class GameController extends ConfigurationController implements TetrisInp
             }
         });
         
-        uiController.setGameGridFocus();
+        player1.setGameGridFocus();
     }
     
     public void restartGame() {
@@ -286,22 +272,22 @@ public class GameController extends ConfigurationController implements TetrisInp
     }
     
     public void endGame() {
-        gameState.setPlayerName(uiController.getPlayerName());
-        boolean isNewHighScore = uiController.isNewHighScore(gameEngine.getCurrentScore());
+//        gameState.setPlayerName(player1.getPlayerName());
+        boolean isNewHighScore = player1.isNewHighScore(gameEngine.getCurrentScore());
         
         if (isNewHighScore) {
             gameOver();
-            uiController.handleGameOver(gameState, true);
+            player1.handleGameOver(gameState, true);
         } else {
             gameOver();
-            uiController.handleGameOver(gameState, false);
+            player1.handleGameOver(gameState, false);
         }
     }
     
     // Level management
     public void cLevel(double inter) {
         int cLevel = (int) ((120 - inter) / 10 + 1);
-        uiController.updateLevelLabel(String.valueOf(cLevel));
+        player1.updateLevelLabel(String.valueOf(cLevel));
     }
     
     // Getters for compatibility

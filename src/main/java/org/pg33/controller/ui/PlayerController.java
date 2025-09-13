@@ -1,86 +1,110 @@
 package org.pg33.controller.ui;
 
+import org.pg33.controller.StageController;
+import org.pg33.engine.TetrisGameEngine;
 import org.pg33.model.game.TetrisGameState;
 import org.pg33.model.scores.HighScoresModel;
 import org.pg33.model.tetromino.Tetromino;
-import org.pg33.view.GameView;
+import org.pg33.view.PlayerView;
 import org.pg33.view.HighScoresView;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
  * Controller responsible for managing UI updates and interactions.
- * Handles updating game labels, managing screen visibility, and coordinating with GameView.
+ * Handles updating game labels, managing screen visibility, and coordinating with PlayerView.
  */
-public class TetrisUIController {
-    private static final Logger logger = LoggerFactory.getLogger(TetrisUIController.class);
+public class PlayerController {
+    private static final Logger logger = LoggerFactory.getLogger(PlayerController.class);
     
-    private GameView gameView;
+    private PlayerView playerView;
+    private TetrisGameState gameState;
+    private TetrisGameEngine gameEngine;
     private HighScoresView highScoresView;
     private final HighScoresModel highScoresModel = HighScoresModel.getInstance();
     
-    public TetrisUIController(GameView gameView, HighScoresView highScoresView) {
-        this.gameView = gameView;
-        this.highScoresView = highScoresView;
+    public PlayerController(StageController stageController, int player) {
+        this.gameState = new TetrisGameState();
+        this.gameEngine = new TetrisGameEngine();
+        if (player == 1) {
+            this.playerView = stageController.player1View.getGameView();
+        } else if (player == 2) {
+            this.playerView = stageController.player2View.getGameView();
+        }
+        this.playerView = stageController.player1View.getGameView();
+        this.highScoresView = stageController.highScoresView.getHighScoresView();
     }
     
     /**
      * Initialize the game UI for a new game
      */
-    public void initializeGameUI(TetrisGameState gameState) {
-        gameView.initGame();
-        updateAllLabels(gameState);
+    public void initializeGameUI(Tetromino tetromino) {
+        playerView.initGame();
+        updateAllLabels();
+        playerView.showTetromino(tetromino);
+        gameState.setGameGrid(playerView.getGameGrid());
+        gameEngine.setGameGrid(playerView.getGameGrid());
+        configureNextGrid();
     }
-    
+
     /**
      * Update all game labels with current state
      */
-    public void updateAllLabels(TetrisGameState gameState) {
+    public void updateAllLabels() {
         updateScoreLabel(gameState.getScoreValue());
         updateLinesClearedLabel(gameState.getLinesClearedString());
         updatePlayerNameLabel(gameState.getPlayerName());
+        updatePlayerTypeLabel(gameState.getPlayerType());
     }
     
     /**
      * Update the current score label
      */
     public void updateScoreLabel(int score) {
-        gameView.setCurrentScoreLabel(String.valueOf(score));
+        playerView.setCurrentScoreLabel(String.valueOf(score));
     }
     
     /**
      * Update the lines cleared label
      */
     public void updateLinesClearedLabel(String linesCleared) {
-        gameView.setLinesClearedLabel(linesCleared);
+        playerView.setLinesClearedLabel(linesCleared);
     }
     
     /**
      * Update the current level label
      */
     public void updateLevelLabel(String level) {
-        gameView.setCurrentLevelLabel(level);
+        playerView.setCurrentLevelLabel(level);
     }
     
     /**
-     * Update the player name label
+     * Update the player name labels
      */
     public void updatePlayerNameLabel(String playerName) {
-        gameView.setPlayerNameLabel(playerName);
+        playerView.setPlayerNameLabel(playerName);
+        playerView.setCurrentPlayerNameLabel(playerName);
     }
-    
+
+    /**
+     * Update the player type label
+     */
+    public void updatePlayerTypeLabel(String type) {
+        playerView.setCurrentPlayerTypeLabel(type);
+    }
+
     /**
      * Configure the game grid for a new game
      */
     public void configureGameGrid(int cols, int rows, Tetromino activeTetromino) {
-        gameView.reconfigureGameGrid(cols, rows, activeTetromino);
+        playerView.reconfigureGameGrid(cols, rows, activeTetromino);
     }
     
     /**
      * Configure the next block grid
      */
-    public void configureNextGrid(Tetromino nextTetromino) {
-        gameView.reconfigureNextGrid(nextTetromino);
+    public void configureNextGrid() {
+        playerView.reconfigureNextGrid(gameEngine.getNextTetromino());
     }
     
     /**
@@ -88,8 +112,8 @@ public class TetrisUIController {
      */
     public void updateTetrominoPosition(String direction) {
         // Delegate to game view - this could be enhanced to be more generic
-        // For now, maintaining compatibility with existing GameView method
-        if (gameView instanceof org.pg33.view.GameView) {
+        // For now, maintaining compatibility with existing PlayerView method
+        if (playerView instanceof PlayerView) {
             // We need to access the updateActiveTetrominoOnGrid method
             // This might need to be refactored further to make it more generic
         }
@@ -99,28 +123,28 @@ public class TetrisUIController {
      * Show a tetromino on the game grid
      */
     public void showTetromino(Tetromino tetromino) {
-        gameView.showTetromino(tetromino);
+        playerView.showTetromino(tetromino);
     }
     
     /**
      * Set focus on the game grid
      */
     public void setGameGridFocus() {
-        gameView.getFocusGameGrid();
+        playerView.getFocusGameGrid();
     }
     
     /**
      * Handle pause game UI changes
      */
     public void pauseGame() {
-        gameView.pauseGame();
+        playerView.pauseGame();
     }
     
     /**
      * Handle resume game UI changes
      */
     public void resumeGame() {
-        gameView.resumeGame();
+        playerView.resumeGame();
     }
     
     /**
@@ -130,7 +154,7 @@ public class TetrisUIController {
         if (isNewHighScore) {
             handleNewHighScore(gameState);
         }
-        gameView.gameOver(isNewHighScore);
+        playerView.gameOver(isNewHighScore);
     }
     
     /**
@@ -143,10 +167,11 @@ public class TetrisUIController {
         logger.debug("New High Score by {}!!! Score: {}", playerName, score);
         
         int position = highScoresModel.addHighScore(playerName, score);
+        //TODO: Move updating the HighScores out of PlayerController
         highScoresView.updateHighScores(highScoresModel.getHighScores());
         
         String scoreText = formatScorePosition(position, score);
-        gameView.setPlayerScoreLabel(scoreText);
+        playerView.setPlayerScoreLabel(scoreText);
     }
     
     /**
@@ -173,15 +198,23 @@ public class TetrisUIController {
      * Get the player name from the UI
      */
     public String getPlayerName() {
-        return gameView.getPlayerNameLabel();
+        return playerView.getPlayerNameLabel();
     }
     
     // Getters for injected dependencies
-    public GameView getGameView() {
-        return gameView;
+    public PlayerView getGameView() {
+        return playerView;
     }
-    
-    public HighScoresView getHighScoresView() {
-        return highScoresView;
+
+    public PlayerView getPlayerView() {
+        return playerView;
+    }
+
+    public TetrisGameState getGameState() {
+        return gameState;
+    }
+
+    public TetrisGameEngine getGameEngine() {
+        return gameEngine;
     }
 }

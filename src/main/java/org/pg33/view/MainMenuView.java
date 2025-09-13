@@ -5,6 +5,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.layout.Pane;
 import org.pg33.controller.StageController;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -23,6 +24,8 @@ public class MainMenuView {
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     static final Logger logger = LoggerFactory.getLogger(MainMenuView.class);
+    @FXML
+    private Pane mainMenuScreen;
 
     /**
      * FXML Button element for the Back button.
@@ -68,8 +71,8 @@ public class MainMenuView {
      */
     public void playGame(ActionEvent actionEvent) {
         logger.debug("Stage Controller change scene from MainMenu to: Game");
-        this.stageController.changeSceneTo("Game");
         this.stageController.gameController.initGame();
+//        this.stageController.changeSceneTo("Game");
     }
 
     /**

@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.effect.BoxBlur;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import org.pg33.controller.GameController;
@@ -36,11 +37,30 @@ public class GameView {
      */
     static final Logger logger = LoggerFactory.getLogger(GameView.class);
 
+
+    @FXML
+    private StackPane p1gameDetailsPane;
+    @FXML
+    private StackPane p2gameDetailsPane;
+
+    @FXML
+    private StackPane screenGame;
+    @FXML
+    private HBox gameScreen;
+
     /**
      * FXML TextField element for the player to enter their name.
      */
     @FXML
-    public TextField enterNameField;
+    private TextField enterNameField;
+    @FXML
+    private StackPane gameDetailsPane;
+
+
+    @FXML
+    private Label currentPlayerNameLabel;
+    @FXML
+    private Label currentPlayerTypeLabel;
     /**
      * FXML Label element for displaying the current game score for the active game.
      */
@@ -124,9 +144,9 @@ public class GameView {
     }
 
     /**
-     * This method is return this GameView for other classes to utilise.
+     * This method is return this PlayerView for other classes to utilise.
      *
-     * @return This GameView
+     * @return This PlayerView
      */
     public GameView getGameView() {
         return this;
@@ -154,6 +174,7 @@ public class GameView {
                 }
             }
         }
+//        stageController.layout();
         logger.debug("test");
     }
 
@@ -169,6 +190,21 @@ public class GameView {
         gameGridPane = gameGrid.getGrid();
         gameGridFrame.getChildren().add(gameGridPane); // Add new grid to screen inside the gridFrame StackPane
         showTetromino(tetromino);
+
+//        stageController.layout();
+    }
+
+    /**
+     * This Method reconfigures the gameGrid.
+     * <br><br>
+     * Removes all children from the gameGridFrame before recreating to not leave orphaned Panes
+     * Creates a new gameGrid with the given number of rows/cols
+     */
+    public void reconfigureGameGrid(int cols, int rows) {
+        gameGridFrame.getChildren().clear();
+        gameGrid = new GameGrid(cols, rows); // Create new Game Grid as per the field size settings
+        gameGridPane = gameGrid.getGrid();
+        gameGridFrame.getChildren().add(gameGridPane); // Add new grid to screen inside the gridFrame StackPane
     }
 
     /**
@@ -183,6 +219,8 @@ public class GameView {
         NextBlockGrid newGrid = new NextBlockGrid(tetromino);
         nextGrid = newGrid.getGrid();
         nextGridFrame.getChildren().add(newGrid.getGrid());
+//        stageController.layout();
+//        gameGrid.getGrid().layout();
     }
 
     /**
@@ -216,6 +254,7 @@ public class GameView {
      * Used in setScreenVisibility() when hiding other screens.
      */
     private void unblurGameScreen() {
+//        logger.debug("Unblur Game Screen.");
         stageController.getScene().lookup("#gameScreen").setEffect(null);
     }
 
@@ -223,20 +262,21 @@ public class GameView {
      * This Method hides or shows the screen of given name.
      * <br><br>
      * It will also blur the Game screen when displaying another screen, and unblur the Game Screen when hiding another screen.<br>
-     * fx:id of screen pane need to follow "{nameofscreenlowercase}Screen"
-     * E.G. pauseScreen=pause, gameoverScreen=gameover, newHighscoreScreen=newHighscore
+     * It uses the {@code fx:id} of the screen stackPane to search
+     * E.G. pauseScreen, gameoverScreen, newHighscoreScreen
      *
      * @param screen The name of the screen as a String
      * @param mode   True to show the given screen, False to Hide it
      */
     private void setScreenVisibility(String screen, Boolean mode) {
+//        logger.debug("{} visibility: {}", screen, mode);
         if (mode) {
             blurGameScreen();
         } else {
             unblurGameScreen();
         }
-        String lookup = "#" + screen + "Screen";
-        stageController.getScene().lookup(lookup).setVisible(mode);
+        stageController.lookupScreen(screen).setVisible(mode);
+//        logger.debug("{} visibility: {}", screen, mode);
     }
 
     /**
@@ -249,10 +289,10 @@ public class GameView {
     public void gameOver(boolean newHighScore) {
         if (newHighScore) {
             logger.debug("Game Over! New High Score!");
-            setScreenVisibility("newHighscore", true);
+            setScreenVisibility("newHighscoreScreen", true);
         } else {
             logger.debug("Game Over!");
-            setScreenVisibility("gameover", true);
+            setScreenVisibility("gameoverScreen", true);
         }
     }
 
@@ -279,19 +319,85 @@ public class GameView {
         return response.orElseThrow() == ButtonType.YES;
     }
 
+
     /**
      * This Method setups up the initial setup of the Game Screen for a new game.
      */
     public void initGame() {
-        setScreenVisibility("pause", false);
-        setScreenVisibility("newHighscore", false);
-        setScreenVisibility("gameover", false);
-        setScreenVisibility("start", true);
+        gameController = stageController.gameController.getGameController();
+
+        setScreenVisibility("pauseScreen", false);
+        setScreenVisibility("newHighscoreScreen", false);
+        setScreenVisibility("gameoverScreen", false);
+        setScreenVisibility("startScreen", true);
         enterNameField.setText(null);
         playerScoreLabel.setText(String.valueOf(0));
         linesClearedLabel.setText(String.valueOf(gameController.getLinesCleared()));
         currentLevelLabel.setText(String.valueOf(SettingsModel.getInstance().getLevel()));
+        // Maintain aspect Ratio
+        // Listener to adjust height from width changes
+//        gameDetailsPane.widthProperty().addListener((observable, oldWidth, newWidth) -> {
+//            double newHeight = newWidth.doubleValue() / 3;
+//            gameDetailsPane.setPrefHeight(newHeight);
+//        });
+//        // Listener to adjust width from height changes
+//        gameDetailsPane.heightProperty().addListener((observable, oldHeight, newHeight) -> {
+//            double newWidth = newHeight.doubleValue() * 3;
+//            gameDetailsPane.setPrefWidth(newWidth);
+//        });
+//        gameGridFrame.layout();
+//        stageController.layout();
+//        stageController.getScene();
+//        double minHeight = gameDetailsPane.getMinHeight();
+//        double minWidth = gameDetailsPane.getMinWidth();
+
+//        Region gameScreenParent = stageController.getRoot();
+//        gameScreenParent.layout();
+//        gameScreenParent.computeAreaInScreen();
+//        logger.debug("Game Screen Area: {}", gameScreenParent.computeAreaInScreen());
+//        gameDetailsParent.layout();
+//        gameDetailsPane
+//        gameDetailsPane.prefHeightProperty().bind((gameDetailsPane.widthProperty().getValue());
+//        gameDetailsPane.maxHeightProperty().bind(gameDetailsPane.widthProperty());
+
+
+
+//        Pane pane = new Pane();
+
+//        pane.prefWidthProperty().bind(pane.heightProperty());
+//        pane.getChildren().add(image);
+//        image.fitHeightProperty().bind(pane.heightProperty());
+//        image.fitWidthProperty().bind(pane.widthProperty());
+
+        // Maintain aspect Ratio
+        // Listener to adjust height from width changes
+//        primaryStage.widthProperty().addListener((observable, oldWidth, newWidth) -> {
+//            double newHeight = newWidth.doubleValue() / ASPECT_RATIO;
+//            primaryStage.setHeight(newHeight);
+//        });
+        // Listener to adjust width from height changes
+//        primaryStage.heightProperty().addListener((observable, oldHeight, newHeight) -> {
+//            double newWidth = newHeight.doubleValue() * ASPECT_RATIO;
+//            primaryStage.setWidth(newWidth);
+//        });
     }
+
+//    private void setGameScreenSize(DoubleProperty width, DoubleProperty height) {
+//        double aspectRatio = width.doubleValue() / height.doubleValue();
+//        // Maintain aspect Ratio
+//        // Listener to adjust height from width changes
+//        screenGame.widthProperty().addListener((observable, oldWidth, newWidth) -> {
+//            double newHeight = newWidth.doubleValue() / aspectRatio;
+//            gameScreen.setHeight(newHeight);
+//        });
+//        // Listener to adjust width from height changes
+//        stackPane.heightProperty().addListener((observable, oldHeight, newHeight) -> {
+//            double newWidth = newHeight.doubleValue() * aspectRatio;
+//            stackPane.setWidth(newWidth);
+//        });
+//        stackPane.minHeightProperty().bind(height);
+//        stackPane.minWidthProperty().bind(width);
+//    }
 
     /**
      * This Method confirms if the user wants to exit the game.
@@ -317,7 +423,7 @@ public class GameView {
      * @param actionEvent The actionEvent produced by the FXML Element
      */
     public void startGame(ActionEvent actionEvent) {
-        setScreenVisibility("start", false);
+        setScreenVisibility("startScreen", false);
         playerNameLabel.setText(enterNameField.getText());
         gameController.startGame();
     }
@@ -331,9 +437,9 @@ public class GameView {
      */
     public void restartGame(ActionEvent actionEvent) {
         logger.debug("Restart Game.");
-        setScreenVisibility("newHighscore", false);
-        setScreenVisibility("gameover", false);
-        setScreenVisibility("start", true);
+        setScreenVisibility("newHighscoreScreen", false);
+        setScreenVisibility("gameoverScreen", false);
+        setScreenVisibility("startScreen", true);
         gameController.restartGame();
     }
 
@@ -346,7 +452,7 @@ public class GameView {
      */
     public void pauseGame(ActionEvent actionEvent) {
         logger.debug("Game Paused.");
-        setScreenVisibility("pause", true);
+        setScreenVisibility("pauseScreen", true);
         gameController.pauseGame();
     }
 
@@ -357,7 +463,7 @@ public class GameView {
      */
     public void pauseGame() {
         logger.debug("Game Paused. P Key pressed.");
-        setScreenVisibility("pause", true);
+        setScreenVisibility("pauseScreen", true);
     }
 
     /**
@@ -369,7 +475,7 @@ public class GameView {
      */
     public void resumeGame(ActionEvent actionEvent) {
         logger.debug("Resume Game.");
-        setScreenVisibility("pause", false);
+        setScreenVisibility("pauseScreen", false);
         gameController.resumeGame();
     }
 
@@ -380,7 +486,7 @@ public class GameView {
      */
     public void resumeGame() {
         logger.debug("Resume Game. P Key pressed.");
-        setScreenVisibility("pause", false);
+        setScreenVisibility("pauseScreen", false);
     }
 
     /**
@@ -439,6 +545,23 @@ public class GameView {
 
     public void setPlayerNameLabel(String label) {
         this.playerNameLabel.setText(label);
+    }
+
+
+    public Label getCurrentPlayerNameLabel() {
+        return currentPlayerNameLabel;
+    }
+
+    public void setCurrentPlayerNameLabel(Label currentPlayerNameLabel) {
+        this.currentPlayerNameLabel = currentPlayerNameLabel;
+    }
+
+    public Label getCurrentPlayerTypeLabel() {
+        return currentPlayerTypeLabel;
+    }
+
+    public void setCurrentPlayerTypeLabel(Label currentPlayerTypeLabel) {
+        this.currentPlayerTypeLabel = currentPlayerTypeLabel;
     }
 
 }

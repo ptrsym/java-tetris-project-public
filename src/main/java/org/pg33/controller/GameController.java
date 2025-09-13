@@ -299,8 +299,9 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     }
     
     // Level management
-    public void cLevel(double inter) {
-        int cLevel = (int) (180 - inter) / 10;
+    public void cLevel(int clevel) {
+        int cLevel;
+        cLevel = clevel;
         uiController.updateLevelLabel(String.valueOf(cLevel));
     }
     

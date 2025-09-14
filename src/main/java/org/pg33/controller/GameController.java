@@ -288,7 +288,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     public void cLevel(int clevel) {
         int cLevel;
         cLevel = clevel;
-        uiController.updateLevelLabel(String.valueOf(cLevel));
+        player1.updateLevelLabel(String.valueOf(cLevel));
     }
     
     // Getters for compatibility

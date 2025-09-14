@@ -4,6 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.Pane;
 import org.pg33.controller.StageController;
 import org.pg33.model.scores.HighScore;
 import org.pg33.model.scores.HighScoresModel;
@@ -32,6 +33,8 @@ public class HighScoresView {
      */
     @FXML
     public Button buttonBack;
+    @FXML
+    private Pane highscoresScreen;
     @FXML
     private Label labelHighScoreName0;
     @FXML

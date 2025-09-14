@@ -6,6 +6,8 @@ import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import org.pg33.controller.StageController;
 import org.slf4j.Logger;
@@ -28,6 +30,8 @@ public class LoadingView implements Initializable {
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     static final Logger logger = LoggerFactory.getLogger(LoadingView.class);
+    @FXML
+    private StackPane loadingScreen;
     /**
      * FXML ProgressBar element for the Loading Screen.
      */
@@ -63,7 +67,7 @@ public class LoadingView implements Initializable {
 
         if (loadingProgressBar != null) {
             // Splash screen - animate progress bar for 3 seconds
-            Timeline timeline = new Timeline(new KeyFrame(Duration.ZERO, new KeyValue(loadingProgressBar.progressProperty(), 0)), new KeyFrame(Duration.seconds(3), new KeyValue(loadingProgressBar.progressProperty(), 1)));
+            Timeline timeline = new Timeline(new KeyFrame(Duration.ZERO, new KeyValue(loadingProgressBar.progressProperty(), 0)), new KeyFrame(Duration.seconds(0.1), new KeyValue(loadingProgressBar.progressProperty(), 1)));
             timeline.setOnFinished(e -> stageController.changeSceneTo("MainMenu"));
             timeline.play();
         } else {

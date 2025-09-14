@@ -11,6 +11,10 @@ Button {
     -fx-background-color: #2e2e3bff;
 }
 
+.dialog-background {
+    -fx-background-color: #000000cc;
+}
+
 .grid-background {
     -fx-background-color: #18181eff;
 }
@@ -70,20 +74,20 @@ Button {
 
 
 .text-title {
-    -fx-font-size: 60.0;
+    -fx-font-size: 20.0;
     -fx-font-weight: bold;
 }
 
 .text-subtitle {
-    -fx-font-size: 24.0;
+    -fx-font-size: 18.0;
 }
 
 .text-heading {
-    -fx-font-size: 20.0;
+    -fx-font-size: 16.0;
 }
 
 .text-value {
-    -fx-font-size: 30.0;
+    -fx-font-size: 14.0;
 }
 
 .text-setting-option {

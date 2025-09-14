@@ -50,7 +50,10 @@ public class TetrisGameEngine {
     public void setGameGrid(GameGrid gameGrid) {
         this.gameGrid = gameGrid;
     }
-    
+
+    public TetrisGameEngine getEngine() {
+        return this;
+    }
     /**
      * Get the currently active tetromino
      */

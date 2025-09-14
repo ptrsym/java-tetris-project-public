@@ -4,9 +4,11 @@ import com.google.gson.Gson;
 import org.pg33.util.CheckFile;
 import org.pg33.util.FileUtil;
 
+/**
+ * This Model Class holds the current game settings, either loaded from default or JSON file in the same directory as the .jar.
+ */
 public class SettingsModel {
     private static SettingsModel instance = null;
-    private Boolean aiPlayEnabled;
     private Boolean extendedPlayEnabled;
     private Boolean musicEnabled;
     private Boolean soundFXEnabled;
@@ -15,10 +17,12 @@ public class SettingsModel {
     private Integer level;
     private Integer musicVolume;
     private Integer soundFXVolume;
+    private String player1Type;
+    private String player2Type;
+    private double aspetRatio;
 
     //Default constructor if no file provided
     private SettingsModel() {
-        aiPlayEnabled = false;
         extendedPlayEnabled = false;
         musicEnabled = false;
         soundFXEnabled = false;
@@ -38,7 +42,6 @@ public class SettingsModel {
         SettingsModel loaded = gson.fromJson(json_string, SettingsModel.class);
 
         // Copy loaded values into THIS instance
-        this.aiPlayEnabled = loaded.aiPlayEnabled;
         this.extendedPlayEnabled = loaded.extendedPlayEnabled;
         this.musicEnabled = loaded.musicEnabled;
         this.soundFXEnabled = loaded.soundFXEnabled;
@@ -66,7 +69,6 @@ public class SettingsModel {
     }
 
     // Member Functions: Getters
-    public Boolean getAiPlayEnabled() { return aiPlayEnabled; }
     public Boolean getExtendedPlayEnabled() { return extendedPlayEnabled; }
     public Boolean getMusicEnabled() { return musicEnabled; }
     public Boolean getSoundFXEnabled() { return soundFXEnabled; }
@@ -75,9 +77,11 @@ public class SettingsModel {
     public Integer getLevel() { return level; }
     public Integer getMusicVolume() { return musicVolume; }
     public Integer getSoundFXVolume() { return soundFXVolume; }
+    public String getPlayer1Type() { return player1Type; }
+    public String getPlayer2Type() { return player2Type; }
+    public double getAspetRatio() { return aspetRatio; }
 
     // Member Functions: Setters
-    public void setAiPlayEnabled(Boolean status) { this.aiPlayEnabled = status; }
     public void setExtendedPlayEnabled(Boolean status) { this.extendedPlayEnabled = status; }
     public void setMusicEnabled(Boolean status) { this.musicEnabled = status; }
     public void setSoundFXEnabled(Boolean status) { this.soundFXEnabled = status; }
@@ -86,4 +90,7 @@ public class SettingsModel {
     public void setLevel(Integer level) { this.level = level; }
     public void setMusicVolume(Integer volume) { this.musicVolume = volume; }
     public void setSoundFXVolume(Integer volume) { this.soundFXVolume = volume; }
+    public void setPlayer1Type(String player1Type) { this.player1Type = player1Type; }
+    public void setPlayer2Type(String player2Type) { this.player2Type = player2Type; }
+    public void setAspetRatio(double aspetRatio) { this.aspetRatio = aspetRatio; }
 }

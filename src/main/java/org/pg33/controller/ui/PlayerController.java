@@ -162,11 +162,12 @@ public class PlayerController {
      */
     private void handleNewHighScore(TetrisGameState gameState) {
         String playerName = gameState.getPlayerName();
+        String type = gameState.getPlayerType();
         int score = gameState.getScoreValue();
         
         logger.debug("New High Score by {}!!! Score: {}", playerName, score);
-        
-        int position = highScoresModel.addHighScore(playerName, score);
+
+        int position = highScoresModel.addHighScore(playerName, score, type);
         //TODO: Move updating the HighScores out of PlayerController
         highScoresView.updateHighScores(highScoresModel.getHighScores());
         

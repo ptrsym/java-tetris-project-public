@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<StackPane fx:id="highscoresScreen" minHeight="630.0" minWidth="415.0" styleClass="background" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.HighScoresView">
+<StackPane fx:id="highscoresScreen" minHeight="630.0" minWidth="415.0" styleClass="background" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.HighScoresView">
     <children>
         <GridPane alignment="CENTER">
             <columnConstraints>
@@ -26,10 +26,12 @@
                 <GridPane fx:id="highscoresTable" GridPane.rowIndex="1">
                     <columnConstraints>
                         <ColumnConstraints fillWidth="false" halignment="RIGHT" />
-                        <ColumnConstraints fillWidth="false" hgrow="SOMETIMES" minWidth="15" />
+                        <ColumnConstraints fillWidth="false" hgrow="SOMETIMES" minWidth="15.0" />
                         <ColumnConstraints fillWidth="false" />
+                  <ColumnConstraints fillWidth="false" minWidth="10.0" prefWidth="100.0" />
                     </columnConstraints>
                     <rowConstraints>
+                  <RowConstraints fillHeight="false" minHeight="10.0" prefHeight="30.0" valignment="CENTER" />
                         <RowConstraints fillHeight="false" valignment="CENTER" />
                         <RowConstraints fillHeight="false" valignment="CENTER" />
                         <RowConstraints fillHeight="false" valignment="CENTER" />
@@ -42,7 +44,7 @@
                         <RowConstraints fillHeight="false" valignment="CENTER" />
                     </rowConstraints>
                     <children>
-                        <Label fx:id="labelHighScoreScore9" styleClass="text-value" text="10" GridPane.columnIndex="2" GridPane.rowIndex="9">
+                        <Label fx:id="labelHighScoreScore9" styleClass="text-value" text="10" GridPane.columnIndex="2" GridPane.rowIndex="10">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -50,7 +52,7 @@
                         <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                      </padding>
                         </Label>
-                        <Label fx:id="labelHighScoreScore8" styleClass="text-value" text="9" GridPane.columnIndex="2" GridPane.rowIndex="8">
+                        <Label fx:id="labelHighScoreScore8" styleClass="text-value" text="9" GridPane.columnIndex="2" GridPane.rowIndex="9">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -58,7 +60,7 @@
                         <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                      </padding>
                         </Label>
-                        <Label fx:id="labelHighScoreScore7" styleClass="text-value" text="8" GridPane.columnIndex="2" GridPane.rowIndex="7">
+                        <Label fx:id="labelHighScoreScore7" styleClass="text-value" text="8" GridPane.columnIndex="2" GridPane.rowIndex="8">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -66,7 +68,7 @@
                         <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                      </padding>
                         </Label>
-                        <Label fx:id="labelHighScoreScore6" styleClass="text-value" text="7" GridPane.columnIndex="2" GridPane.rowIndex="6">
+                        <Label fx:id="labelHighScoreScore6" styleClass="text-value" text="7" GridPane.columnIndex="2" GridPane.rowIndex="7">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -74,7 +76,7 @@
                         <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                      </padding>
                         </Label>
-                        <Label fx:id="labelHighScoreScore5" styleClass="text-value" text="6" GridPane.columnIndex="2" GridPane.rowIndex="5">
+                        <Label fx:id="labelHighScoreScore5" styleClass="text-value" text="6" GridPane.columnIndex="2" GridPane.rowIndex="6">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -82,7 +84,7 @@
                         <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                      </padding>
                         </Label>
-                        <Label fx:id="labelHighScoreScore4" styleClass="text-value" text="5" GridPane.columnIndex="2" GridPane.rowIndex="4">
+                        <Label fx:id="labelHighScoreScore4" styleClass="text-value" text="5" GridPane.columnIndex="2" GridPane.rowIndex="5">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -90,7 +92,7 @@
                         <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                      </padding>
                         </Label>
-                        <Label fx:id="labelHighScoreScore3" styleClass="text-value" text="4" GridPane.columnIndex="2" GridPane.rowIndex="3">
+                        <Label fx:id="labelHighScoreScore3" styleClass="text-value" text="4" GridPane.columnIndex="2" GridPane.rowIndex="4">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -98,7 +100,7 @@
                         <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                      </padding>
                         </Label>
-                        <Label fx:id="labelHighScoreScore2" styleClass="text-value" text="3" GridPane.columnIndex="2" GridPane.rowIndex="2">
+                        <Label fx:id="labelHighScoreScore2" styleClass="text-value" text="3" GridPane.columnIndex="2" GridPane.rowIndex="3">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -106,7 +108,7 @@
                         <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                      </padding>
                         </Label>
-                        <Label fx:id="labelHighScoreScore1" styleClass="text-value" text="2" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                        <Label fx:id="labelHighScoreScore1" styleClass="text-value" text="2" GridPane.columnIndex="2" GridPane.rowIndex="2">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -114,7 +116,7 @@
                         <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                      </padding>
                         </Label>
-                        <Label fx:id="labelHighScoreScore0" styleClass="text-value" text="1" GridPane.columnIndex="2">
+                        <Label fx:id="labelHighScoreScore0" styleClass="text-value" text="1" GridPane.columnIndex="2" GridPane.rowIndex="1">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -122,7 +124,7 @@
                         <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                      </padding>
                         </Label>
-                        <Label fx:id="labelHighScoreName9" styleClass="text-value" text="10" GridPane.rowIndex="9">
+                        <Label fx:id="labelHighScoreName9" styleClass="text-value" text="10" GridPane.rowIndex="10">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -133,7 +135,7 @@
                         <Insets />
                      </GridPane.margin>
                         </Label>
-                        <Label fx:id="labelHighScoreName8" styleClass="text-value" text="9" GridPane.rowIndex="8">
+                        <Label fx:id="labelHighScoreName8" styleClass="text-value" text="9" GridPane.rowIndex="9">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -144,7 +146,7 @@
                         <Insets />
                      </GridPane.margin>
                         </Label>
-                        <Label fx:id="labelHighScoreName7" styleClass="text-value" text="8" GridPane.rowIndex="7">
+                        <Label fx:id="labelHighScoreName7" styleClass="text-value" text="8" GridPane.rowIndex="8">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -155,7 +157,7 @@
                         <Insets />
                      </GridPane.margin>
                         </Label>
-                        <Label fx:id="labelHighScoreName6" styleClass="text-value" text="7" GridPane.rowIndex="6">
+                        <Label fx:id="labelHighScoreName6" styleClass="text-value" text="7" GridPane.rowIndex="7">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -166,7 +168,7 @@
                         <Insets />
                      </GridPane.margin>
                         </Label>
-                        <Label fx:id="labelHighScoreName5" styleClass="text-value" text="6" GridPane.rowIndex="5">
+                        <Label fx:id="labelHighScoreName5" styleClass="text-value" text="6" GridPane.rowIndex="6">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -177,7 +179,7 @@
                         <Insets />
                      </GridPane.margin>
                         </Label>
-                        <Label fx:id="labelHighScoreName4" styleClass="text-value" text="5" GridPane.rowIndex="4">
+                        <Label fx:id="labelHighScoreName4" styleClass="text-value" text="5" GridPane.rowIndex="5">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -188,7 +190,7 @@
                         <Insets />
                      </GridPane.margin>
                         </Label>
-                        <Label fx:id="labelHighScoreName3" styleClass="text-value" text="4" GridPane.rowIndex="3">
+                        <Label fx:id="labelHighScoreName3" styleClass="text-value" text="4" GridPane.rowIndex="4">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -199,7 +201,7 @@
                         <Insets />
                      </GridPane.margin>
                         </Label>
-                        <Label fx:id="labelHighScoreName2" styleClass="text-value" text="3" GridPane.rowIndex="2">
+                        <Label fx:id="labelHighScoreName2" styleClass="text-value" text="3" GridPane.rowIndex="3">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -210,7 +212,7 @@
                         <Insets />
                      </GridPane.margin>
                         </Label>
-                        <Label fx:id="labelHighScoreName1" styleClass="text-value" text="2" GridPane.rowIndex="1">
+                        <Label fx:id="labelHighScoreName1" styleClass="text-value" text="2" GridPane.rowIndex="2">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -221,7 +223,7 @@
                         <Insets />
                      </GridPane.margin>
                         </Label>
-                        <Label fx:id="labelHighScoreName0" styleClass="text-value" text="1">
+                        <Label fx:id="labelHighScoreName0" styleClass="text-value" text="1" GridPane.rowIndex="1">
                             <font>
                                 <Font size="20.0" />
                             </font>
@@ -232,7 +234,7 @@
                         <Insets />
                      </GridPane.margin>
                         </Label>
-                  <Label fx:id="labelHighScoreName61" layoutX="23.0" layoutY="337.0" styleClass="text-value" text=":" GridPane.columnIndex="1">
+                  <Label fx:id="labelHighScoreName61" layoutX="23.0" layoutY="337.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="1">
                      <font>
                         <Font size="20.0" />
                      </font>
@@ -240,7 +242,7 @@
                         <Insets bottom="5.0" left="2.0" right="10.0" top="5.0" />
                      </padding>
                   </Label>
-                  <Label fx:id="labelHighScoreName611" layoutX="52.0" layoutY="25.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                  <Label fx:id="labelHighScoreName611" layoutX="52.0" layoutY="25.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="2">
                      <font>
                         <Font size="20.0" />
                      </font>
@@ -248,7 +250,7 @@
                         <Insets bottom="5.0" left="2.0" right="10.0" top="5.0" />
                      </padding>
                   </Label>
-                  <Label fx:id="labelHighScoreName612" layoutX="52.0" layoutY="25.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                  <Label fx:id="labelHighScoreName612" layoutX="52.0" layoutY="25.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="3">
                      <font>
                         <Font size="20.0" />
                      </font>
@@ -256,7 +258,7 @@
                         <Insets bottom="5.0" left="2.0" right="10.0" top="5.0" />
                      </padding>
                   </Label>
-                  <Label fx:id="labelHighScoreName6121" layoutX="33.0" layoutY="25.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                  <Label fx:id="labelHighScoreName6121" layoutX="33.0" layoutY="25.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="4">
                      <font>
                         <Font size="20.0" />
                      </font>
@@ -264,7 +266,7 @@
                         <Insets bottom="5.0" left="2.0" right="10.0" top="5.0" />
                      </padding>
                   </Label>
-                  <Label fx:id="labelHighScoreName6111" layoutX="33.0" layoutY="25.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                  <Label fx:id="labelHighScoreName6111" layoutX="33.0" layoutY="25.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="5">
                      <font>
                         <Font size="20.0" />
                      </font>
@@ -272,7 +274,7 @@
                         <Insets bottom="5.0" left="2.0" right="10.0" top="5.0" />
                      </padding>
                   </Label>
-                  <Label fx:id="labelHighScoreName61211" layoutX="33.0" layoutY="25.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                  <Label fx:id="labelHighScoreName61211" layoutX="33.0" layoutY="25.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="6">
                      <font>
                         <Font size="20.0" />
                      </font>
@@ -280,7 +282,7 @@
                         <Insets bottom="5.0" left="2.0" right="10.0" top="5.0" />
                      </padding>
                   </Label>
-                  <Label fx:id="labelHighScoreName6122" layoutX="33.0" layoutY="25.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="6">
+                  <Label fx:id="labelHighScoreName6122" layoutX="33.0" layoutY="25.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="7">
                      <font>
                         <Font size="20.0" />
                      </font>
@@ -288,7 +290,7 @@
                         <Insets bottom="5.0" left="2.0" right="10.0" top="5.0" />
                      </padding>
                   </Label>
-                  <Label fx:id="labelHighScoreName61212" layoutX="33.0" layoutY="25.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="7">
+                  <Label fx:id="labelHighScoreName61212" layoutX="33.0" layoutY="25.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="8">
                      <font>
                         <Font size="20.0" />
                      </font>
@@ -296,7 +298,7 @@
                         <Insets bottom="5.0" left="2.0" right="10.0" top="5.0" />
                      </padding>
                   </Label>
-                  <Label fx:id="labelHighScoreName612121" layoutX="33.0" layoutY="25.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="8">
+                  <Label fx:id="labelHighScoreName612121" layoutX="33.0" layoutY="25.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="9">
                      <font>
                         <Font size="20.0" />
                      </font>
@@ -304,12 +306,116 @@
                         <Insets bottom="5.0" left="2.0" right="10.0" top="5.0" />
                      </padding>
                   </Label>
-                  <Label fx:id="labelHighScoreName612122" layoutX="33.0" layoutY="25.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="9">
+                  <Label fx:id="labelHighScoreName612122" layoutX="33.0" layoutY="25.0" styleClass="text-value" text=":" GridPane.columnIndex="1" GridPane.rowIndex="10">
                      <font>
                         <Font size="20.0" />
                      </font>
                      <padding>
                         <Insets bottom="5.0" left="2.0" right="10.0" top="5.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="labelHighScoreType4" layoutX="52.0" layoutY="148.0" styleClass="text-value" text="4" GridPane.columnIndex="3" GridPane.rowIndex="4">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="labelHighScoreType2" layoutX="52.0" layoutY="86.0" styleClass="text-value" text="2" GridPane.columnIndex="3" GridPane.rowIndex="2">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="labelHighScoreType7" layoutX="52.0" layoutY="241.0" styleClass="text-value" text="7" GridPane.columnIndex="3" GridPane.rowIndex="7">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="labelHighScoreType1" layoutX="52.0" layoutY="55.0" styleClass="text-value" text="1" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="labelHighScoreType9" layoutX="52.0" layoutY="303.0" styleClass="text-value" text="9" GridPane.columnIndex="3" GridPane.rowIndex="9">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="labelHighScoreType3" layoutX="52.0" layoutY="117.0" styleClass="text-value" text="3" GridPane.columnIndex="3" GridPane.rowIndex="3">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="labelHighScoreType5" layoutX="52.0" layoutY="179.0" styleClass="text-value" text="5" GridPane.columnIndex="3" GridPane.rowIndex="5">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="labelHighScoreType8" layoutX="52.0" layoutY="272.0" styleClass="text-value" text="8" GridPane.columnIndex="3" GridPane.rowIndex="8">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="labelHighScoreType6" layoutX="52.0" layoutY="210.0" styleClass="text-value" text="6" GridPane.columnIndex="3" GridPane.rowIndex="6">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="labelHighScoreType10" layoutX="52.0" layoutY="334.0" styleClass="text-value" text="10" GridPane.columnIndex="3" GridPane.rowIndex="10">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="labelHighScoreScore511" layoutX="87.0" layoutY="210.0" styleClass="text-value" text="Position">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="labelHighScoreScore911" layoutX="87.0" layoutY="334.0" styleClass="text-value" text="Name" GridPane.columnIndex="2">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                     </padding>
+                  </Label>
+                  <Label fx:id="labelHighScoreScore711" layoutX="87.0" layoutY="272.0" styleClass="text-value" text="Player Type" GridPane.columnIndex="3">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                     <padding>
+                        <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                      </padding>
                   </Label>
                     </children>

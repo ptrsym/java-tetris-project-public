@@ -61,8 +61,8 @@ public class HighScoresModel {
      * @param score The score the player achieved
      * @return The Integer of the position of the newly created High Score
      */
-    public int addHighScore(String name, Integer score) {
-        HighScore newScore = new HighScore(name, score);
+    public int addHighScore(String name, Integer score, String type) {
+        HighScore newScore = new HighScore(name, score, type);
 
         this.highScores.add(newScore);
         logger.info("New High Score Added: {}", newScore);

@@ -75,6 +75,27 @@ public class HighScoresView {
     private Label labelHighScoreScore8;
     @FXML
     private Label labelHighScoreScore9;
+    @FXML
+    private Label labelHighScoreType1;
+    @FXML
+    private Label labelHighScoreType2;
+    @FXML
+    private Label labelHighScoreType3;
+    @FXML
+    private Label labelHighScoreType4;
+    @FXML
+    private Label labelHighScoreType5;
+    @FXML
+    private Label labelHighScoreType6;
+    @FXML
+    private Label labelHighScoreType7;
+    @FXML
+    private Label labelHighScoreType8;
+    @FXML
+    private Label labelHighScoreType9;
+    @FXML
+    private Label labelHighScoreType10;
+
 
     /**
      * The instance of the StageController class used to control view classes.
@@ -107,6 +128,16 @@ public class HighScoresView {
         this.labelHighScoreScore7.setText(String.valueOf(highScores.get(7).score()));
         this.labelHighScoreScore8.setText(String.valueOf(highScores.get(8).score()));
         this.labelHighScoreScore9.setText(String.valueOf(highScores.get(9).score()));
+        this.labelHighScoreType1.setText(String.valueOf(highScores.get(0).type()));
+        this.labelHighScoreType2.setText(String.valueOf(highScores.get(1).type()));
+        this.labelHighScoreType3.setText(String.valueOf(highScores.get(2).type()));
+        this.labelHighScoreType4.setText(String.valueOf(highScores.get(3).type()));
+        this.labelHighScoreType5.setText(String.valueOf(highScores.get(4).type()));
+        this.labelHighScoreType6.setText(String.valueOf(highScores.get(5).type()));
+        this.labelHighScoreType7.setText(String.valueOf(highScores.get(6).type()));
+        this.labelHighScoreType8.setText(String.valueOf(highScores.get(7).type()));
+        this.labelHighScoreType9.setText(String.valueOf(highScores.get(8).type()));
+        this.labelHighScoreType10.setText(String.valueOf(highScores.get(9).type()));
         logger.info("HighScores Updated.");
     }
 

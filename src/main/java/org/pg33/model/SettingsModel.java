@@ -50,8 +50,12 @@ public class SettingsModel {
         this.level = loaded.level;
         this.musicVolume = loaded.musicVolume;
         this.soundFXVolume = loaded.soundFXVolume;
-
+        this.player1Type = loaded.player1Type;
+        this.player2Type = loaded.player2Type;
+        this.aspetRatio = loaded.aspetRatio;
         System.out.println("SettingsModel loaded from file: " + file);
+
+
     }
 
     public static SettingsModel getInstance() {
@@ -79,7 +83,6 @@ public class SettingsModel {
     public Integer getSoundFXVolume() { return soundFXVolume; }
     public String getPlayer1Type() { return player1Type; }
     public String getPlayer2Type() { return player2Type; }
-    public double getAspetRatio() { return aspetRatio; }
 
     // Member Functions: Setters
     public void setExtendedPlayEnabled(Boolean status) { this.extendedPlayEnabled = status; }

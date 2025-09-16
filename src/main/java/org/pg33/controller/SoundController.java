@@ -1,39 +1,89 @@
 package org.pg33.controller;
 
-import org.pg33.audio.Music;
-import org.pg33.audio.Effect;
 import org.pg33.model.SettingsModel;
+import javafx.scene.media.AudioClip;
+import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+
+import java.net.URL;
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.Objects;
 
 /**
  * SoundController manages all audio playback for the game.
- * It delegates short effects and music tracks to AudioAsset enums.
  */
 
 public class SoundController {
 
     private MediaPlayer currentMusic;
 
-    /**
-     * Plays a sound effect using the Effect enum.
-     *
-     * @param effect The sound effect to play
-     */
-    public void playEffect(Effect effect) {
-        if (SettingsModel.getInstance().getSoundFXEnabled()) {
-            effect.play();
-        }
-    }
-    /**
-     * Plays a music track using the Music enum.
-     *
-     * @param track The music track to play
-     */
-    public void playMusic(Music track) {
-        track.play();
-        currentMusic = track.getPlayer();
+    public enum Effect {
+        FEEDBACK,
+        CLICK
     }
 
+    private static final Map<Effect, String> PATHS = Map.of (
+      Effect.CLICK, "/sounds/click.wav",
+      Effect.FEEDBACK, "/sounds/feedback.wav"
+    );
+
+    private final Map<Effect, AudioClip> cache = new EnumMap<>(Effect.class);
+
+    /**
+     * Plays a short sound effect.
+     */
+    private void playEffect (Effect effect) {
+        if (!SettingsModel.getInstance().getSoundFXEnabled()) return;
+
+        AudioClip clip = cache.computeIfAbsent(effect, this::load);
+        if (clip != null) {
+            clip.setVolume(SettingsModel.getInstance().getSoundFXVolume() / 100.0);
+            clip.play();
+        }
+    }
+
+    /**
+     * Loads an AudioClip for the given effect safely.
+     */
+    private AudioClip load(Effect effect) {
+        String path = PATHS.get(effect);
+        if (path == null) return null;
+
+        URL url = Objects.requireNonNull(
+                getClass().getResource(path),
+                "SFX resource not found: " + path
+        );
+        return new AudioClip(url.toExternalForm());
+    }
+
+    public enum Music { THEME }
+
+    private static final Map<Music, String> MUSIC_PATHS = Map.of (
+            Music.THEME, "/sounds/theme.mp3"
+    );
+
+    /**
+     * Plays a music track.
+     */
+
+    public void playMusic(Music track) {
+        if (!SettingsModel.getInstance().getMusicEnabled()) return;
+
+        stopMusic(); // stop current track
+
+        String path = MUSIC_PATHS.get(track);
+        if (path == null) return;
+
+        Media media = new Media(Objects.requireNonNull(getClass().getResource(path),
+                "Music resource not found: " + path).toExternalForm());
+
+        currentMusic = new MediaPlayer(media);
+        currentMusic.setCycleCount(MediaPlayer.INDEFINITE);
+        currentMusic.setVolume(SettingsModel.getInstance().getMusicVolume()/100.0);
+        currentMusic.play();
+
+    }
     /**
      * Stops and disposes of the current music track.
      */
@@ -44,24 +94,27 @@ public class SoundController {
             currentMusic = null;
         }
     }
-
     /**
-     * Mutes all audio output.
+     * Pauses music audio output.
      */
-    public void muteAll() {
+    public void pauseMusic() {
         if (currentMusic != null) {
             currentMusic.pause();
         }
     }
 
     /**
-     * Unmutes and resumes music if enabled.
+     * resumes music if enabled.
      */
-    public void unmuteAll() {
+    public void unpauseMusic() {
         if (currentMusic != null && SettingsModel.getInstance().getMusicEnabled()) {
             currentMusic.play();
         }
     }
+
+    /**
+     * updates the currently playing track with new volume settings.
+     */
 
     public void updateMusicVolume() {
         if (currentMusic != null) {

@@ -1,52 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.net.*?>
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<StackPane fx:id="mainMenuScreen" minHeight="417.0" minWidth="313.0" styleClass="background" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.MainMenuView">
+<StackPane fx:id="mainMenuScreen" alignment="TOP_CENTER" minHeight="417.0" minWidth="313.0" prefHeight="620.0" prefWidth="490.0" styleClass="background" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.MainMenuView">
     <children>
-        <GridPane alignment="CENTER" StackPane.alignment="CENTER">
-            <columnConstraints>
-                <ColumnConstraints fillWidth="false" halignment="CENTER" />
-            </columnConstraints>
-            <rowConstraints>
-                <RowConstraints fillHeight="false" />
-                <RowConstraints fillHeight="false" />
-                <RowConstraints fillHeight="false" />
-                <RowConstraints fillHeight="false" />
-                <RowConstraints fillHeight="false" />
-            </rowConstraints>
-            <children>
-                <VBox alignment="CENTER">
-                    <children>
-                        <Label minHeight="84.0" minWidth="230.0" styleClass="text-title" text="BETRIS" />
-                        <Label minHeight="35.0" minWidth="263.0" styleClass="text-subtitle" text="It's better than Tetris" />
-                    </children>
-                </VBox>
-                <Button fx:id="buttonPlay" graphicTextGap="14.0" minHeight="50.0" minWidth="50.0" mnemonicParsing="false" onAction="#playGame" text="Play" GridPane.rowIndex="1">
-                    <padding>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-                    </padding>
-               <GridPane.margin>
-                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-               </GridPane.margin>
-                </Button>
-                <Button fx:id="buttonExit" mnemonicParsing="false" onAction="#exitGame" text="Exit Game" GridPane.rowIndex="4">
-               <GridPane.margin>
-                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-               </GridPane.margin></Button>
-                <Button fx:id="buttonHighScores" mnemonicParsing="false" onAction="#changeToHighScores" text="High Scores" GridPane.rowIndex="3">
-               <GridPane.margin>
-                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-               </GridPane.margin></Button>
-                <Button fx:id="buttonSettings" mnemonicParsing="false" onAction="#changeToSettings" text="Settings" GridPane.rowIndex="2">
-               <GridPane.margin>
-                  <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-               </GridPane.margin></Button>
-            </children>
-        </GridPane>
+      <VBox alignment="TOP_CENTER">
+         <children>
+            <VBox alignment="CENTER" spacing="30.0" VBox.vgrow="SOMETIMES">
+               <children>
+                        <Label alignment="CENTER" styleClass="text-title" text="BETRIS" textAlignment="CENTER" />
+                        <Label alignment="CENTER" styleClass="text-subtitle" text="It's better than Tetris" textAlignment="CENTER" />
+               </children>
+               <VBox.margin>
+                  <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+               </VBox.margin>
+            </VBox>
+            <VBox alignment="CENTER" spacing="30.0" VBox.vgrow="ALWAYS">
+               <children>
+                      <Button fx:id="buttonPlay" graphicTextGap="14.0" minHeight="50.0" minWidth="90.0" mnemonicParsing="false" onAction="#playGame" text="Play">
+                          <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                          </padding>
+                      </Button>
+                      <Button fx:id="buttonSettings" minWidth="90.0" mnemonicParsing="false" onAction="#changeToSettings" text="Settings">
+                     <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </padding>
+                  </Button>
+                      <Button fx:id="buttonHighScores" minWidth="90.0" mnemonicParsing="false" onAction="#changeToHighScores" text="High Scores" />
+                      <Button fx:id="buttonExit" minWidth="90.0" mnemonicParsing="false" onAction="#exitGame" text="Exit Game" />
+               </children>
+            </VBox>
+         </children>
+      </VBox>
     </children>
     <padding>
         <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />

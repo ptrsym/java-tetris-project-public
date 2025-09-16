@@ -67,7 +67,7 @@ public class LoadingView implements Initializable {
 
         if (loadingProgressBar != null) {
             // Splash screen - animate progress bar for 3 seconds
-            Timeline timeline = new Timeline(new KeyFrame(Duration.ZERO, new KeyValue(loadingProgressBar.progressProperty(), 0)), new KeyFrame(Duration.seconds(0.1), new KeyValue(loadingProgressBar.progressProperty(), 1)));
+            Timeline timeline = new Timeline(new KeyFrame(Duration.ZERO, new KeyValue(loadingProgressBar.progressProperty(), 0)), new KeyFrame(Duration.seconds(3), new KeyValue(loadingProgressBar.progressProperty(), 1)));
             timeline.setOnFinished(e -> stageController.changeSceneTo("MainMenu"));
             timeline.play();
         } else {

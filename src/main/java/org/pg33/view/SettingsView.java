@@ -131,29 +131,9 @@ public class SettingsView {
     }
 
     /**
-     * Method to reset the settingsView back to the settingsModel values.
-     */
-    private void resetSettings() {
-        settingExtendedPlayEnabled.setSelected(settingsModel.getExtendedPlayEnabled());
-        settingMusicEnabled.setSelected(settingsModel.getMusicEnabled());
-        settingSoundFXEnabled.setSelected(settingsModel.getSoundFXEnabled());
-        settingFieldWidth.setValue(settingsModel.getFieldWidth());
-        settingFieldHeight.setValue(settingsModel.getFieldHeight());
-        settingStartLevel.setValue(settingsModel.getLevel());
-        settingMusicVolume.setValue(settingsModel.getMusicVolume());
-        settingSoundFXVolume.setValue(settingsModel.getSoundFXVolume());
-        player1ToggleGroup.selectToggle(getRadioButtonByText(player1ToggleGroup, settingsModel.getPlayer1Type()));
-        player2ToggleGroup.selectToggle(getRadioButtonByText(player2ToggleGroup, settingsModel.getPlayer2Type()));
-        musicEnableCheckbox();
-        soundFXEnableCheckbox();
-        extendedModeEnableCheckbox();
-    }
-
-    /**
      * Method to save each property of the settingsView to the corresponding settingsModel values.
      */
     private void reapplySettings() {
-
         //Set all view elements
         settingExtendedPlayEnabled.setSelected(settingsModel.getExtendedPlayEnabled());
         settingMusicEnabled.setSelected(settingsModel.getMusicEnabled());
@@ -163,7 +143,14 @@ public class SettingsView {
         settingStartLevel.setValue(settingsModel.getLevel());
         settingMusicVolume.setValue(settingsModel.getMusicVolume());
         settingSoundFXVolume.setValue(settingsModel.getSoundFXVolume());
+
+        player1ToggleGroup.selectToggle(getRadioButtonByText(player1ToggleGroup, settingsModel.getPlayer1Type()));
+        player2ToggleGroup.selectToggle(getRadioButtonByText(player2ToggleGroup, settingsModel.getPlayer2Type()));
+        musicEnableCheckbox();
+        soundFXEnableCheckbox();
+        extendedModeEnableCheckbox();
     }
+
     /**
      * Method to save each property of the settingsView to the corresponding settingsModel values.
      */
@@ -213,9 +200,12 @@ public class SettingsView {
      * @param checkBox The CheckBox element to update
      */
     public void setCheckboxLabel(CheckBox checkBox) {
+        checkBox.getStyleClass().remove(1);
         if (checkBox.isSelected()) {
+            checkBox.getStyleClass().add("text-setting-option-enabled");
             checkBox.setText("Enabled");
         } else {
+            checkBox.getStyleClass().add("text-setting-option-disabled");
             checkBox.setText("Disabled");
         }
     }

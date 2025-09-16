@@ -1,6 +1,7 @@
 package org.pg33.controller.ui;
 
 import org.pg33.controller.StageController;
+import org.pg33.controller.TimeController;
 import org.pg33.engine.TetrisGameEngine;
 import org.pg33.model.game.TetrisGameState;
 import org.pg33.model.scores.HighScoresModel;
@@ -21,11 +22,13 @@ public class PlayerController {
     private TetrisGameState gameState;
     private TetrisGameEngine gameEngine;
     private HighScoresView highScoresView;
+    private TimeController timeController;
     private final HighScoresModel highScoresModel = HighScoresModel.getInstance();
     
     public PlayerController(StageController stageController, int player) {
         this.gameState = new TetrisGameState();
         this.gameEngine = new TetrisGameEngine();
+//        this.timeController = new TimeController(this);
         if (player == 1) {
             this.playerView = stageController.player1View.getGameView();
         } else if (player == 2) {
@@ -164,7 +167,7 @@ public class PlayerController {
         String playerName = gameState.getPlayerName();
         String type = gameState.getPlayerType();
         int score = gameState.getScoreValue();
-        
+
         logger.debug("New High Score by {}!!! Score: {}", playerName, score);
 
         int position = highScoresModel.addHighScore(playerName, score, type);
@@ -173,6 +176,8 @@ public class PlayerController {
         
         String scoreText = formatScorePosition(position, score);
         playerView.setPlayerScoreLabel(scoreText);
+        playerView.setCurrentPlayerTypeLabel(type);
+
     }
     
     /**

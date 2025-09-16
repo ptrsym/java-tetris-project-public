@@ -74,7 +74,7 @@ Button {
 
 
 .text-title {
-    -fx-font-size: 20.0;
+    -fx-font-size: 40.0;
     -fx-font-weight: bold;
 }
 
@@ -90,10 +90,35 @@ Button {
     -fx-font-size: 14.0;
 }
 
+.text-setting-heading {
+    -fx-font-size:16;
+    -fx-font-weight: bold;
+}
+
 .text-setting-option {
     -fx-font-size: 12.0;
+    -fx-text-fill: black;
+}
+
+.text-setting-option-enabled {
+    -fx-font-size: 12.0;
+    -fx-text-fill: green;
+}
+
+.text-setting-option-disabled {
+    -fx-font-size: 12.0;
+    -fx-text-fill: red;
 }
 
 .temporary-element {
     -fx-background-color: purple;
+}
+
+.text-highscore-heading {
+    -fx-font-size: 16;
+    -fx-font-weight: bold;
+}
+
+.text-highscore-value {
+    -fx-font-size: 18;
 }

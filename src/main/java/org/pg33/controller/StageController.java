@@ -9,7 +9,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
-import org.pg33.engine.TetrisGameEngine;
+import org.pg33.Tetris;
 import org.pg33.model.SettingsModel;
 import org.pg33.model.pane.ScreenPane;
 import org.pg33.model.scores.HighScoresModel;
@@ -21,7 +21,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 
 public class StageController {
     /**
@@ -64,12 +63,6 @@ public class StageController {
 
     private double prefHeight;
     private double prefWidth;
-
-//    public void setGameEngine(TetrisGameEngine gameEngine) {
-//        this.gameEngine = gameEngine;
-//    }
-
-//    private TetrisGameEngine gameEngine;
 
     public void setStage(Stage stage) {
         this.stage = stage;
@@ -145,6 +138,7 @@ public class StageController {
         logger.info("Loading fxml: {}", name);
         ArrayList<Object> list = new ArrayList<>();
         String fxmlPath = "/fxml/" + name + ".fxml";
+        FXMLLoader loadert = new FXMLLoader(Tetris.class.getResource(fxmlPath));
         FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
         try {
             list.add(loader.load());
@@ -245,7 +239,7 @@ public class StageController {
 
     public void updateAspectRatio(double width, double height) {
         double newAspectRatio = width / height;
-        settingsModel.setAspetRatio(newAspectRatio);
+        currentAspectRatio = newAspectRatio;
     }
 
     public StackPane lookupScreen(String screenName) {

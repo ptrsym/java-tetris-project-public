@@ -177,7 +177,6 @@ public class PlayerView {
                 }
             }
         }
-//        stageController.layout();
         logger.debug("test");
     }
 
@@ -193,8 +192,6 @@ public class PlayerView {
         gameGridPane = gameGrid.getGrid();
         gameGridFrame.getChildren().add(gameGridPane); // Add new grid to screen inside the gridFrame StackPane
         showTetromino(tetromino);
-
-//        stageController.layout();
     }
 
     /**
@@ -222,8 +219,6 @@ public class PlayerView {
         NextBlockGrid newGrid = new NextBlockGrid(tetromino);
         nextGrid = newGrid.getGrid();
         nextGridFrame.getChildren().add(newGrid.getGrid());
-//        stageController.layout();
-//        gameGrid.getGrid().layout();
     }
 
     /**
@@ -249,7 +244,6 @@ public class PlayerView {
      */
     private void blurGameScreen() {
         gameScreen.setEffect(new BoxBlur());
-//        stageController.getScene().lookup("#gameScreen").setEffect(new BoxBlur());
     }
 
     /**
@@ -258,9 +252,7 @@ public class PlayerView {
      * Used in setScreenVisibility() when hiding other screens.
      */
     private void unblurGameScreen() {
-//        logger.debug("Unblur Game Screen.");
         gameScreen.setEffect(null);
-//        stageController.getScene().lookup("#gameScreen").setEffect(null);
     }
 
     /**
@@ -274,14 +266,12 @@ public class PlayerView {
      * @param mode   True to show the given screen, False to Hide it
      */
     private void setScreenVisibility(String screen, Boolean mode) {
-//        logger.debug("{} visibility: {}", screen, mode);
         if (mode) {
             blurGameScreen();
         } else {
             unblurGameScreen();
         }
         stageController.lookupScreen(screen).setVisible(mode);
-//        logger.debug("{} visibility: {}", screen, mode);
     }
 
     /**
@@ -339,8 +329,6 @@ public class PlayerView {
         playerScoreLabel.setText(String.valueOf(0));
         linesClearedLabel.setText(String.valueOf(gameController.getLinesCleared()));
         currentLevelLabel.setText(String.valueOf(SettingsModel.getInstance().getLevel()));
-//        currentPlayerTypeLabel.setText();
-
     }
 
     /**
@@ -358,7 +346,6 @@ public class PlayerView {
         });
     }
 
-
     /**
      * This Method hides the Start Screen and triggers the GameController to start timers and to listen for key press events.
      * <br><br>
@@ -371,6 +358,7 @@ public class PlayerView {
 
         playerNameLabel.setText(enterNameField.getText());
         currentPlayerNameLabel.setText(enterNameField.getText());
+        //TODO: set type labels after moving game controller things to player controller
         gameController.startGame();
     }
 

@@ -6,9 +6,11 @@ import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import org.apache.commons.io.IOUtils;
+import org.pg33.audio.Music;
 import org.pg33.controller.StageController;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.pg33.controller.SoundController;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -76,6 +78,8 @@ public class Tetris extends Application {
         // Start with loading screen
         stageController.changeSceneTo("Loading");
         stageController.showStage();
+        SoundController soundController = new SoundController();
+        soundController.playMusic(Music.THEME);
 
         logger.info("Started Tetris with StackPane navigation.");
     }

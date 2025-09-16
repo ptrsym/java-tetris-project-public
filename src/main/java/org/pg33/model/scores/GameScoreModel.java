@@ -28,7 +28,7 @@ public class GameScoreModel
         int current_score = this.getScore();
         for(int i = 0; i < multiplier; i++)
         {
-            current_score += points * settingsModel.getLevel();
+            current_score += points;
         }
         this.setScore(current_score);
     }

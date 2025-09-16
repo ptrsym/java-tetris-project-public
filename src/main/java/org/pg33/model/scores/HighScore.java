@@ -5,8 +5,9 @@ package org.pg33.model.scores;
  *
  * @param name  The Name of the player who achieved this High Score
  * @param score The Score the player achieved
+ * @param type The type of player
  */
-public record HighScore(String name, Integer score) implements Comparable<HighScore> {
+public record HighScore(String name, Integer score, String type) implements Comparable<HighScore> {
 
     @Override
     public String toString() {

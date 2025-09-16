@@ -86,6 +86,8 @@ public class GameView {
      */
     @FXML
     private Label playerNameLabel;
+    @FXML
+    private Label playerNameLabel1;
     /**
      * FXML StackPane element that contains the Current Game Grid.
      */
@@ -334,7 +336,6 @@ public class GameView {
         playerScoreLabel.setText(String.valueOf(0));
         linesClearedLabel.setText(String.valueOf(gameController.getLinesCleared()));
         currentLevelLabel.setText(String.valueOf(SettingsModel.getInstance().getLevel()));
-        // Maintain aspect Ratio
         // Listener to adjust height from width changes
 //        gameDetailsPane.widthProperty().addListener((observable, oldWidth, newWidth) -> {
 //            double newHeight = newWidth.doubleValue() / 3;

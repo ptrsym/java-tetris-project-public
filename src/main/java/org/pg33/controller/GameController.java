@@ -217,6 +217,32 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             player1.pauseGame();
         }
     }
+
+    @Override
+    public void toggleMusic() {
+        if(!gameState.isPaused()) return;
+
+        boolean enabled = !settingsModel.getMusicEnabled();
+        settingsModel.setMusicEnabled(enabled);
+
+        if (enabled) {
+            SoundController.getInstance().playMusic(SoundController.Music.THEME);
+        } else {
+            SoundController.getInstance().stopMusic();
+        }
+    }
+
+    @Override
+    public void toggleSoundFX(){
+        if (!gameState.isPaused()) return;
+
+        boolean enabled = !settingsModel.getSoundFXEnabled();
+        settingsModel.setSoundFXEnabled(enabled);
+
+        if(enabled) {
+            SoundController.getInstance().playEffect(SoundController.Effect.FEEDBACK);
+        }
+    }
     
     /**
      * Inject the stage controller

@@ -2,6 +2,9 @@ package org.pg33.controller.input;
 
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import org.pg33.controller.GameController;
+import org.pg33.model.SettingsModel;
+import org.pg33.model.game.TetrisGameState;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -11,7 +14,7 @@ import org.slf4j.LoggerFactory;
  */
 public class TetrisInputHandler {
     private static final Logger logger = LoggerFactory.getLogger(TetrisInputHandler.class);
-    
+
     /**
      * Interface for handling input commands
      */
@@ -22,6 +25,8 @@ public class TetrisInputHandler {
         void rotate();
         void drop();
         void togglePause();
+        void toggleMusic();
+        void toggleSoundFX();
     }
     
     private InputCommandHandler commandHandler;
@@ -66,6 +71,14 @@ public class TetrisInputHandler {
             case SPACE -> {
                 logger.debug("Space key pressed - dropping piece");
                 commandHandler.drop();
+            }
+            case M -> {
+                logger.debug("Music key pressed - toggling music");
+                commandHandler.toggleMusic();
+            }
+            case S -> {
+                logger.debug("Sound key pressed - toggling soundfx");
+                commandHandler.toggleSoundFX();
             }
             default -> {
                 logger.debug("Unhandled key press: {}", keyCode);

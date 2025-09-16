@@ -9,6 +9,7 @@ import org.pg33.model.game.TetrisGameState;
 import org.pg33.model.tetromino.Tetromino;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.pg33.controller.SoundController;
 
 /**
  * Refactored GameController that acts as a coordinator between the game engine, 
@@ -118,11 +119,13 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     public void setTetrominoPosition() {
         logger.info("Piece hit bottom or another piece - spawning new one.");
         int rowsCleared = gameEngine.clearFullRows(gameState.getGameGrid().getGrid());
+        SoundController.getInstance().playEffect(SoundController.Effect.CLICK);
         
         if (rowsCleared > 0) {
             gameState.addLinesCleared(rowsCleared);
             player1.updateScoreLabel(gameEngine.getCurrentScore());
             player1.updateLinesClearedLabel(gameState.getLinesClearedString());
+            SoundController.getInstance().playEffect(SoundController.Effect.FEEDBACK);
         }
         
         if (!gameEngine.spawnNextTetromino()) {

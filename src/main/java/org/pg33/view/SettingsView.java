@@ -158,7 +158,6 @@ public class SettingsView {
             SoundController.getInstance().stopMusic();
         }
 
-
     }
 
     /**

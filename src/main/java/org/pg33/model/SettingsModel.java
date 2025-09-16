@@ -79,7 +79,6 @@ public class SettingsModel {
     public Integer getSoundFXVolume() { return soundFXVolume; }
     public String getPlayer1Type() { return player1Type; }
     public String getPlayer2Type() { return player2Type; }
-    public double getAspetRatio() { return aspetRatio; }
 
     // Member Functions: Setters
     public void setExtendedPlayEnabled(Boolean status) { this.extendedPlayEnabled = status; }

@@ -2,15 +2,12 @@ package org.pg33;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
-import org.apache.commons.io.IOUtils;
+import org.pg33.controller.SoundController;
 import org.pg33.controller.StageController;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.util.List;
-import java.util.Objects;
 
 public class Tetris extends Application {
     /**
@@ -49,7 +46,7 @@ public class Tetris extends Application {
         stageController.changeScreenTo("Loading");
         stageController.showStage();
 
-        SoundController.getInstance().playMusic(SoundController.Music.THEME);
+//        SoundController.getInstance().playMusic(SoundController.Music.THEME);
         logger.info("Started Tetris with StackPane navigation.");
     }
 }

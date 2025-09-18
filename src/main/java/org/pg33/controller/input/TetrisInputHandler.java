@@ -74,18 +74,11 @@ public class TetrisInputHandler {
             }
             case S -> {
                 logger.trace("S key pressed - toggling Sound Effects");
-
+                commandHandler.toggleSoundFX();
             }
             case M -> {
                 logger.trace("M key pressed - toggling Music");
-            }
-            case M -> {
-                logger.debug("Music key pressed - toggling music");
                 commandHandler.toggleMusic();
-            }
-            case S -> {
-                logger.debug("Sound key pressed - toggling soundfx");
-                commandHandler.toggleSoundFX();
             }
             default -> {
                 logger.trace("Unhandled key press: {}", keyCode);

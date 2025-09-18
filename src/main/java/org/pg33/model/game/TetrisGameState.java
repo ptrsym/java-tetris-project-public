@@ -280,7 +280,7 @@ public class TetrisGameState {
      * The number of lines cleared from the GameGrid
      */
     public void addLinesCleared(int lines) {
-        playerLogger.debug("Adding cleared lines: {}", lines);
+        playerLogger.trace("Adding cleared lines: {}", lines);
         this.linesCleared += lines;
     }
 

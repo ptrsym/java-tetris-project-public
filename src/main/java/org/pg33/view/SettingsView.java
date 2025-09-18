@@ -152,7 +152,7 @@ public class SettingsView {
         });
 
         if (settingMusicEnabled.isSelected()) {
-            SoundController.getInstance().playMusic(SoundController.Music.THEME);
+//            SoundController.getInstance().playMusic(SoundController.Music.THEME);
         } else {
             SoundController.getInstance().stopMusic();
         }

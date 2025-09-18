@@ -75,7 +75,7 @@ public class TimeController extends AnimationTimer {
     }
 
     private void drop() {
-        playerLogger.debug("Dropping Tetromino");
+        playerLogger.trace("Dropping Tetromino");
         playerController.updateLevelLabel(String.valueOf(currentLevel));
 
         // Get active tetromino 

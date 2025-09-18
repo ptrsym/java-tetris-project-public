@@ -14,7 +14,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Controller responsible for controlling and co-ordinating the players game.
- *
+ * <p>
  * Co-ordinates between the PlayerView, TetrisGameEngine, TimeController, TetrisGameState.
  */
 public class PlayerController {
@@ -232,7 +232,7 @@ public class PlayerController {
      * @return
      */
     public boolean checkCollision(int x, int y, int[][] shape) {
-        playerLogger.debug("Checking for collision.");
+        playerLogger.trace("Checking for collision.");
         return gameEngine.checkCollision(x, y, shape);
     }
 
@@ -244,7 +244,7 @@ public class PlayerController {
      * The Active Tetromino
      */
     public Tetromino getActiveTetromino() {
-        playerLogger.debug("Getting Active Tetromino.");
+        playerLogger.trace("Getting Active Tetromino.");
         return gameState.getActiveTetromino();
     }
 
@@ -272,7 +272,7 @@ public class PlayerController {
         }
 
         if (!gameEngine.spawnNextTetromino()) {
-            playerLogger.debug("Rows have been cleared.");
+            playerLogger.debug("Unable to add new Tetromino to Game Grid. GameOver!");
             endGame();
         } else {
             if (gameState.isCreateTetrominoRequired()) {
@@ -291,7 +291,7 @@ public class PlayerController {
      * The direction to move the Tetromino
      */
     public void updateActiveTetrominoOnGrid(String direction) {
-        playerLogger.debug("Updating Tetromino to move: {}", direction);
+        playerLogger.trace("Updating Tetromino to move: {}", direction);
         // For compatibility with existing TimeController - delegate to UI
         // This could be improved by having the engine handle visual updates directly
         Tetromino tetromino = getActiveTetromino();
@@ -348,13 +348,12 @@ public class PlayerController {
         }
     }
 
-    // Movement
-
+    //Methods: Movement
     /**
      * Attempts to move the Active Tetromino Left on the Game Grid.
      */
     public void moveLeft() {
-        playerLogger.debug("Player {} move left.", getPlayerNo());
+        playerLogger.trace("Player {} move left.", getPlayerNo());
         if (gameEngine.moveLeft()) {
             updateActiveTetrominoOnGrid("left");
         }
@@ -364,7 +363,7 @@ public class PlayerController {
      * Attempts to move the Active Tetromino Right on the Game Grid.
      */
     public void moveRight() {
-        playerLogger.debug("Player {} move right.", getPlayerNo());
+        playerLogger.trace("Player {} move right.", getPlayerNo());
         if (gameEngine.moveRight()) {
             updateActiveTetrominoOnGrid("right");
         }
@@ -374,7 +373,7 @@ public class PlayerController {
      * Attempts to move the Active Tetromino Down on the Game Grid.
      */
     public void moveDown() {
-        playerLogger.debug("Player {} move down.", getPlayerNo());
+        playerLogger.trace("Player {} move down.", getPlayerNo());
         if (gameEngine.moveDown()) {
             updateActiveTetrominoOnGrid("down");
         } else {
@@ -386,7 +385,7 @@ public class PlayerController {
      * Attempts to rotate the Active Tetromino on the Game Grid.
      */
     public void rotate() {
-        playerLogger.debug("Player {} move rotate.", getPlayerNo());
+        playerLogger.trace("Player {} move rotate.", getPlayerNo());
         gameEngine.rotate();
     }
 
@@ -394,7 +393,7 @@ public class PlayerController {
      * Drops the Active Tetromino to the lowest row on the Game Grid.
      */
     public void drop() {
-        playerLogger.debug("Player {} move drop.", getPlayerNo());
+        playerLogger.trace("Player {} move drop.", getPlayerNo());
         // Drop the piece step by step, updating UI for each movement
         while (gameEngine.moveDown()) {
             updateActiveTetrominoOnGrid("down");
@@ -403,6 +402,8 @@ public class PlayerController {
         setTetrominoPosition();
     }
 
+
+    //Methods:
     /**
      * Check if current score qualifies as a high score
      */

@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane fx:id="screenGamePlayer" styleClass="background" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.PlayerView">
+<StackPane fx:id="screenGamePlayer" styleClass="background" xmlns="http://javafx.com/javafx/21.0.8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.PlayerView">
   <children>
     <HBox fx:id="gameScreen" alignment="BOTTOM_CENTER" fillHeight="false" StackPane.alignment="BOTTOM_RIGHT">
       <children>

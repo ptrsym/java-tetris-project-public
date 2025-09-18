@@ -1,15 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.net.*?>
-<?import javafx.geometry.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<StackPane fx:id="screenGamePlayer" styleClass="background" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.PlayerView">
+<StackPane fx:id="screenGamePlayer" styleClass="background" xmlns="http://javafx.com/javafx/21.0.8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.PlayerView">
   <children>
     <HBox fx:id="gameScreen" alignment="BOTTOM_CENTER" fillHeight="false" StackPane.alignment="BOTTOM_RIGHT">
       <children>
+        <StackPane fx:id="gameGridFrame" styleClass="grid-border">
+          <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+          </padding>
+          <children>
+            <GridPane fx:id="gameGridPane" alignment="BOTTOM_RIGHT" gridLinesVisible="true" styleClass="grid-background">
+              <columnConstraints>
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="100.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="100.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="100.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="100.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="100.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+              </rowConstraints>
+            </GridPane>
+          </children>
+        </StackPane>
         <StackPane fx:id="gameDetailsPane">
           <children>
             <GridPane alignment="BOTTOM_RIGHT" StackPane.alignment="BOTTOM_RIGHT">
@@ -119,52 +169,9 @@
             </GridPane>
           </children>
         </StackPane>
-        <StackPane fx:id="gameGridFrame" styleClass="grid-border">
-          <padding>
-            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-          </padding>
-          <children>
-            <GridPane fx:id="gameGridPane" alignment="BOTTOM_RIGHT" gridLinesVisible="true" styleClass="grid-background">
-              <columnConstraints>
-                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
-                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="100.0" />
-                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
-                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="100.0" />
-                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
-                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="100.0" />
-                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
-                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="100.0" />
-                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
-                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="100.0" />
-                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
-                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
-                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
-                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
-                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-              </rowConstraints>
-            </GridPane>
-          </children>
-        </StackPane>
       </children>
     </HBox>
-    <StackPane fx:id="startScreen" styleClass="pause-background" visible="false">
+    <StackPane fx:id="startScreen" styleClass="pause-background">
       <children>
         <Group>
           <children>

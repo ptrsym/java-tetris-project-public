@@ -48,6 +48,8 @@ public class Tetris extends Application {
         // Start with loading screen
         stageController.changeScreenTo("Loading");
         stageController.showStage();
+
+        SoundController.getInstance().playMusic(SoundController.Music.THEME);
         logger.info("Started Tetris with StackPane navigation.");
     }
 }

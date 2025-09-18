@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import org.pg33.controller.SoundController;
 import org.pg33.controller.StageController;
 import org.pg33.model.SettingsModel;
 import org.pg33.util.FileUtil;
@@ -120,6 +121,42 @@ public class SettingsView {
         logger.debug("Stage Controller Loaded: {}", this.stageController);
         //Instead of lazy put constructors eval function here
         reapplySettings();
+
+        // Music enable/disable live update
+        settingMusicEnabled.selectedProperty().addListener((obs, oldVal, newVal) -> {
+            musicEnableCheckbox(); // update label and slider state
+            settingsModel.setMusicEnabled(newVal); // update model first
+            if (newVal) SoundController.getInstance().playMusic(SoundController.Music.THEME);
+            else SoundController.getInstance().stopMusic();
+        });
+
+        // Music volume slider live update
+        settingMusicVolume.valueProperty().addListener((obs, oldVal, newVal) -> {
+            settingsModel.setMusicVolume(newVal.intValue());
+            // MusicController will read volume from model internally when playing
+            SoundController.getInstance().updateMusicVolume();
+        });
+
+        // Sound FX volume slider live update with sample effect
+        settingSoundFXVolume.valueProperty().addListener((obs, oldVal, newVal) -> {
+            settingsModel.setSoundFXVolume(newVal.intValue());
+            // Play sample effect using current settings
+            if (settingSoundFXEnabled.isSelected()) {
+                SoundController.getInstance().playEffect(SoundController.Effect.FEEDBACK);
+            }
+        });
+
+        // Sound FX enable/disable label update
+        settingSoundFXEnabled.selectedProperty().addListener((obs, oldVal, newVal) -> {
+            soundFXEnableCheckbox(); // update label and slider state
+        });
+
+        if (settingMusicEnabled.isSelected()) {
+            SoundController.getInstance().playMusic(SoundController.Music.THEME);
+        } else {
+            SoundController.getInstance().stopMusic();
+        }
+
     }
 
     /**
@@ -160,13 +197,13 @@ public class SettingsView {
         //Set model values based on what set in view
         settingsModel.setExtendedPlayEnabled(settingExtendedPlayEnabled.isSelected());
         settingsModel.setMusicEnabled(settingMusicEnabled.isSelected());
+        settingsModel.setMusicVolume((int) settingMusicVolume.getValue());
         settingsModel.setSoundFXEnabled(settingSoundFXEnabled.isSelected());
+        settingsModel.setSoundFXVolume((int) settingSoundFXVolume.getValue());
         settingsModel.setExtendedPlayEnabled(settingExtendedPlayEnabled.isSelected());
         settingsModel.setFieldWidth((int) settingFieldWidth.getValue());
         settingsModel.setFieldHeight((int) settingFieldHeight.getValue());
         settingsModel.setLevel((int) settingStartLevel.getValue());
-        settingsModel.setMusicVolume((int) settingMusicVolume.getValue());
-        settingsModel.setSoundFXVolume((int) settingSoundFXVolume.getValue());
 
         //Set the Player types from the selected Radio Button for each player
         settingsModel.setPlayer1Type(((RadioButton) player1ToggleGroup.getSelectedToggle()).getText());

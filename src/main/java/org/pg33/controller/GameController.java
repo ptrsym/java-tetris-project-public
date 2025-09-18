@@ -11,6 +11,7 @@ import org.pg33.model.tetromino.TetrominoTypes;
 import org.pg33.view.PlayerView;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.pg33.controller.SoundController;
 
 /**
  * Refactored GameController that acts as a coordinator between the game engine, 

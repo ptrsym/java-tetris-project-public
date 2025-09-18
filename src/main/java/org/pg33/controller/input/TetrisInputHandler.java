@@ -35,72 +35,72 @@ public class TetrisInputHandler {
      */
     public void handleKeyPress(KeyEvent event) {
         if (commandHandler == null) {
-            logger.warn("No command handler set for input processing");
+            logger.error("No command handler set for input processing");
             return;
         }
         
         KeyCode keyCode = event.getCode();
-        logger.debug("Processing key press: {}", keyCode);
+        logger.trace("Processing key press: {}", keyCode);
         
         switch (keyCode) {
             case LEFT, COMMA -> {
-                logger.debug("Left key pressed - moving piece left");
+                logger.trace("Left key pressed - moving piece left");
                 commandHandler.moveLeft(keyCode);
             }
             case RIGHT, PERIOD -> {
-                logger.debug("Right key pressed - moving piece right");
+                logger.trace("Right key pressed - moving piece right");
                 commandHandler.moveRight(keyCode);
             }
             case DOWN, SPACE -> {
-                logger.debug("Down key pressed - moving piece down");
+                logger.trace("Down key pressed - moving piece down");
                 commandHandler.moveDown(keyCode);
             }
             case UP, L -> {
-                logger.debug("Up key pressed - rotating piece");
+                logger.trace("Up key pressed - rotating piece");
                 commandHandler.rotate(keyCode);
             }
             case CONTROL, SHIFT -> {
-                logger.debug("Space key pressed - dropping piece");
+                logger.trace("Space key pressed - dropping piece");
                 commandHandler.drop(keyCode);
             }
             case P -> {
-                logger.debug("P key pressed - toggling pause");
+                logger.trace("P key pressed - toggling pause");
                 commandHandler.togglePause();
             }
             case S -> {
-                logger.debug("S key pressed - toggling Sound Effects");
+                logger.trace("S key pressed - toggling Sound Effects");
 
             }
             case M -> {
-                logger.debug("M key pressed - toggling Music");
+                logger.trace("M key pressed - toggling Music");
             }
             default -> {
-                logger.debug("Unhandled key press: {}", keyCode);
+                logger.trace("Unhandled key press: {}", keyCode);
             }
         }
     }
     
-//    /**
-//     * Set the command handler for input processing
-//     */
-//    public void setCommandHandler(InputCommandHandler commandHandler) {
-//        this.commandHandler = commandHandler;
-//    }
+    /**
+     * Set the command handler for input processing
+     */
+    public void setCommandHandler(InputCommandHandler commandHandler) {
+        this.commandHandler = commandHandler;
+    }
     
-//    /**
-//     * Get the current command handler
-//     */
-//    public InputCommandHandler getCommandHandler() {
-//        return commandHandler;
-//    }
+    /**
+     * Get the current command handler
+     */
+    public InputCommandHandler getCommandHandler() {
+        return commandHandler;
+    }
     
     /**
      * Check if a specific key code represents a movement command
      */
     public static boolean isMovementKey(KeyCode keyCode) {
-        return keyCode == KeyCode.LEFT || 
-               keyCode == KeyCode.RIGHT || 
-               keyCode == KeyCode.DOWN || 
+        return keyCode == KeyCode.LEFT ||
+               keyCode == KeyCode.RIGHT ||
+               keyCode == KeyCode.DOWN ||
                keyCode == KeyCode.UP ||
                keyCode == KeyCode.COMMA ||
                keyCode == KeyCode.PERIOD ||
@@ -115,10 +115,10 @@ public class TetrisInputHandler {
         return keyCode == KeyCode.P || keyCode == KeyCode.S || keyCode == KeyCode.M || keyCode == KeyCode.CONTROL || keyCode == KeyCode.SHIFT;
     }
     
-//    /**
-//     * Check if a key code is handled by this input handler
-//     */
-//    public static boolean isHandledKey(KeyCode keyCode) {
-//        return isMovementKey(keyCode) || isGameControlKey(keyCode);
-//    }
+    /**
+     * Check if a key code is handled by this input handler
+     */
+    public static boolean isHandledKey(KeyCode keyCode) {
+        return isMovementKey(keyCode) || isGameControlKey(keyCode);
+    }
 }

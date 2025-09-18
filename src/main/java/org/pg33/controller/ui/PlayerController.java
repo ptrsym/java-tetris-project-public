@@ -13,18 +13,20 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Controller responsible for managing UI updates and interactions.
- * Handles updating game labels, managing screen visibility, and coordinating with PlayerView.
+ * Controller responsible for controlling and co-ordinating the players game.
+ *
+ * Co-ordinates between the PlayerView, TetrisGameEngine, TimeController, TetrisGameState.
  */
 public class PlayerController {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     private PlayerView playerView;
-    private TetrisGameState gameState;
-    private TetrisGameEngine gameEngine;
+    private final TetrisGameState gameState;
+    private final TetrisGameEngine gameEngine;
     private HighScoresView highScoresView;
-    private TimeController timeController;
-    private GameController gameController;
+    private final TimeController timeController;
+    private final GameController gameController;
+    private final StageController stageController;
     /**
      * Local Logger to print the Player Number in logs to distinguish errors between players.
      * <br><br>
@@ -36,19 +38,20 @@ public class PlayerController {
     public PlayerController(GameController gameController, StageController stageController, int playerNo, String playerType) {
         logger.debug("Creating Player {} PlayerController.", playerNo);
         this.gameController = gameController.getGameController();
+        this.stageController = stageController.getStageController();
         this.gameState = new TetrisGameState(playerNo, playerType);
         this.playerLogger = LoggerFactory.getLogger("PlayerController: " + getPlayerNo());
         this.gameEngine = new TetrisGameEngine(gameState);
         this.timeController = new TimeController(this);
 
         if (gameState.getPlayerNo() == 1) {
-            this.playerView = stageController.player1View.getGameView();
+            this.playerView = this.stageController.player1View.getGameView();
         } else if (gameState.getPlayerNo() == 2) {
-            this.playerView = stageController.player2View.getGameView();
+            this.playerView = this.stageController.player2View.getGameView();
         }
         this.playerView.injectPlayerController(this);
         this.playerView.injectGameController(gameController.getGameController());
-        this.highScoresView = stageController.highScoresView.getHighScoresView();
+
         playerLogger.debug("Player Controller created: {}", this);
         playerLogger.trace("{} - GameController: {}", this, gameController);
         playerLogger.trace("{} - gameState: {}", this, gameState);
@@ -63,7 +66,7 @@ public class PlayerController {
     public void initializeGameUI() {
         playerLogger.debug("Initializing Player {} Game UI.", getPlayerNo());
         playerView.initGame();
-        playerView.showTetromino(gameEngine.getActiveTetromino());
+        playerView.showTetromino(getActiveTetromino());
         gameState.setGameGrid(playerView.getGameGrid());
         gameEngine.setGameGrid(playerView.getGameGrid());
         configureNextGrid();
@@ -74,7 +77,8 @@ public class PlayerController {
         playerLogger.debug("Restarting Player {} Game.", getPlayerNo());
         stopGameTime();
         gameState.restartGame();
-        gameEngine.initializeGame(gameState);
+//        gameEngine.initializeGame(gameState);
+//        gameEngine = new TetrisGameEngine(gameState);
     }
 
     /**
@@ -128,7 +132,7 @@ public class PlayerController {
      * Configure the next block grid
      */
     public void configureNextGrid() {
-        playerView.reconfigureNextGrid(gameEngine.getNextTetromino());
+        playerView.reconfigureNextGrid(gameState.getNextTetromino());
     }
 
     /**
@@ -199,9 +203,8 @@ public class PlayerController {
         playerLogger.debug("Handling New High Score by {}!!! Score: {}", playerName, score);
 
         int position = highScoresModel.addHighScore(playerName, score, type);
-        //TODO: Move updating the HighScores out of PlayerController
-        highScoresView.updateHighScores(highScoresModel.getHighScores());
-        
+        stageController.highScoresView.updateHighScores(highScoresModel.getHighScores());
+
         String scoreText = formatScorePosition(position, score);
         playerView.setPlayerHighScoreScoreLabel(scoreText);
     }
@@ -236,13 +239,13 @@ public class PlayerController {
     // Delegation methods for compatibility with existing TimeController
 
     /**
-     * Gets the Active Tetromino for the player.
+     * Gets the Active Tetromino for the player from the Players GameState.
      * @return
      * The Active Tetromino
      */
     public Tetromino getActiveTetromino() {
         playerLogger.debug("Getting Active Tetromino.");
-        return gameEngine.getActiveTetromino();
+        return gameState.getActiveTetromino();
     }
 
     /**
@@ -252,7 +255,7 @@ public class PlayerController {
      */
     public Tetromino getNextTetromino() {
         playerLogger.debug("Getting Next Tetromino.");
-        return gameEngine.getNextTetromino();
+        return gameState.getNextTetromino();
     }
 
     /**
@@ -272,12 +275,12 @@ public class PlayerController {
             playerLogger.debug("Rows have been cleared.");
             endGame();
         } else {
-            if (gameEngine.isCreateTetrominoRequired()) {
-                playerLogger.debug("New Tetromino Required. Tetrominos array size: {}", gameEngine.getTetrominosSize());
+            if (gameState.isCreateTetrominoRequired()) {
+                playerLogger.debug("New Tetromino Required. Tetrominos array size: {}", gameState.getTetrominosSize());
                 gameController.createNewTetromino();
             }
-            playerLogger.debug("New Tetromino Not Required. Tetrominos array size: {}", gameEngine.getTetrominosSize());
-            showTetromino(gameEngine.getActiveTetromino());
+            playerLogger.debug("New Tetromino Not Required. Tetrominos array size: {}", gameState.getTetrominosSize());
+            showTetromino(getActiveTetromino());
             configureNextGrid();
         }
     }
@@ -291,7 +294,7 @@ public class PlayerController {
         playerLogger.debug("Updating Tetromino to move: {}", direction);
         // For compatibility with existing TimeController - delegate to UI
         // This could be improved by having the engine handle visual updates directly
-        Tetromino tetromino = gameEngine.getActiveTetromino();
+        Tetromino tetromino = getActiveTetromino();
 
         switch (direction) {
             case "down" -> {

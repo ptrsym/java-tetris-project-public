@@ -1,4 +1,4 @@
-package org.pg33.model.game;
+package org.pg33.model.pane;
 
 import javafx.scene.layout.StackPane;
 

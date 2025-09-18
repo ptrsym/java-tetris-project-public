@@ -8,6 +8,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 
+/**
+ * Controller responsible for time and automatic downward movement of Tetrominos in the Players current Game.
+ */
 public class TimeController extends AnimationTimer {
     /**
      * The Logger for this class.
@@ -20,21 +23,30 @@ public class TimeController extends AnimationTimer {
      */
     static final Logger logger = LoggerFactory.getLogger(TimeController.class);
 
+    //Variables: Local
     private long ticks = 0;
     private long lastTick = 0;
     private final int startLevel;
     private double interval;
     private boolean paused = true;
-    private final PlayerController playerController;
     private int currentLevel;
-
     /**
      * Local Logger to print the Player Number in logs to distinguish errors between players.
-     * <br><br>
+     * <p>
      * The Logger {@code logger}, is still used at the class level.
      */
-    private Logger playerLogger;
+    private final Logger playerLogger;
 
+
+    //Variables: Object
+    private final PlayerController playerController;
+
+
+    //Constructors
+    /**
+     * Creates a TimeController for the given PlayerController.
+     * @param playerController The PlayerController that this TimeController is associated with
+     */
     public TimeController(PlayerController playerController) {
         this.playerController = playerController;
         this.startLevel = SettingsModel.getInstance().getLevel();
@@ -63,6 +75,7 @@ public class TimeController extends AnimationTimer {
     }
 
     private void drop() {
+        playerLogger.debug("Dropping Tetromino");
         playerController.updateLevelLabel(String.valueOf(currentLevel));
 
         // Get active tetromino 

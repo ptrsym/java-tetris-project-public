@@ -122,7 +122,6 @@ public class StageController {
         if (viewController instanceof HighScoresView) {
             ((HighScoresView) viewController).injectStageController(this);
             this.highScoresView = (HighScoresView) viewController;
-            this.highScoresView.updateHighScores(HighScoresModel.getInstance().getHighScores());
         }
         // Add other viewController types as needed here and in the screensList.
 

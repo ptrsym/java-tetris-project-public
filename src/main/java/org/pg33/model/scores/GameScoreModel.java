@@ -12,6 +12,7 @@ public class GameScoreModel
     private int score;
 
     //Variables: Object
+    //TODO: Can settingsModel be removed from GameScore Model, it doesn't seem to be used.
     private SettingsModel settingsModel;
 
     //Methods: Setters

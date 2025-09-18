@@ -3,6 +3,7 @@ package org.pg33.engine;
 import javafx.scene.Node;
 import javafx.scene.layout.GridPane;
 import org.pg33.model.SettingsModel;
+import org.pg33.model.game.TetrisGameState;
 import org.pg33.model.grid.GameGrid;
 import org.pg33.model.scores.GameScoreModel;
 import org.pg33.model.tetromino.Tetromino;
@@ -20,28 +21,34 @@ import java.util.List;
 public class TetrisGameEngine {
     private static final Logger logger = LoggerFactory.getLogger(TetrisGameEngine.class);
     
-    private final SettingsModel settingsModel = SettingsModel.getInstance();
+    private static final SettingsModel settingsModel = SettingsModel.getInstance();
     
     private ArrayList<Tetromino> tetrominos;
     private GameScoreModel currentScore;
-    private Integer linesCleared;
     private GameGrid gameGrid;
-    
-    public TetrisGameEngine() {
-        initializeGame();
+    private TetrisGameState gameState;
+    /**
+     * Local Logger to print the Player Number in logs to distinguish errors between players.
+     * <br><br>
+     * The Logger {@code logger}, is still used at the class level.
+     */
+    private Logger playerLogger;
+
+    public TetrisGameEngine(TetrisGameState gameState) {
+        initializeGame(gameState);
     }
     
     /**
      * Initialize or reset the game engine for a new game
      */
-    public void initializeGame() {
-        currentScore = new GameScoreModel();
-        linesCleared = 0;
-        
+    public void initializeGame(TetrisGameState gameState) {
+        this.gameState = gameState.getGameState();
+        playerLogger = LoggerFactory.getLogger("GameEngine: " + gameState.getPlayerNo());
+        currentScore = this.gameState.getGameScore();
+
         // Initialize tetrominos array with active and next pieces
-        tetrominos = new ArrayList<>();
-        tetrominos.add(TetrominoFactory.createRandomTetromino(settingsModel.getFieldWidth()));
-        tetrominos.add(TetrominoFactory.createRandomTetromino(settingsModel.getFieldWidth()));
+        tetrominos = gameState.getTetrominos();
+        playerLogger.debug("New GameEngine Created: {}", this);
     }
     
     /**
@@ -114,7 +121,7 @@ public class TetrisGameEngine {
             active.moveLeft();
             return true;
         }
-        logger.debug("Collision detected when moving left, cannot move.");
+        playerLogger.debug("Collision detected when moving left, cannot move.");
         return false;
     }
     
@@ -127,7 +134,7 @@ public class TetrisGameEngine {
             active.moveRight();
             return true;
         }
-        logger.debug("Collision detected when moving right, cannot move.");
+        playerLogger.debug("Collision detected when moving right, cannot move.");
         return false;
     }
     
@@ -166,7 +173,7 @@ public class TetrisGameEngine {
      * @return true if new piece can be placed, false if game over
      */
     public boolean spawnNextTetromino() {
-        logger.debug("Tetromino position finalized. Swapping next to active and creating new next piece.");
+
         
         tetrominos.removeFirst();
         Tetromino active = getActiveTetromino();
@@ -177,14 +184,30 @@ public class TetrisGameEngine {
         
         // Check if next tetromino can be placed
         if (!checkCollision(x, y, shape)) {
-            tetrominos.add(TetrominoFactory.createRandomTetromino(settingsModel.getFieldWidth()));
+//            tetrominos.add(TetrominoFactory.createRandomTetromino(settingsModel.getFieldWidth()));
+            playerLogger.debug("Tetromino position finalized. Swapping next to active and creating new next piece.");
             return true;
         } else {
-            logger.debug("Collision detected when placing new tetromino - game over.");
+            playerLogger.debug("Collision detected when placing new tetromino - game over.");
             return false;
         }
     }
-    
+
+    public static Tetromino createNewTetromino() {
+        return TetrominoFactory.createRandomTetromino(settingsModel.getFieldWidth());
+    }
+
+    public boolean isCreateTetrominoRequired() {
+        return tetrominos.size() <= 2;
+    }
+
+//    public void addNewTetromino(Tetromino tetromino) {
+//        tetrominos.add(tetromino);
+//    }
+
+    public int getTetrominosSize() {
+        return tetrominos.size();
+    }
     /**
      * Find the lowest full row in the grid
      */
@@ -234,7 +257,7 @@ public class TetrisGameEngine {
      * Clear all full rows and update score
      * @return number of rows cleared
      */
-    public int clearFullRows(GridPane grid) {
+    public boolean clearFullRows(GridPane grid) {
         int rowsCleared = 0;
         while (true) {
             int fullRow = findLowestFullRow(grid);
@@ -247,48 +270,32 @@ public class TetrisGameEngine {
         
         if (rowsCleared > 0) {
             if (rowsCleared == 1) {
-                logger.debug("Rows cleared: {}", rowsCleared);
+                playerLogger.debug("Rows cleared: {}", rowsCleared);
                 currentScore.processScore(100, rowsCleared);
-                linesCleared += rowsCleared;
-                logger.debug("Score updated: {}", currentScore.getScore());
+                gameState.addLinesCleared(rowsCleared);
+                playerLogger.debug("Score updated: {}", currentScore.getScore());
             }
             if (rowsCleared == 2) {
-                logger.debug("Rows cleared: {}", rowsCleared);
+                playerLogger.debug("Rows cleared: {}", rowsCleared);
                 currentScore.processScore(150, rowsCleared);
-                linesCleared += rowsCleared;
-                logger.debug("Score updated: {}", currentScore.getScore());
+                gameState.addLinesCleared(rowsCleared);
+                playerLogger.debug("Score updated: {}", currentScore.getScore());
             }
             if (rowsCleared == 3) {
-                logger.debug("Rows cleared: {}", rowsCleared);
+                playerLogger.debug("Rows cleared: {}", rowsCleared);
                 currentScore.processScore(200, rowsCleared);
-                linesCleared += rowsCleared;
-                logger.debug("Score updated: {}", currentScore.getScore());
+                gameState.addLinesCleared(rowsCleared);
+                playerLogger.debug("Score updated: {}", currentScore.getScore());
             }
             if (rowsCleared == 4) {
-                logger.debug("Rows cleared: {}", rowsCleared);
+                playerLogger.debug("Rows cleared: {}", rowsCleared);
                 currentScore.processScore(250, rowsCleared);
-                linesCleared += rowsCleared;
-                logger.debug("Score updated: {}", currentScore.getScore());
+                gameState.addLinesCleared(rowsCleared);
+                playerLogger.debug("Score updated: {}", currentScore.getScore());
             }
+            return true;
         }
         
-        return rowsCleared;
-    }
-    
-    // Getters for game state
-    public int getCurrentScore() {
-        return currentScore.getScore();
-    }
-    
-    public Integer getLinesCleared() {
-        return linesCleared;
-    }
-    
-    public String getLinesClearedString() {
-        return linesCleared.toString();
-    }
-    
-    public GameScoreModel getGameScoreModel() {
-        return currentScore;
+        return false;
     }
 }

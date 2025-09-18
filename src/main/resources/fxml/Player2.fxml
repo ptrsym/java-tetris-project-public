@@ -1,21 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.net.URL?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
+<?import java.net.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<StackPane fx:id="player2" styleClass="background" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.PlayerView">
+<StackPane fx:id="screenGamePlayer" styleClass="background" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.PlayerView">
   <children>
-      <HBox fx:id="gameScreen" alignment="BOTTOM_CENTER" fillHeight="false" StackPane.alignment="BOTTOM_RIGHT">
-         <children>
+    <HBox fx:id="gameScreen" alignment="BOTTOM_CENTER" fillHeight="false" StackPane.alignment="BOTTOM_RIGHT">
+      <children>
         <StackPane fx:id="gameDetailsPane">
           <children>
             <GridPane alignment="BOTTOM_RIGHT" StackPane.alignment="BOTTOM_RIGHT">
@@ -25,7 +19,7 @@
               <rowConstraints>
                 <RowConstraints fillHeight="false" valignment="BOTTOM" vgrow="NEVER" />
                 <RowConstraints fillHeight="false" valignment="CENTER" vgrow="NEVER" />
-                        <RowConstraints fillHeight="false" valignment="CENTER" vgrow="NEVER" />
+                <RowConstraints fillHeight="false" valignment="CENTER" vgrow="NEVER" />
                 <RowConstraints fillHeight="false" valignment="BOTTOM" vgrow="NEVER" />
                 <RowConstraints fillHeight="false" valignment="BOTTOM" vgrow="NEVER" />
                 <RowConstraints fillHeight="false" valignment="BOTTOM" vgrow="NEVER" />
@@ -36,16 +30,12 @@
                   <children>
                     <Label alignment="CENTER" focusTraversable="false" styleClass="text-heading" text="Next Block" textAlignment="CENTER" />
                   </children>
-                           <padding>
-                              <Insets bottom="5.0" />
-                           </padding>
+                  <padding>
+                    <Insets bottom="5.0" />
+                  </padding>
                 </VBox>
                 <StackPane fx:id="nextGridFrame" minHeight="140.0" minWidth="140.0" styleClass="grid-border" GridPane.hgrow="NEVER" GridPane.rowIndex="1" GridPane.vgrow="NEVER">
                   <children>
-                    <!-- Swap commenting out the below two GridPane elements to switch between editing in SceneBuilder and running the app -->
-                    <!-- Scene Builder doesn't like the calculations for height and width so it goes huge -->
-                    <!-- The calculated hieght and width allow the grids to keep their aspect ratio when the screen is resized -->
-                    <!--                                                                                                    <GridPane gridLinesVisible="true" maxHeight="${gameGridPane.width*0.6}" maxWidth="${gameGridPane.width*0.6}" minHeight="${gameGridPane.width*0.6}" minWidth="${gameGridPane.width*0.6}" styleClass="grid">-->
                     <GridPane fx:id="nextGrid" alignment="CENTER" gridLinesVisible="true" styleClass="grid-background">
                       <columnConstraints>
                         <ColumnConstraints hgrow="NEVER" maxWidth="30.0" minWidth="20.0" percentWidth="25.0" />
@@ -65,45 +55,45 @@
                     <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                   </padding>
                 </StackPane>
-                        <VBox alignment="CENTER" layoutX="68.0" layoutY="231.0" GridPane.rowIndex="2">
-                           <children>
-                              <Label fx:id="currentPlayerNameLabel" alignment="CENTER" focusTraversable="false" styleClass="text-heading" text="PlayerName" textAlignment="CENTER" />
-                              <Label fx:id="currentPlayerTypeLabel" alignment="CENTER" focusTraversable="false" styleClass="text-value" text="PlayerType" textAlignment="CENTER">
-                                 <padding>
-                                    <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-                                 </padding>
-                              </Label>
-                           </children>
-                           <padding>
-                              <Insets bottom="5.0" top="5.0" />
-                           </padding>
-                        </VBox>
+                <VBox alignment="CENTER" layoutX="68.0" layoutY="231.0" GridPane.rowIndex="2">
+                  <children>
+                    <Label fx:id="playerGameNameLabel" alignment="CENTER" focusTraversable="false" styleClass="text-heading" text="PlayerName" textAlignment="CENTER" />
+                    <Label fx:id="playerGameTypeLabel" alignment="CENTER" focusTraversable="false" styleClass="text-value" text="PlayerType" textAlignment="CENTER">
+                      <padding>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                      </padding>
+                    </Label>
+                  </children>
+                  <padding>
+                    <Insets bottom="5.0" top="5.0" />
+                  </padding>
+                </VBox>
                 <VBox alignment="CENTER" GridPane.rowIndex="3">
                   <children>
                     <Label alignment="CENTER" focusTraversable="false" styleClass="text-heading" text="Score" textAlignment="CENTER" />
-                    <Label fx:id="currentScoreLabel" alignment="CENTER" focusTraversable="false" styleClass="text-value" text="0" textAlignment="CENTER" />
+                    <Label fx:id="playerGameScoreLabel" alignment="CENTER" focusTraversable="false" styleClass="text-value" text="0" textAlignment="CENTER" />
                   </children>
-                           <padding>
-                              <Insets bottom="5.0" />
-                           </padding>
+                  <padding>
+                    <Insets bottom="5.0" />
+                  </padding>
                 </VBox>
                 <VBox alignment="CENTER" GridPane.rowIndex="4">
                   <children>
                     <Label alignment="CENTER" focusTraversable="false" styleClass="text-heading" text="Level" textAlignment="CENTER" />
-                    <Label fx:id="currentLevelLabel" alignment="CENTER" focusTraversable="false" styleClass="text-value" text="1" textAlignment="CENTER" />
+                    <Label fx:id="playerGameLevelLabel" alignment="CENTER" focusTraversable="false" styleClass="text-value" text="1" textAlignment="CENTER" />
                   </children>
-                           <padding>
-                              <Insets bottom="5.0" />
-                           </padding>
+                  <padding>
+                    <Insets bottom="5.0" />
+                  </padding>
                 </VBox>
                 <VBox alignment="CENTER" fillWidth="false" GridPane.rowIndex="5">
                   <children>
                     <Label alignment="CENTER" focusTraversable="false" styleClass="text-heading" text="Lines Cleared" textAlignment="CENTER" />
-                    <Label fx:id="linesClearedLabel" alignment="CENTER" focusTraversable="false" styleClass="text-value" text="100" textAlignment="CENTER" />
+                    <Label fx:id="playerGameLinesClearedLabel" alignment="CENTER" focusTraversable="false" styleClass="text-value" text="100" textAlignment="CENTER" />
                   </children>
-                           <padding>
-                              <Insets bottom="5.0" />
-                           </padding>
+                  <padding>
+                    <Insets bottom="5.0" />
+                  </padding>
                 </VBox>
                 <HBox alignment="CENTER" spacing="25.0" GridPane.rowIndex="6">
                   <children>
@@ -118,9 +108,9 @@
                       </children>
                     </StackPane>
                   </children>
-                           <padding>
-                              <Insets top="5.0" />
-                           </padding>
+                  <padding>
+                    <Insets top="5.0" />
+                  </padding>
                 </HBox>
               </children>
               <padding>
@@ -134,208 +124,137 @@
             <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
           </padding>
           <children>
-            <!-- Swap commenting out the below two GridPane elements to switch between editing in SceneBuilder and running the app -->
-            <!-- Scene Builder doesn't like the calculations for height and width so it goes huge -->
-            <!-- The calculated hieght and width allow the grids to keep their aspect ratio when the screen is resized -->
-            <!--                                              <GridPane fx:id="gameGrid" gridLinesVisible="true" maxHeight="${gameGridPane.height}" maxWidth="${gameGrid.height*0.5}" minHeight="${gameGridPane.height}" minWidth="${gameGrid.height*0.5}" styleClass="grid">-->
             <GridPane fx:id="gameGridPane" alignment="BOTTOM_RIGHT" gridLinesVisible="true" styleClass="grid-background">
               <columnConstraints>
-                        <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
                 <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
-                        <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
-                        <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="100.0" />
                 <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
-                        <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
-                        <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="100.0" />
                 <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
-                        <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
-                        <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="100.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="100.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="100.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
+                <ColumnConstraints fillWidth="false" hgrow="ALWAYS" maxWidth="30.0" minWidth="30.0" prefWidth="30.0" />
               </columnConstraints>
               <rowConstraints>
-                        <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                        <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                        <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
                 <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
                 <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
                 <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
                 <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
                 <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
                 <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                        <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
                 <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                        <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
                 <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                        <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
                 <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                        <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
                 <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
-                        <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
+                <RowConstraints fillHeight="false" maxHeight="30.0" minHeight="30.0" prefHeight="30.0" />
               </rowConstraints>
             </GridPane>
           </children>
         </StackPane>
-         </children>
-      </HBox>
+      </children>
+    </HBox>
     <StackPane fx:id="startScreen" styleClass="pause-background" visible="false">
       <children>
-        <GridPane alignment="CENTER">
-          <columnConstraints>
-            <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" />
-          </columnConstraints>
-          <rowConstraints>
-            <RowConstraints vgrow="SOMETIMES" />
-            <RowConstraints valignment="CENTER" vgrow="SOMETIMES" />
-            <RowConstraints vgrow="SOMETIMES" />
-          </rowConstraints>
+        <Group>
           <children>
-            <VBox alignment="CENTER" spacing="50.0" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+            <VBox alignment="CENTER" fillWidth="false" spacing="40.0" styleClass="dialog-background">
               <children>
+                <Label styleClass="text-title" text="Enter your name:" />
                 <TextField fx:id="enterNameField" alignment="CENTER" maxWidth="250.0" onAction="#startGame" promptText="Name" styleClass="text-subtitle">
                   <opaqueInsets>
                     <Insets />
                   </opaqueInsets>
-                           <VBox.margin>
-                              <Insets left="30.0" right="30.0" />
-                           </VBox.margin>
+                  <VBox.margin>
+                    <Insets />
+                  </VBox.margin>
                 </TextField>
-                <Button mnemonicParsing="false" onAction="#startGame" text="Start Game" />
+                <Button fx:id="playerStartButton" mnemonicParsing="false" onAction="#startGame" text="Start Game" />
               </children>
+              <padding>
+                <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+              </padding>
             </VBox>
-            <Label styleClass="text-title" text="Enter your name:" />
           </children>
-        </GridPane>
+        </Group>
       </children>
     </StackPane>
     <StackPane fx:id="gameoverScreen" styleClass="game-over-background" visible="false" StackPane.alignment="CENTER">
       <children>
-        <VBox alignment="CENTER" StackPane.alignment="CENTER">
+        <Group>
           <children>
-            <HBox alignment="CENTER" VBox.vgrow="ALWAYS">
+            <VBox alignment="CENTER" fillWidth="false" spacing="40.0" styleClass="dialog-background">
               <children>
                 <Label alignment="CENTER" styleClass="text-title" text="Game Over" textAlignment="CENTER" textFill="#860000" />
+                <Button fx:id="buttonRestartGameOver" alignment="CENTER" focusTraversable="false" mnemonicParsing="false" onAction="#restartGame" text="Restart" />
+                <Button fx:id="buttonMainMenuGameOver" alignment="CENTER" focusTraversable="false" mnemonicParsing="false" onAction="#quitToMainMenu" text="Return to Main Menu" />
+                <Button fx:id="buttonExitGameGameOver" alignment="CENTER" focusTraversable="false" mnemonicParsing="false" onAction="#exitGame" text="Exit Game" />
               </children>
-            </HBox>
-            <VBox alignment="CENTER" fillWidth="false" VBox.vgrow="ALWAYS">
-              <children>
-                <StackPane VBox.vgrow="ALWAYS">
-                  <children>
-                    <VBox alignment="CENTER" StackPane.alignment="CENTER">
-                      <children>
-                        <HBox alignment="CENTER">
-                          <children>
-                            <Button fx:id="buttonRestartGameOver" alignment="CENTER" mnemonicParsing="false" onAction="#restartGame" text="Restart" />
-                          </children>
-                        </HBox>
-                        <HBox alignment="CENTER">
-                          <children>
-                            <Button fx:id="buttonMainMenuGameOver" alignment="CENTER" mnemonicParsing="false" onAction="#quitToMainMenu" text="Return to Main Menu" />
-                          </children>
-                        </HBox>
-                        <HBox alignment="CENTER">
-                          <children>
-                            <Button fx:id="buttonExitGameGameOver" alignment="CENTER" mnemonicParsing="false" onAction="#exitGame" text="Exit Game" />
-                          </children>
-                        </HBox>
-                      </children>
-                    </VBox>
-                  </children>
-                </StackPane>
-              </children>
+              <padding>
+                <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+              </padding>
             </VBox>
           </children>
-        </VBox>
+        </Group>
       </children>
     </StackPane>
     <StackPane fx:id="pauseScreen" styleClass="pause-background" visible="false" StackPane.alignment="CENTER">
       <children>
-        <VBox alignment="CENTER" StackPane.alignment="CENTER">
+        <Group>
           <children>
-            <HBox alignment="CENTER" VBox.vgrow="ALWAYS">
+            <VBox alignment="CENTER" spacing="40.0" styleClass="dialog-background">
               <children>
                 <Label alignment="CENTER" styleClass="text-title" text="Paused" textAlignment="CENTER" />
+                <Button fx:id="buttonResume" alignment="CENTER" focusTraversable="false" mnemonicParsing="false" onAction="#resumeGame" text="Resume" />
+                <Button fx:id="buttonQuitGame" alignment="CENTER" focusTraversable="false" mnemonicParsing="false" onAction="#quitToMainMenu" text="Return to Main Menu" />
+                <Button fx:id="buttonExitGame" alignment="CENTER" focusTraversable="false" mnemonicParsing="false" onAction="#exitGame" text="Exit Game" />
               </children>
-            </HBox>
-            <VBox alignment="CENTER" spacing="40.0" VBox.vgrow="ALWAYS">
-              <children>
-                <StackPane VBox.vgrow="ALWAYS">
-                  <children>
-                    <VBox alignment="CENTER" StackPane.alignment="CENTER">
-                      <children>
-                        <HBox alignment="CENTER">
-                          <children>
-                            <Button fx:id="buttonResume" alignment="CENTER" mnemonicParsing="false" onAction="#resumeGame" text="Resume" />
-                          </children>
-                        </HBox>
-                        <HBox alignment="CENTER" styleClass="pauseText">
-                          <children>
-                            <Button fx:id="buttonQuitGame" alignment="CENTER" mnemonicParsing="false" onAction="#quitToMainMenu" text="Return to Main Menu" />
-                          </children>
-                        </HBox>
-                        <HBox alignment="CENTER">
-                          <children>
-                            <Button fx:id="buttonExitGame" alignment="CENTER" mnemonicParsing="false" onAction="#exitGame" text="Exit Game" />
-                          </children>
-                        </HBox>
-                      </children>
-                    </VBox>
-                  </children>
-                </StackPane>
-              </children>
+              <padding>
+                <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+              </padding>
             </VBox>
           </children>
-        </VBox>
+        </Group>
       </children>
     </StackPane>
     <StackPane fx:id="newHighscoreScreen" styleClass="newHighscore-background" visible="false">
       <children>
-        <VBox alignment="CENTER" StackPane.alignment="CENTER">
+        <Group>
           <children>
-            <HBox alignment="CENTER" VBox.vgrow="ALWAYS">
+            <VBox alignment="CENTER" spacing="35.0" styleClass="dialog-background">
               <children>
-                <Label alignment="CENTER" styleClass="text-title" text="New High Score!!!" textAlignment="CENTER" />
-              </children>
-            </HBox>
-            <VBox alignment="CENTER">
-              <children>
-                <Label fx:id="playerNameLabel" styleClass="text-title" text="PlayerName" />
-                <Label fx:id="playerScoreLabel" styleClass="text-title" text="HighScore" />
-              </children>
-            </VBox>
-            <VBox alignment="CENTER" spacing="40.0" VBox.vgrow="ALWAYS">
-              <children>
-                <StackPane VBox.vgrow="ALWAYS">
+                <VBox alignment="CENTER" spacing="5.0">
                   <children>
-                    <VBox alignment="CENTER" StackPane.alignment="CENTER">
-                      <children>
-                        <HBox alignment="CENTER">
-                          <children>
-                            <Button fx:id="buttonResume1" alignment="CENTER" mnemonicParsing="false" onAction="#restartGame" text="Restart" />
-                          </children>
-                        </HBox>
-                        <HBox alignment="CENTER" styleClass="pauseText">
-                          <children>
-                            <Button fx:id="buttonQuitGame1" alignment="CENTER" mnemonicParsing="false" onAction="#quitToMainMenu" text="Return to Main Menu" />
-                          </children>
-                        </HBox>
-                        <HBox alignment="CENTER">
-                          <children>
-                            <Button fx:id="buttonExitGame1" alignment="CENTER" mnemonicParsing="false" onAction="#exitGame" text="Exit Game" />
-                          </children>
-                        </HBox>
-                      </children>
-                    </VBox>
+                    <Label alignment="CENTER" styleClass="text-title" text="New High Score!!!" textAlignment="CENTER" />
+                    <Label fx:id="playerHighScoreNameLabel" styleClass="text-title" text="PlayerName" />
+                    <Label fx:id="playerHighScoreTypeLabel" layoutX="39.0" layoutY="43.0" styleClass="text-value" text="PlayerType" />
+                    <Label fx:id="playerHighScoreScoreLabel" styleClass="text-title" text="HighScore" />
                   </children>
-                </StackPane>
+                </VBox>
+                <Button fx:id="buttonResume1" alignment="CENTER" focusTraversable="false" mnemonicParsing="false" onAction="#restartGame" text="Restart" />
+                <Button fx:id="buttonQuitGame1" alignment="CENTER" focusTraversable="false" mnemonicParsing="false" onAction="#quitToMainMenu" text="Return to Main Menu" />
+                <Button fx:id="buttonExitGame1" alignment="CENTER" focusTraversable="false" mnemonicParsing="false" onAction="#exitGame" text="Exit Game" />
               </children>
+              <padding>
+                <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+              </padding>
             </VBox>
           </children>
-        </VBox>
+        </Group>
       </children>
     </StackPane>
 
-        </children>
+  </children>
   <stylesheets>
     <URL value="@../css/Defaults.css" />
     <URL value="@../css/Game.css" />

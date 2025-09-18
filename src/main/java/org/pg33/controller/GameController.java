@@ -1,12 +1,14 @@
 package org.pg33.controller;
 
 import javafx.fxml.FXML;
+import javafx.scene.input.KeyCode;
 import org.pg33.controller.input.TetrisInputHandler;
 import org.pg33.controller.ui.PlayerController;
-import org.pg33.engine.TetrisGameEngine;
 import org.pg33.model.SettingsModel;
-import org.pg33.model.game.TetrisGameState;
 import org.pg33.model.tetromino.Tetromino;
+import org.pg33.model.tetromino.TetrominoFactory;
+import org.pg33.model.tetromino.TetrominoTypes;
+import org.pg33.view.PlayerView;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,12 +24,12 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     static final Logger logger = LoggerFactory.getLogger(GameController.class);
     
     // Composed components - no longer god object
-    private TetrisGameEngine gameEngine;
     private TetrisInputHandler inputHandler;
-    private TetrisGameState gameState;
-    private TimeController timeController;
     private PlayerController player1;
     private PlayerController player2;
+
+    private boolean player2Enabled;
+    private boolean pause;
 
     // Dependencies
     private final SettingsModel settingsModel = SettingsModel.getInstance();
@@ -38,36 +40,53 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
         logger.debug("GameController initialized starting game");
         initGame();
     }
-    
+
+    public GameController getGameController() {
+        return this;
+    }
+
     /**
      * Initialize a new game by setting up all components
      */
     public void initGame() {
+        player2Enabled = settingsModel.getExtendedPlayEnabled();
+        logger.debug("Player 2: {}", player2Enabled);
+
         stageController.loadGameView();
-        player1 = new PlayerController(stageController.getStageController(), 1);
 
-        // Initialize game state
-        gameState = player1.getGameState();
-        
-        // Initialize game engine
-        gameEngine = player1.getGameEngine();
+        this.player1 = new PlayerController(this, stageController.getStageController(), 1, settingsModel.getPlayer1Type());
+        if (player2Enabled) {
+            this.player2 = new PlayerController(this, stageController.getStageController(), 2, settingsModel.getPlayer2Type());
+        }
 
-        // Reset time controller
-        timeController = new TimeController(this);
+        createNewTetrominos(2);
 
         // Initialize input handler
         inputHandler = new TetrisInputHandler(this);
 
         // Setup UI when stage controller is available
-        if (stageController != null) {
-            setupUI();
-        }
-        
+        setupUI();
+
         logger.debug("Game initialization complete");
     }
 
-    public GameController getGameController() {
-        return this;
+    public void restartGame() {
+        if (player2Enabled) {
+            if (player1.isGameOver() && player2.isGameOver()) {
+                logger.debug("Restarting 2 Player Game.");
+                player1.restartGame();
+                player2.restartGame();
+                stageController.restartGame();
+                createNewTetrominos(2);
+                setupUI();
+            }
+        } else {
+            logger.debug("Restarting Game.");
+            player1.restartGame();
+            stageController.restartGame();
+            createNewTetrominos(2);
+            setupUI();
+        }
     }
 
     /**
@@ -75,143 +94,70 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
      */
     private void setupUI() {
 
-        stageController.changeSceneTo("Game");
-
-        // Initialize UI controller
-        player1.initializeGameUI(getActiveTetromino());
-
-        // Configure next grid
-        configureNextGrid(player1);
-        
-        // Update UI with initial state
-        updateUILabels(player1);
-    }
-
-    /**
-     * Configure the next tetromino grid
-     */
-    private void configureNextGrid(PlayerController player) {
-        player.configureNextGrid();
-    }
-    
-    /**
-     * Update UI elements from current game state
-     */
-    private void updateUILabels(PlayerController player) {
-        player.updateAllLabels();
-    }
-
-    
-    // Delegation methods for compatibility with existing TimeController
-    public Tetromino getActiveTetromino() {
-        return gameEngine.getActiveTetromino();
-    }
-
-    public Tetromino getNextTetromino() {
-        return gameEngine.getNextTetromino();
-    }
-    
-    public boolean checkCollision(int x, int y, int[][] shape) {
-        return gameEngine.checkCollision(x, y, shape);
-    }
-    
-    public void setTetrominoPosition() {
-        logger.info("Piece hit bottom or another piece - spawning new one.");
-        int rowsCleared = gameEngine.clearFullRows(gameState.getGameGrid().getGrid());
-        
-        if (rowsCleared > 0) {
-            gameState.addLinesCleared(rowsCleared);
-            player1.updateScoreLabel(gameEngine.getCurrentScore());
-            player1.updateLinesClearedLabel(gameState.getLinesClearedString());
+        // Change to Game Screen if not already on it
+        if (!stageController.isCurrentScreen("Game")){
+            stageController.changeScreenTo("Game");
         }
-        
-        if (!gameEngine.spawnNextTetromino()) {
-            endGame();
-        } else {
-            player1.showTetromino(gameEngine.getActiveTetromino());
-            configureNextGrid(player1);
+
+        // Initialize UI controllers for player1, and player 2 if enabled
+        player1.initializeGameUI();
+        if (player2Enabled) {
+            player2.initializeGameUI();
         }
     }
-    
-    public void updateActiveTetrominoOnGrid(String direction) {
-        // For compatibility with existing TimeController - delegate to UI
-        // This could be improved by having the engine handle visual updates directly
-        Tetromino tetromino = getActiveTetromino();
-        
-        switch (direction) {
-            case "down" -> {
-                tetromino.setY(tetromino.getY());
-                for (javafx.scene.layout.Pane block : tetromino.getShapePanes()) {
-                    int currentRow = javafx.scene.layout.GridPane.getRowIndex(block);
-                    javafx.scene.layout.GridPane.setRowIndex(block, currentRow + 1);
-                }
-            }
-            case "left" -> {
-                tetromino.setX(tetromino.getX());
-                for (javafx.scene.layout.Pane block : tetromino.getShapePanes()) {
-                    int currentCol = javafx.scene.layout.GridPane.getColumnIndex(block);
-                    javafx.scene.layout.GridPane.setColumnIndex(block, currentCol - 1);
-                }
-            }
-            case "right" -> {
-                tetromino.setX(tetromino.getX());
-                for (javafx.scene.layout.Pane block : tetromino.getShapePanes()) {
-                    int currentCol = javafx.scene.layout.GridPane.getColumnIndex(block);
-                    javafx.scene.layout.GridPane.setColumnIndex(block, currentCol + 1);
-                }
-            }
-        }
-//        stageController.layout();
-        player1.setGameGridFocus();
-    }
-    
+
     // InputCommandHandler implementation
     @Override
-    public void moveLeft() {
-        if (gameEngine.moveLeft()) {
-            updateActiveTetrominoOnGrid("left");
-        }
-    }
-    
-    @Override
-    public void moveRight() {
-        if (gameEngine.moveRight()) {
-            updateActiveTetrominoOnGrid("right");
-        }
-    }
-    
-    @Override
-    public void moveDown() {
-        if (gameEngine.moveDown()) {
-            updateActiveTetrominoOnGrid("down");
+    public void moveLeft(KeyCode keyCode) {
+        if (player2Enabled && keyCode.equals(KeyCode.LEFT) ) {
+            player2.moveLeft();
         } else {
-            setTetrominoPosition();
+            player1.moveLeft();
         }
     }
-    
+
     @Override
-    public void rotate() {
-        gameEngine.rotate();
-    }
-    
-    @Override
-    public void drop() {
-        // Drop the piece step by step, updating UI for each movement
-        while (gameEngine.moveDown()) {
-            updateActiveTetrominoOnGrid("down");
+    public void moveRight(KeyCode keyCode) {
+        if (player2Enabled && keyCode.equals(KeyCode.RIGHT) ) {
+            player2.moveRight();
+        } else {
+            player1.moveRight();
         }
-        // Once the piece can't move down anymore, lock it in place
-        setTetrominoPosition();
     }
-    
+
+    @Override
+    public void moveDown(KeyCode keyCode) {
+        if (player2Enabled && keyCode.equals(KeyCode.DOWN) ) {
+            player2.moveDown();
+        } else {
+            player1.moveDown();
+        }
+    }
+
+    @Override
+    public void rotate(KeyCode keyCode) {
+        if (player2Enabled && keyCode.equals(KeyCode.UP) ) {
+            player2.rotate();
+        } else {
+            player1.rotate();
+        }
+    }
+
+    @Override
+    public void drop(KeyCode keyCode) {
+        if (player2Enabled && keyCode.equals(KeyCode.CONTROL) ) {
+            player2.drop();
+        } else {
+            player1.drop();
+        }
+    }
+
     @Override
     public void togglePause() {
-        if (timeController.getPaused()) {
+        if (pause) {
             resumeGame();
-            player1.resumeGame();
         } else {
             pauseGame();
-            player1.pauseGame();
         }
     }
     
@@ -221,86 +167,93 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     public void injectStageController(StageController stageController) {
         this.stageController = stageController;
         logger.debug("Stage Controller Loaded: {}", this.stageController);
-        
-        // Setup UI now that we have the stage controller
-        if (gameState != null) {
-            setupUI();
-        }
     }
     
     // Game state management methods
     public void startGame() {
-        gameState.setPlayerName(player1.getPlayerName());
-        gameState.setGameStatus(TetrisGameState.GameStatus.PLAYING);
-        timeController.start();
-        timeController.resume();
-        
         stageController.getScene().setOnKeyPressed(event -> {
             if (inputHandler != null) {
                 inputHandler.handleKeyPress(event);
             }
         });
-        
-        player1.setGameGridFocus();
+        player1.startGame();
+        if (player2Enabled) {
+            player2.startGame();
+        }
+        pause = false;
     }
-    
-    public void restartGame() {
-        timeController.stop();
-        timeController.reset();
-        initGame();
-    }
-    
-    public void pauseGame() {
-        gameState.setGameStatus(TetrisGameState.GameStatus.PAUSED);
-        timeController.pause();
-    }
-    
-    public void resumeGame() {
-        gameState.setGameStatus(TetrisGameState.GameStatus.PLAYING);
-        timeController.resume();
-    }
-    
-    public void quitToMainMenu() {
-        timeController.stop();
-        timeController.reset();
-        stageController.changeSceneTo("MainMenu");
-    }
-    
-    public void gameOver() {
-        gameState.setGameStatus(TetrisGameState.GameStatus.GAME_OVER);
-        timeController.stop();
-    }
-    
-    public void endGame() {
-//        gameState.setPlayerName(player1.getPlayerName());
-        boolean isNewHighScore = player1.isNewHighScore(gameEngine.getCurrentScore());
-        
-        if (isNewHighScore) {
-            gameOver();
-            player1.handleGameOver(gameState, true);
+
+    /**
+     * Creates new Tetromino's of the same shape but different instances of the objects for both players.
+     */
+    public void createNewTetromino() {
+        if (player2Enabled) {
+        TetrominoTypes.TetrominoType tetrominoType = TetrominoFactory.getRandomTetrominoType();
+
+        Tetromino newPlayer1Tetromino = TetrominoFactory.createTetromino(tetrominoType, settingsModel.getFieldWidth());
+        logger.debug("New Player1 Tetromino created: {}", newPlayer1Tetromino);
+        player1.addNewTetromino(newPlayer1Tetromino);
+
+        // create a New tetromino of the same type and add to Player2's Tetromino's Array.
+        Tetromino newPlayer2Tetromino = TetrominoFactory.createTetromino(tetrominoType, settingsModel.getFieldWidth());
+        logger.debug("New Player2 Tetromino created: {}", newPlayer2Tetromino);
+        player2.addNewTetromino(newPlayer2Tetromino);
         } else {
-            gameOver();
-            player1.handleGameOver(gameState, false);
+            Tetromino newPlayer1Tetromino = TetrominoFactory.createRandomTetromino(settingsModel.getFieldWidth());
+            player1.addNewTetromino(newPlayer1Tetromino);
+        }
+
+    }
+
+    public void createNewTetrominos(int number) {
+        for (int i = 0; i < number; i++) {
+            logger.debug("Creating Tetromino: {}", i);
+            createNewTetromino();
         }
     }
     
-    // Level management
-    public void cLevel(int clevel) {
-        int cLevel;
-        cLevel = clevel;
-        player1.updateLevelLabel(String.valueOf(cLevel));
+    public void pauseGame() {
+        logger.debug("Pause Game.");
+        player1.pauseGame();
+        if (player2Enabled) {
+            player2.pauseGame();
+        }
+        pause = true;
     }
     
-    // Getters for compatibility
-    public int getCurrentScore() {
-        return gameEngine.getCurrentScore();
+    public void resumeGame() {
+        logger.debug("Resume Game.");
+        player1.resumeGame();
+        if (player2Enabled) {
+            player2.resumeGame();
+        }
+        pause = false;
     }
     
-    public Integer getLinesCleared() {
-        return gameState.getLinesCleared();
+    public void quitToMainMenu(PlayerView playerView) {
+        logger.debug("Confirm Quit.");
+        if (player2Enabled) {
+            if (player1.isGameOver() && player2.isGameOver()) {
+                if (playerView.confirmQuitGame()) {
+                    logger.debug("Quiting 2 Player Game.");
+                    player1.stopGameTime();
+                    player2.stopGameTime();
+                    stageController.changeScreenTo("MainMenu");
+                }
+            }
+        } else {
+            if (playerView.confirmQuitGame()) {
+                logger.debug("Quiting Game.");
+                player1.stopGameTime();
+                stageController.changeScreenTo("MainMenu");
+            }
+        }
     }
     
-    public String getLinesClearedString() {
-        return gameState.getLinesClearedString();
-    }
+//    public void gameOver() {
+//        player1.stopGameTime();
+//        if (player2Enabled) {
+//            player2.stopGameTime();
+//        }
+//    }
 }

@@ -5,7 +5,7 @@
     <!-- Console Appender: Logs output to the console -->
     <appender name="stdout" class="ch.qos.logback.core.ConsoleAppender">
         <encoder>
-            <pattern>%d{dd-MMM-yyyy HH:mm:ss} %p %logger{36} %M - %msg%n</pattern>
+            <pattern>%d{dd-MMM-yyyy HH:mm:ss} [%t] %-5p %cyan(%-20logger{0}) %-22M - %msg%n</pattern>
         </encoder>
     </appender>
 
@@ -19,7 +19,7 @@
             </fileNamePattern>
         </rollingPolicy>
         <encoder>
-            <pattern>%d{dd-MMM-yyyy HH:mm:ss} %p %logger{36} %M - %msg%n</pattern>
+            <pattern>%d{dd-MMM-yyyy HH:mm:ss} [%t] %p %cyan(%-20logger{0}) %-22M - %msg%n</pattern>
         </encoder>
     </appender>
 

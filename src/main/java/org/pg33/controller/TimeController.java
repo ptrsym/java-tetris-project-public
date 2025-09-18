@@ -1,6 +1,7 @@
 package org.pg33.controller;
 
 import javafx.animation.AnimationTimer;
+import org.pg33.controller.ui.PlayerController;
 import org.pg33.model.SettingsModel;
 import org.pg33.model.tetromino.Tetromino;
 import org.slf4j.Logger;
@@ -21,23 +22,32 @@ public class TimeController extends AnimationTimer {
 
     private long ticks = 0;
     private long lastTick = 0;
-    private final int level;
+    private final int startLevel;
     private double interval;
     private boolean paused = true;
-    private final GameController gameController;
+    private final PlayerController playerController;
     private int currentLevel;
 
-    public TimeController(GameController gameController) {
-        this.gameController = gameController;
-        this.level = SettingsModel.getInstance().getLevel();
+    /**
+     * Local Logger to print the Player Number in logs to distinguish errors between players.
+     * <br><br>
+     * The Logger {@code logger}, is still used at the class level.
+     */
+    private Logger playerLogger;
+
+    public TimeController(PlayerController playerController) {
+        this.playerController = playerController;
+        this.startLevel = SettingsModel.getInstance().getLevel();
+        this.playerLogger = LoggerFactory.getLogger("TimeController: " + playerController.getPlayerNo());
+        playerLogger.debug("New TimeController Created: {}", this);
     }
 
     @Override
     public void handle(long now) {
         if (!paused) {
             ticks++;
-            int cleared = gameController.getLinesCleared() / 10;
-            currentLevel = level + cleared;
+            int cleared = playerController.getLinesCleared() / 10;
+            currentLevel = startLevel + cleared;
             int newInterval = (200 - ((currentLevel * 10) / 2));
             // Clamp to minimum interval
             if (newInterval < 10) {
@@ -53,19 +63,19 @@ public class TimeController extends AnimationTimer {
     }
 
     private void drop() {
-        gameController.cLevel(currentLevel);
+        playerController.updateLevelLabel(String.valueOf(currentLevel));
 
         // Get active tetromino 
-        Tetromino active = gameController.getActiveTetromino();
+        Tetromino active = playerController.getActiveTetromino();
         
         // Check if piece can move down one step
-        if (!gameController.checkCollision(active.getX(), active.getY() + 1, active.getShape())) {
+        if (!playerController.checkCollision(active.getX(), active.getY() + 1, active.getShape())) {
             // NO collision - safe to move down
             active.moveDown();  // Update the tetromino's Y position
-            gameController.updateActiveTetrominoOnGrid("down");  // Move the visual blocks
+            playerController.updateActiveTetrominoOnGrid("down");  // Move the visual blocks
         } else {
             // Collision detected - piece can't move down anymore
-            gameController.setTetrominoPosition();
+            playerController.setTetrominoPosition();
         }
     }
 

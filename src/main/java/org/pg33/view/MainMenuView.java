@@ -72,7 +72,7 @@ public class MainMenuView {
     public void playGame(ActionEvent actionEvent) {
         logger.debug("Stage Controller change scene from MainMenu to: Game");
         this.stageController.gameController.initGame();
-//        this.stageController.changeSceneTo("Game");
+//        this.stageController.changeScreenTo("Game");
     }
 
     /**
@@ -83,7 +83,7 @@ public class MainMenuView {
      */
     public void changeToSettings(ActionEvent actionEvent) {
         logger.debug("Stage Controller change scene from MainMenu to: Settings");
-        this.stageController.changeSceneTo("Settings");
+        this.stageController.changeScreenTo("Settings");
     }
 
     /**
@@ -94,7 +94,7 @@ public class MainMenuView {
      */
     public void changeToHighScores(ActionEvent actionEvent) {
         logger.debug("Stage Controller change scene from MainMenu to: HighScores");
-        this.stageController.changeSceneTo("HighScores");
+        this.stageController.changeScreenTo("HighScores");
     }
 
     /**

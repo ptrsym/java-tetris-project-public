@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<StackPane fx:id="highscoresScreen" alignment="TOP_LEFT" minHeight="535.0" minWidth="400.0" prefHeight="620.0" prefWidth="490.0" styleClass="background" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.HighScoresView">
+<StackPane fx:id="highscoresScreen" alignment="TOP_LEFT" minHeight="535.0" minWidth="400.0" prefHeight="620.0" prefWidth="490.0" styleClass="background" xmlns="http://javafx.com/javafx/21.0.8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.HighScoresView">
     <children>
       <VBox alignment="CENTER" minHeight="495.0" minWidth="234.0" StackPane.alignment="CENTER">
          <children>

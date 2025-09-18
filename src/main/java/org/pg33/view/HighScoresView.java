@@ -157,7 +157,7 @@ public class HighScoresView {
      */
     public void backToMainMenu() {
         logger.debug("Stage Controller change scene from HighScores to: MainMenu");
-        stageController.changeSceneTo("MainMenu");
+        stageController.changeScreenTo("MainMenu");
     }
 
     /**

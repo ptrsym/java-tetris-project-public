@@ -39,17 +39,17 @@ public class SettingsView {
     @FXML
     private HBox player1RadioGroup;
     /**
-     * FXML HBox element which contains the Radio Buttons for Player 2's Type.
+     * FXML HBox element which contains the Radio Buttons for Player 2's Type. Used to Disable Player 2 Type selection.
      */
     @FXML
     private HBox player2RadioGroup;
     /**
-     * FXML ToggleGroup element for the Radio Buttons for Player 1's Type.
+     * FXML ToggleGroup element for the Radio Buttons for Player 1's Type selection.
      */
     @FXML
     private ToggleGroup player1ToggleGroup;
     /**
-     * FXML ToggleGroup element for the Radio Buttons for Player 2's Type.
+     * FXML ToggleGroup element for the Radio Buttons for Player 2's Type selection.
      */
     @FXML
     private ToggleGroup player2ToggleGroup;
@@ -59,47 +59,47 @@ public class SettingsView {
     @FXML
     private StackPane screenSettings;
     /**
-     * FXML Button element for the Back button.
+     * FXML Button element for the Back button. Triggers return to main menu
      */
     @FXML
     private Button buttonBack;
     /**
-     * FXML Checkbox element for the Extended Play Enable setting.
+     * FXML Checkbox element for the Extended Play Enable setting. Enable/Disable Player 2, and Player 2 Type Selection.
      */
     @FXML
     private CheckBox settingExtendedPlayEnabled;
     /**
-     * FXML Checkbox element for the Music Enable setting.
+     * FXML Checkbox element to Enable/Disable Music in the Game. If disabled, will disable the Music Volume Slider.
      */
     @FXML
     private CheckBox settingMusicEnabled;
     /**
-     * FXML Checkbox element for the Sound FX Enable settings.
+     * FXML Checkbox element to Enable/Disable Sound FX in the Game. If disabled, will disable the Sound FX Volume Slider
      */
     @FXML
     private CheckBox settingSoundFXEnabled;
     /**
-     * FXML Slider element for the Game Grid Field Width setting.
+     * FXML Slider element for the Game Grid Field Width setting. Controllers both Player 1 & 2 Game Grid Width (Columns).
      */
     @FXML
     private Slider settingFieldWidth;
     /**
-     * FXML Slider element for the Game Grid Field Height setting.
+     * FXML Slider element for the Game Grid Field Height setting. Controllers both Player 1 & 2 Game Grid Height (Rows).
      */
     @FXML
     private Slider settingFieldHeight;
     /**
-     * FXML Slider element for the Start Level setting.
+     * FXML Slider element to set the Player Start Level in the Game.
      */
     @FXML
     private Slider settingStartLevel;
     /**
-     * FXML Slider element for the Music Volume setting.
+     * FXML Slider element to set the Music Volume.
      */
     @FXML
     private Slider settingMusicVolume;
     /**
-     * FXML Slider element for the Sound FX Volume setting.
+     * FXML Slider element to set the Sound FX Volume.
      */
     @FXML
     private Slider settingSoundFXVolume;
@@ -119,7 +119,6 @@ public class SettingsView {
         this.stageController = stageController;
         logger.debug("Stage Controller Loaded: {}", this.stageController);
         //Instead of lazy put constructors eval function here
-        SettingsModel.getInstance();
         reapplySettings();
     }
 
@@ -127,7 +126,7 @@ public class SettingsView {
      * Method to instruct the StageController to change the scene back to the Main Menu
      */
     public void backToMainMenu() {
-        stageController.changeSceneTo("MainMenu");
+        stageController.changeScreenTo("MainMenu");
     }
 
     /**
@@ -144,8 +143,11 @@ public class SettingsView {
         settingMusicVolume.setValue(settingsModel.getMusicVolume());
         settingSoundFXVolume.setValue(settingsModel.getSoundFXVolume());
 
+        //Set the Radio Button for each player to the types from the SettingsModel
         player1ToggleGroup.selectToggle(getRadioButtonByText(player1ToggleGroup, settingsModel.getPlayer1Type()));
         player2ToggleGroup.selectToggle(getRadioButtonByText(player2ToggleGroup, settingsModel.getPlayer2Type()));
+
+        //Set the Checkbox Text and TextColour, Enable/Disable shared element to match the Selection State.
         musicEnableCheckbox();
         soundFXEnableCheckbox();
         extendedModeEnableCheckbox();
@@ -166,8 +168,11 @@ public class SettingsView {
         settingsModel.setMusicVolume((int) settingMusicVolume.getValue());
         settingsModel.setSoundFXVolume((int) settingSoundFXVolume.getValue());
 
+        //Set the Player types from the selected Radio Button for each player
         settingsModel.setPlayer1Type(((RadioButton) player1ToggleGroup.getSelectedToggle()).getText());
         settingsModel.setPlayer2Type(((RadioButton) player2ToggleGroup.getSelectedToggle()).getText());
+
+        //Set the Checkbox Text and TextColour, Enable/Disable shared element to match the Selection State.
         musicEnableCheckbox();
         soundFXEnableCheckbox();
         extendedModeEnableCheckbox();
@@ -200,6 +205,7 @@ public class SettingsView {
      * @param checkBox The CheckBox element to update
      */
     public void setCheckboxLabel(CheckBox checkBox) {
+        logger.debug("Checkbox Updated: {}; ", checkBox);
         checkBox.getStyleClass().remove(1);
         if (checkBox.isSelected()) {
             checkBox.getStyleClass().add("text-setting-option-enabled");
@@ -214,7 +220,7 @@ public class SettingsView {
      * Method to set the Music Enable Checkbox Text and enable/disable the volume slider.
      */
     public void musicEnableCheckbox() {
-
+        logger.debug("Toggling Music and Music Volume slider.");
         setCheckboxLabel(settingMusicEnabled);
         settingMusicVolume.setDisable(!settingMusicEnabled.isSelected());
     }
@@ -223,7 +229,7 @@ public class SettingsView {
      * Method to set the Sound FX Enable Checkbox Text and enable/disable the volume slider.
      */
     public void soundFXEnableCheckbox() {
-
+        logger.debug("Toggling Sound FX and Sound FX Volume slider.");
         setCheckboxLabel(settingSoundFXEnabled);
         settingSoundFXVolume.setDisable(!settingSoundFXEnabled.isSelected());
     }
@@ -232,7 +238,7 @@ public class SettingsView {
      * Method to set the Extended Play Enable Checkbox Text and enable/disable the Radio group.
      */
     public void extendedModeEnableCheckbox() {
-
+        logger.debug("Toggling Player 2 and Player 2 Type Selection Radio Buttons.");
         setCheckboxLabel(settingExtendedPlayEnabled);
         player2RadioGroup.setDisable(!settingExtendedPlayEnabled.isSelected());
     }
@@ -266,6 +272,7 @@ public class SettingsView {
      * @return The Matching RadioButton or null if not found
      */
     private RadioButton getRadioButtonByText(ToggleGroup toggleGroup, String string) {
+        logger.debug("Getting Radio Button in group: {}; for of Type: {}", toggleGroup, string);
         for (Toggle toggle : toggleGroup.getToggles()) {
             RadioButton radioButton = (RadioButton) toggle;
             if (radioButton.getText().equals(string)) {

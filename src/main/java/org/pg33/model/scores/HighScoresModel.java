@@ -133,7 +133,7 @@ public class HighScoresModel {
      */
     public Boolean checkHighScore(Integer score) {
         for (Integer highScore : getScores()) {
-            if (score >= highScore) {
+            if (score > highScore) {
                 return true;
             }
         }

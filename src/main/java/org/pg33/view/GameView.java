@@ -145,181 +145,181 @@ public class GameView {
         logger.debug("Game Controller Loaded: {}", this.gameController);
     }
 
-    /**
-     * This method is return this PlayerView for other classes to utilise.
-     *
-     * @return This PlayerView
-     */
-    public GameView getGameView() {
-        return this;
-    }
+//    /**
+//     * This method is return this PlayerView for other classes to utilise.
+//     *
+//     * @return This PlayerView
+//     */
+//    public GameView getGameView() {
+//        return this;
+//    }
+//
+//    /**
+//     * This Method adds the given Tetromino onto the GameGrid at the top line in the center.
+//     * <br><br>
+//     *
+//     * @param tetromino The Active Tetromino shape to add to the GameGrid
+//     */
+//    public void showTetromino(Tetromino tetromino) {
+//        // Get the shape and position of the current Tetromino
+//        int[][] shape = tetromino.getShape();
+//        int x = tetromino.getX();
+//        int y = tetromino.getY();
+//
+//        // Render the Tetromino on the grid and add reference to the Pane in the Tetromino.shapePanes Arraylist
+//        for (int row = 0; row < shape.length; row++) {              // loops each row of the tromino shape
+//            for (int col = 0; col < shape[row].length; col++) {     // loops each column of the tetromino shape
+//                if (shape[row][col] != 0) {                         // Non-zero indicates a block / check if block exists
+//                    Pane block = tetromino.getBlock();
+//                    gameGridPane.add(block, x + col, y + row);
+//                    tetromino.addShapePane(block);
+//                }
+//            }
+//        }
+////        stageController.layout();
+//        logger.debug("test");
+//    }
+//
+//    /**
+//     * This Method reconfigures the gameGrid.
+//     * <br><br>
+//     * Removes all children from the gameGridFrame before recreating to not leave orphaned Panes
+//     * Creates a new gameGrid with the given number of rows/cols
+//     */
+//    public void reconfigureGameGrid(int cols, int rows, Tetromino tetromino) {
+//        gameGridFrame.getChildren().clear();
+//        gameGrid = new GameGrid(cols, rows); // Create new Game Grid as per the field size settings
+//        gameGridPane = gameGrid.getGrid();
+//        gameGridFrame.getChildren().add(gameGridPane); // Add new grid to screen inside the gridFrame StackPane
+//        showTetromino(tetromino);
+//
+////        stageController.layout();
+//    }
 
-    /**
-     * This Method adds the given Tetromino onto the GameGrid at the top line in the center.
-     * <br><br>
-     *
-     * @param tetromino The Active Tetromino shape to add to the GameGrid
-     */
-    public void showTetromino(Tetromino tetromino) {
-        // Get the shape and position of the current Tetromino
-        int[][] shape = tetromino.getShape();
-        int x = tetromino.getX();
-        int y = tetromino.getY();
+//    /**
+//     * This Method reconfigures the gameGrid.
+//     * <br><br>
+//     * Removes all children from the gameGridFrame before recreating to not leave orphaned Panes
+//     * Creates a new gameGrid with the given number of rows/cols
+//     */
+//    public void reconfigureGameGrid(int cols, int rows) {
+//        gameGridFrame.getChildren().clear();
+//        gameGrid = new GameGrid(cols, rows); // Create new Game Grid as per the field size settings
+//        gameGridPane = gameGrid.getGrid();
+//        gameGridFrame.getChildren().add(gameGridPane); // Add new grid to screen inside the gridFrame StackPane
+//    }
+//
+//    /**
+//     * This Method reconfigures the nextGrid.
+//     * <br><br>
+//     * Removes all children from the nextGridFrame before recreating to not leave orphaned Panes
+//     * Creates a new nextGrid with the same number of rows/cols as the Next Tetromino shape
+//     * Centers the Next Tetromino in the center of the nextGrid
+//     */
+//    public void reconfigureNextGrid(Tetromino tetromino) {
+//        nextGridFrame.getChildren().clear();
+//        NextBlockGrid newGrid = new NextBlockGrid(tetromino);
+//        nextGrid = newGrid.getGrid();
+//        nextGridFrame.getChildren().add(newGrid.getGrid());
+////        stageController.layout();
+////        gameGrid.getGrid().layout();
+//    }
 
-        // Render the Tetromino on the grid and add reference to the Pane in the Tetromino.shapePanes Arraylist
-        for (int row = 0; row < shape.length; row++) {              // loops each row of the tromino shape
-            for (int col = 0; col < shape[row].length; col++) {     // loops each column of the tetromino shape
-                if (shape[row][col] != 0) {                         // Non-zero indicates a block / check if block exists
-                    Pane block = tetromino.getBlock();
-                    gameGridPane.add(block, x + col, y + row);
-                    tetromino.addShapePane(block);
-                }
-            }
-        }
-//        stageController.layout();
-        logger.debug("test");
-    }
+//    /**
+//     * This Method returns the (GameGrid) gameGrid.
+//     *
+//     * @return The gameGrid with data for all shown panes
+//     */
+//    public GameGrid getGameGrid() {
+//        return gameGrid;
+//    }
+//
+//    /**
+//     * This Method makes sure the gameGrid has focus after events to make sure keypresses are captured.
+//     */
+//    public void getFocusGameGrid() {
+//        gameGridPane.requestFocus();
+//    }
+//
+//    /**
+//     * This Method blurs the Game Screen.
+//     * <br><br>
+//     * Used in setScreenVisibility() when displaying other screens.
+//     */
+//    private void blurGameScreen() {
+//        stageController.getScene().lookup("#gameScreen").setEffect(new BoxBlur());
+//    }
 
-    /**
-     * This Method reconfigures the gameGrid.
-     * <br><br>
-     * Removes all children from the gameGridFrame before recreating to not leave orphaned Panes
-     * Creates a new gameGrid with the given number of rows/cols
-     */
-    public void reconfigureGameGrid(int cols, int rows, Tetromino tetromino) {
-        gameGridFrame.getChildren().clear();
-        gameGrid = new GameGrid(cols, rows); // Create new Game Grid as per the field size settings
-        gameGridPane = gameGrid.getGrid();
-        gameGridFrame.getChildren().add(gameGridPane); // Add new grid to screen inside the gridFrame StackPane
-        showTetromino(tetromino);
+//    /**
+//     * This Method unblurs the Game Screen.
+//     * <br><br>
+//     * Used in setScreenVisibility() when hiding other screens.
+//     */
+//    private void unblurGameScreen() {
+////        logger.debug("Unblur Game Screen.");
+//        stageController.getScene().lookup("#gameScreen").setEffect(null);
+//    }
 
-//        stageController.layout();
-    }
+//    /**
+//     * This Method hides or shows the screen of given name.
+//     * <br><br>
+//     * It will also blur the Game screen when displaying another screen, and unblur the Game Screen when hiding another screen.<br>
+//     * It uses the {@code fx:id} of the screen stackPane to search
+//     * E.G. pauseScreen, gameoverScreen, newHighscoreScreen
+//     *
+//     * @param screen The name of the screen as a String
+//     * @param mode   True to show the given screen, False to Hide it
+//     */
+//    private void setScreenVisibility(String screen, Boolean mode) {
+////        logger.debug("{} visibility: {}", screen, mode);
+//        if (mode) {
+//            blurGameScreen();
+//        } else {
+//            unblurGameScreen();
+//        }
+//        stageController.lookupScreen(screen).setVisible(mode);
+////        logger.debug("{} visibility: {}", screen, mode);
+//    }
 
-    /**
-     * This Method reconfigures the gameGrid.
-     * <br><br>
-     * Removes all children from the gameGridFrame before recreating to not leave orphaned Panes
-     * Creates a new gameGrid with the given number of rows/cols
-     */
-    public void reconfigureGameGrid(int cols, int rows) {
-        gameGridFrame.getChildren().clear();
-        gameGrid = new GameGrid(cols, rows); // Create new Game Grid as per the field size settings
-        gameGridPane = gameGrid.getGrid();
-        gameGridFrame.getChildren().add(gameGridPane); // Add new grid to screen inside the gridFrame StackPane
-    }
+//    /**
+//     * This Method triggers showing either the Game Over or New High Score Game Over screens.
+//     * <br><br>
+//     * The game check to see if the current game score is higher than any existing High Score.<br>
+//     * If so, the score will be added and the New High Score Screen will be shown.<br>
+//     * If not, Game Over Screen will be shown.
+//     */
+//    public void gameOver(boolean newHighScore) {
+//        if (newHighScore) {
+//            logger.debug("Game Over! New High Score!");
+//            setScreenVisibility("newHighscoreScreen", true);
+//        } else {
+//            logger.debug("Game Over!");
+//            setScreenVisibility("gameoverScreen", true);
+//        }
+//    }
 
-    /**
-     * This Method reconfigures the nextGrid.
-     * <br><br>
-     * Removes all children from the nextGridFrame before recreating to not leave orphaned Panes
-     * Creates a new nextGrid with the same number of rows/cols as the Next Tetromino shape
-     * Centers the Next Tetromino in the center of the nextGrid
-     */
-    public void reconfigureNextGrid(Tetromino tetromino) {
-        nextGridFrame.getChildren().clear();
-        NextBlockGrid newGrid = new NextBlockGrid(tetromino);
-        nextGrid = newGrid.getGrid();
-        nextGridFrame.getChildren().add(newGrid.getGrid());
-//        stageController.layout();
-//        gameGrid.getGrid().layout();
-    }
+//    /**
+//     * This Method presents the user with a window to confirm they want to quit and return the main menu.
+//     * <br><br>
+//     * This is triggered when the player clicks the Quit Game button.
+//     *
+//     * @param actionEvent The actionEvent produced by the FXML Element
+//     */
+//    public void quitToMainMenu(ActionEvent actionEvent) {
+//        if (confirmQuitGame()) {
+//            gameController.quitToMainMenu();
+//        }
+//    }
 
-    /**
-     * This Method returns the (GameGrid) gameGrid.
-     *
-     * @return The gameGrid with data for all shown panes
-     */
-    public GameGrid getGameGrid() {
-        return gameGrid;
-    }
-
-    /**
-     * This Method makes sure the gameGrid has focus after events to make sure keypresses are captured.
-     */
-    public void getFocusGameGrid() {
-        gameGridPane.requestFocus();
-    }
-
-    /**
-     * This Method blurs the Game Screen.
-     * <br><br>
-     * Used in setScreenVisibility() when displaying other screens.
-     */
-    private void blurGameScreen() {
-        stageController.getScene().lookup("#gameScreen").setEffect(new BoxBlur());
-    }
-
-    /**
-     * This Method unblurs the Game Screen.
-     * <br><br>
-     * Used in setScreenVisibility() when hiding other screens.
-     */
-    private void unblurGameScreen() {
-//        logger.debug("Unblur Game Screen.");
-        stageController.getScene().lookup("#gameScreen").setEffect(null);
-    }
-
-    /**
-     * This Method hides or shows the screen of given name.
-     * <br><br>
-     * It will also blur the Game screen when displaying another screen, and unblur the Game Screen when hiding another screen.<br>
-     * It uses the {@code fx:id} of the screen stackPane to search
-     * E.G. pauseScreen, gameoverScreen, newHighscoreScreen
-     *
-     * @param screen The name of the screen as a String
-     * @param mode   True to show the given screen, False to Hide it
-     */
-    private void setScreenVisibility(String screen, Boolean mode) {
-//        logger.debug("{} visibility: {}", screen, mode);
-        if (mode) {
-            blurGameScreen();
-        } else {
-            unblurGameScreen();
-        }
-        stageController.lookupScreen(screen).setVisible(mode);
-//        logger.debug("{} visibility: {}", screen, mode);
-    }
-
-    /**
-     * This Method triggers showing either the Game Over or New High Score Game Over screens.
-     * <br><br>
-     * The game check to see if the current game score is higher than any existing High Score.<br>
-     * If so, the score will be added and the New High Score Screen will be shown.<br>
-     * If not, Game Over Screen will be shown.
-     */
-    public void gameOver(boolean newHighScore) {
-        if (newHighScore) {
-            logger.debug("Game Over! New High Score!");
-            setScreenVisibility("newHighscoreScreen", true);
-        } else {
-            logger.debug("Game Over!");
-            setScreenVisibility("gameoverScreen", true);
-        }
-    }
-
-    /**
-     * This Method presents the user with a window to confirm they want to quit and return the main menu.
-     * <br><br>
-     * This is triggered when the player clicks the Quit Game button.
-     *
-     * @param actionEvent The actionEvent produced by the FXML Element
-     */
-    public void quitToMainMenu(ActionEvent actionEvent) {
-        if (confirmQuitGame()) {
-            gameController.quitToMainMenu();
-        }
-    }
-
-    /**
-     * This Method shows the Quit Confirmation window and returns the players response.
-     * <br><br>
-     * This is triggered when the player tries to Quit Game.
-     */
-    private boolean confirmQuitGame() {
-        Optional<ButtonType> response = stageController.quitConfirmation.showAndWait();
-        return response.orElseThrow() == ButtonType.YES;
-    }
+//    /**
+//     * This Method shows the Quit Confirmation window and returns the players response.
+//     * <br><br>
+//     * This is triggered when the player tries to Quit Game.
+//     */
+//    private boolean confirmQuitGame() {
+//        Optional<ButtonType> response = stageController.quitConfirmation.showAndWait();
+//        return response.orElseThrow() == ButtonType.YES;
+//    }
 
 
     /**
@@ -328,14 +328,14 @@ public class GameView {
     public void initGame() {
         gameController = stageController.gameController.getGameController();
 
-        setScreenVisibility("pauseScreen", false);
-        setScreenVisibility("newHighscoreScreen", false);
-        setScreenVisibility("gameoverScreen", false);
-        setScreenVisibility("startScreen", true);
-        enterNameField.setText(null);
-        playerScoreLabel.setText(String.valueOf(0));
-        linesClearedLabel.setText(String.valueOf(gameController.getLinesCleared()));
-        currentLevelLabel.setText(String.valueOf(SettingsModel.getInstance().getLevel()));
+//        setScreenVisibility("pauseScreen", false);
+//        setScreenVisibility("newHighscoreScreen", false);
+//        setScreenVisibility("gameoverScreen", false);
+//        setScreenVisibility("startScreen", true);
+//        enterNameField.setText(null);
+//        playerScoreLabel.setText(String.valueOf(0));
+//        linesClearedLabel.setText(String.valueOf(player.getLinesCleared()));
+//        currentLevelLabel.setText(String.valueOf(SettingsModel.getInstance().getLevel()));
         // Listener to adjust height from width changes
 //        gameDetailsPane.widthProperty().addListener((observable, oldWidth, newWidth) -> {
 //            double newHeight = newWidth.doubleValue() / 3;
@@ -400,169 +400,169 @@ public class GameView {
 //        stackPane.minWidthProperty().bind(width);
 //    }
 
-    /**
-     * This Method confirms if the user wants to exit the game.
-     *
-     * @param actionEvent The actionEvent produced by the FXML Element
-     */
-    public void exitGame(ActionEvent actionEvent) {
-        logger.debug("Exit Game?");
-        stageController.exitConfirmation.showAndWait().ifPresent(response -> {
-            if (response == ButtonType.YES) {
-                logger.debug("Exit Game: Yes");
-                Platform.exit();
-            }
-        });
-    }
+//    /**
+//     * This Method confirms if the user wants to exit the game.
+//     *
+//     * @param actionEvent The actionEvent produced by the FXML Element
+//     */
+//    public void exitGame(ActionEvent actionEvent) {
+//        logger.debug("Exit Game?");
+//        stageController.exitConfirmation.showAndWait().ifPresent(response -> {
+//            if (response == ButtonType.YES) {
+//                logger.debug("Exit Game: Yes");
+//                Platform.exit();
+//            }
+//        });
+//    }
 
 
-    /**
-     * This Method hides the Start Screen and triggers the GameController to start timers and to listen for key press events.
-     * <br><br>
-     * This is triggered when the player clicks the Start Game button after entering their name.
-     *
-     * @param actionEvent The actionEvent produced by the FXML Element
-     */
-    public void startGame(ActionEvent actionEvent) {
-        setScreenVisibility("startScreen", false);
-        playerNameLabel.setText(enterNameField.getText());
-        gameController.startGame();
-    }
+//    /**
+//     * This Method hides the Start Screen and triggers the GameController to start timers and to listen for key press events.
+//     * <br><br>
+//     * This is triggered when the player clicks the Start Game button after entering their name.
+//     *
+//     * @param actionEvent The actionEvent produced by the FXML Element
+//     */
+//    public void startGame(ActionEvent actionEvent) {
+//        setScreenVisibility("startScreen", false);
+//        playerNameLabel.setText(enterNameField.getText());
+//        gameController.startGame();
+//    }
 
-    /**
-     * This Method hides the Game over screens and triggers initialising a new game.
-     * <br><br>
-     * This is triggered when the player clicks the Restart Game button after Game Over.
-     *
-     * @param actionEvent The actionEvent produced by the FXML Element
-     */
-    public void restartGame(ActionEvent actionEvent) {
-        logger.debug("Restart Game.");
-        setScreenVisibility("newHighscoreScreen", false);
-        setScreenVisibility("gameoverScreen", false);
-        setScreenVisibility("startScreen", true);
-        gameController.restartGame();
-    }
+//    /**
+//     * This Method hides the Game over screens and triggers initialising a new game.
+//     * <br><br>
+//     * This is triggered when the player clicks the Restart Game button after Game Over.
+//     *
+//     * @param actionEvent The actionEvent produced by the FXML Element
+//     */
+//    public void restartGame(ActionEvent actionEvent) {
+//        logger.debug("Restart Game.");
+//        setScreenVisibility("newHighscoreScreen", false);
+//        setScreenVisibility("gameoverScreen", false);
+//        setScreenVisibility("startScreen", true);
+//        gameController.restartGame();
+//    }
 
-    /**
-     * This Method Shows the Pause Screen and triggers the game timer to pause.
-     * <br><br>
-     * This is triggered when the player clicks the Pause button.
-     *
-     * @param actionEvent The actionEvent produced by the FXML Element
-     */
-    public void pauseGame(ActionEvent actionEvent) {
-        logger.debug("Game Paused.");
-        setScreenVisibility("pauseScreen", true);
-        gameController.pauseGame();
-    }
+//    /**
+//     * This Method Shows the Pause Screen and triggers the game timer to pause.
+//     * <br><br>
+//     * This is triggered when the player clicks the Pause button.
+//     *
+//     * @param actionEvent The actionEvent produced by the FXML Element
+//     */
+//    public void pauseGame(ActionEvent actionEvent) {
+//        logger.debug("Game Paused.");
+//        setScreenVisibility("pauseScreen", true);
+//        gameController.pauseGame();
+//    }
+//
+//    /**
+//     * This Method Shows the Pause Screen and triggers the game timer to pause.
+//     * <br><br>
+//     * This is triggered when the player presses the "P" key while the game is playing.
+//     */
+//    public void pauseGame() {
+//        logger.debug("Game Paused. P Key pressed.");
+//        setScreenVisibility("pauseScreen", true);
+//    }
+//
+//    /**
+//     * This Method Hides the Pause Screen and triggers the game timer to resume.
+//     * <br><br>
+//     * This is triggered when the player clicks the Resume Game button.
+//     *
+//     * @param actionEvent The actionEvent produced by the FXML Element
+//     */
+//    public void resumeGame(ActionEvent actionEvent) {
+//        logger.debug("Resume Game.");
+//        setScreenVisibility("pauseScreen", false);
+//        gameController.resumeGame();
+//    }
+//
+//    /**
+//     * This Method Hides the Pause Screen and triggers the game timer to resume.
+//     * <br><br>
+//     * This is triggered when the player presses the "P" key while the game is paused.
+//     */
+//    public void resumeGame() {
+//        logger.debug("Resume Game. P Key pressed.");
+//        setScreenVisibility("pauseScreen", false);
+//    }
 
-    /**
-     * This Method Shows the Pause Screen and triggers the game timer to pause.
-     * <br><br>
-     * This is triggered when the player presses the "P" key while the game is playing.
-     */
-    public void pauseGame() {
-        logger.debug("Game Paused. P Key pressed.");
-        setScreenVisibility("pauseScreen", true);
-    }
+//    /**
+//     * This Method pauses the game and show the Quit Confirmation window.
+//     * <br><br>
+//     * This is triggered when the player clicks the Quit Game button while the game is playing. If the player chooses
+//     * no, the game resumes.
+//     *
+//     * @param actionEvent The actionEvent produced by the FXML Element
+//     */
+//    public void quitButtonPressed(ActionEvent actionEvent) {
+//        pauseGame(actionEvent);
+//        if (confirmQuitGame()) {
+//            gameController.quitToMainMenu();
+//        } else {
+//            resumeGame(actionEvent);
+//        }
+//    }
 
-    /**
-     * This Method Hides the Pause Screen and triggers the game timer to resume.
-     * <br><br>
-     * This is triggered when the player clicks the Resume Game button.
-     *
-     * @param actionEvent The actionEvent produced by the FXML Element
-     */
-    public void resumeGame(ActionEvent actionEvent) {
-        logger.debug("Resume Game.");
-        setScreenVisibility("pauseScreen", false);
-        gameController.resumeGame();
-    }
-
-    /**
-     * This Method Hides the Pause Screen and triggers the game timer to resume.
-     * <br><br>
-     * This is triggered when the player presses the "P" key while the game is paused.
-     */
-    public void resumeGame() {
-        logger.debug("Resume Game. P Key pressed.");
-        setScreenVisibility("pauseScreen", false);
-    }
-
-    /**
-     * This Method pauses the game and show the Quit Confirmation window.
-     * <br><br>
-     * This is triggered when the player clicks the Quit Game button while the game is playing. If the player chooses
-     * no, the game resumes.
-     *
-     * @param actionEvent The actionEvent produced by the FXML Element
-     */
-    public void quitButtonPressed(ActionEvent actionEvent) {
-        pauseGame(actionEvent);
-        if (confirmQuitGame()) {
-            gameController.quitToMainMenu();
-        } else {
-            resumeGame(actionEvent);
-        }
-    }
-
-
-    public String getCurrentScoreLabel() {
-        return currentScoreLabel.getText();
-    }
-
-    public void setCurrentScoreLabel(String label) {
-        this.currentScoreLabel.setText(label);
-    }
-
-    public String getCurrentLevelLabel() {
-        return currentLevelLabel.getText();
-    }
-
-    public void setCurrentLevelLabel(String label) {
-        this.currentLevelLabel.setText(label);
-    }
-
-    public String getLinesClearedLabel() {
-        return linesClearedLabel.getText();
-    }
-
-    public void setLinesClearedLabel(String label) {
-        this.linesClearedLabel.setText(label);
-    }
-
-    public String getPlayerScoreLabel() {
-        return playerScoreLabel.getText();
-    }
-
-    public void setPlayerScoreLabel(String label) {
-        this.playerScoreLabel.setText(label);
-    }
-
-    public String getPlayerNameLabel() {
-        return playerNameLabel.getText();
-    }
-
-    public void setPlayerNameLabel(String label) {
-        this.playerNameLabel.setText(label);
-    }
-
-
-    public Label getCurrentPlayerNameLabel() {
-        return currentPlayerNameLabel;
-    }
-
-    public void setCurrentPlayerNameLabel(Label currentPlayerNameLabel) {
-        this.currentPlayerNameLabel = currentPlayerNameLabel;
-    }
-
-    public Label getCurrentPlayerTypeLabel() {
-        return currentPlayerTypeLabel;
-    }
-
-    public void setCurrentPlayerTypeLabel(Label currentPlayerTypeLabel) {
-        this.currentPlayerTypeLabel = currentPlayerTypeLabel;
-    }
+//
+//    public String getCurrentScoreLabel() {
+//        return currentScoreLabel.getText();
+//    }
+//
+//    public void setCurrentScoreLabel(String label) {
+//        this.currentScoreLabel.setText(label);
+//    }
+//
+//    public String getCurrentLevelLabel() {
+//        return currentLevelLabel.getText();
+//    }
+//
+//    public void setCurrentLevelLabel(String label) {
+//        this.currentLevelLabel.setText(label);
+//    }
+//
+//    public String getLinesClearedLabel() {
+//        return linesClearedLabel.getText();
+//    }
+//
+//    public void setLinesClearedLabel(String label) {
+//        this.linesClearedLabel.setText(label);
+//    }
+//
+//    public String getPlayerScoreLabel() {
+//        return playerScoreLabel.getText();
+//    }
+//
+//    public void setPlayerScoreLabel(String label) {
+//        this.playerScoreLabel.setText(label);
+//    }
+//
+//    public String getPlayerNameLabel() {
+//        return playerNameLabel.getText();
+//    }
+//
+//    public void setPlayerNameLabel(String label) {
+//        this.playerNameLabel.setText(label);
+//    }
+//
+//
+//    public Label getCurrentPlayerNameLabel() {
+//        return currentPlayerNameLabel;
+//    }
+//
+//    public void setCurrentPlayerNameLabel(Label currentPlayerNameLabel) {
+//        this.currentPlayerNameLabel = currentPlayerNameLabel;
+//    }
+//
+//    public Label getCurrentPlayerTypeLabel() {
+//        return currentPlayerTypeLabel;
+//    }
+//
+//    public void setCurrentPlayerTypeLabel(Label currentPlayerTypeLabel) {
+//        this.currentPlayerTypeLabel = currentPlayerTypeLabel;
+//    }
 
 }

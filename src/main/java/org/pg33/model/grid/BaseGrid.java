@@ -49,7 +49,7 @@ abstract class BaseGrid implements GridContainer {
     }
 
     void addCols() {
-        logger.debug("Cols: {}", cols);
+//        logger.debug("Cols: {}", cols);
         for (int i = 0; i < cols; i++) {
             ColumnConstraints col = new ColumnConstraints();
             col.setHgrow(hGrow);
@@ -61,7 +61,7 @@ abstract class BaseGrid implements GridContainer {
     }
 
     void addRows() {
-        logger.debug("Rows: {}", rows);
+//        logger.debug("Rows: {}", rows);
         for (int i = 0; i < rows; i++) {
             RowConstraints row = new RowConstraints();
             row.setVgrow(vGrow);

@@ -6,7 +6,6 @@ import org.apache.commons.io.IOUtils;
 import org.pg33.controller.StageController;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.pg33.controller.SoundController;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -46,38 +45,9 @@ public class Tetris extends Application {
         stageController.setStage(primaryStage);
         stageController.initializeRoot();  // Create StackPane
 
-        // Create scene with StackPane root
-//        Scene scene = new Scene(stageController.getRoot(), 743, 881);
-//        Scene scene = new Scene(stageController.getRoot());
-//        primaryStage.setScene(scene);
-//        primaryStage.setMinWidth(900);
-//        primaryStage.setMinHeight(1000);
-
-
-
-        // Setup resize listener
-//        primaryStage.widthProperty().addListener((obs, oldVal, newVal) -> stageController.layout());
-//        primaryStage.heightProperty().addListener((obs, oldVal, newVal) -> stageController.layout());
-
-        // Maintain aspect Ratio
-        // Listener to adjust height from width changes
-//        primaryStage.widthProperty().addListener((observable, oldWidth, newWidth) -> {
-//            double newHeight = newWidth.doubleValue() / ASPECT_RATIO;
-//            primaryStage.setHeight(newHeight);
-//        });
-        // Listener to adjust width from height changes
-//        primaryStage.heightProperty().addListener((observable, oldHeight, newHeight) -> {
-//            double newWidth = newHeight.doubleValue() * ASPECT_RATIO;
-//            primaryStage.setWidth(newWidth);
-//        });
-
         // Start with loading screen
-        stageController.changeSceneTo("Loading");
+        stageController.changeScreenTo("Loading");
         stageController.showStage();
         logger.info("Started Tetris with StackPane navigation.");
-    }
-
-    public List<String> getSceneList() {
-        return IOUtils.readLines(Objects.requireNonNull(Tetris.class.getClassLoader().getResourceAsStream("JavaFX/scenes/")), StandardCharsets.UTF_8);
     }
 }

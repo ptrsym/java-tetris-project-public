@@ -8,7 +8,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
-import java.util.Stack;
 
 // Refactored to change to interface to allow for more flexible implementation. Each time the 
 // grid is created, a new instance of the implementing class will be used, allowing for different
@@ -19,11 +18,11 @@ import java.util.Stack;
 abstract class BaseGrid implements GridContainer {
     /**
      * The Logger for this class.
-     * <br><br>
+     * <p>
      * The Logger uses org.slf4j.LoggerFactory and logback.xml to enable the class to log events using the Class,
-     * and Method name where the logger is used.<br><br>
+     * and Method name where the logger is used.<p>
      * Usage: {@code logger.{LogLevel}("String to send to log.");}<br>
-     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<br><br>
+     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<p>
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     static final Logger logger = LoggerFactory.getLogger(BaseGrid.class);

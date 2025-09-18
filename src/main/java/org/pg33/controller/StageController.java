@@ -1,7 +1,5 @@
 package org.pg33.controller;
 
-import javafx.beans.property.DoubleProperty;
-import javafx.beans.value.ChangeListener;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
@@ -9,10 +7,8 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
-import org.pg33.Tetris;
 import org.pg33.model.SettingsModel;
 import org.pg33.model.pane.ScreenPane;
-import org.pg33.model.scores.HighScoresModel;
 import org.pg33.view.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,14 +18,19 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Controller responsible for controlling the loading and changing of different screens in the Application.
+ * <p>
+ * Co-ordinates between the PlayerView, TetrisGameEngine, TimeController, TetrisGameState.
+ */
 public class StageController {
     /**
      * The Logger for this class.
-     * <br><br>
+     * <p>
      * The Logger uses org.slf4j.LoggerFactory and logback.xml to enable the class to log events using the Class,
-     * and Method name where the logger is used.<br><br>
+     * and Method name where the logger is used.<p>
      * Usage: {@code logger.{LogLevel}("String to send to log.");}<br>
-     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<br><br>
+     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<p>
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     static final Logger logger = LoggerFactory.getLogger(StageController.class);
@@ -93,7 +94,7 @@ public class StageController {
 
     /**
      * This Method loads screen from the FXML file for the given string.
-     * <br><br>
+     * <p>
      * After Loading the FXML File and
      *
      * @param screenName The String of the FXML file to load (without the .fxml extension)
@@ -147,7 +148,7 @@ public class StageController {
 
     /**
      * This Method loads screen from the FXML file for the given string.
-     * <br><br>
+     * <p>
      * After Loading the FXML File and
      */
     public void loadGameView() {

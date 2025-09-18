@@ -8,11 +8,11 @@ class CheckFileTest {
 
     @Test
     void testExists() {
-        assertTrue(CheckFile.exists("src/main/resources/Tetris-HighScores.json"));
+        assertTrue(CheckFile.exists("src/test/resources/test.file"));
     }
 
     @Test
     void testNotExists() {
-        assertFalse(CheckFile.exists("src/main/resources/not-real.file"));
+        assertFalse(CheckFile.exists("src/test/resources/not-real.file"));
     }
 }

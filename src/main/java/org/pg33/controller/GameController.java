@@ -55,9 +55,9 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
 
         stageController.loadGameView();
 
-        this.player1 = new PlayerController(this, stageController.getStageController(), 1, settingsModel.getPlayer1Type());
+        this.player1 = new PlayerController(this, stageController.getStageController().player1View, 1, settingsModel.getPlayer1Type());
         if (player2Enabled) {
-            this.player2 = new PlayerController(this, stageController.getStageController(), 2, settingsModel.getPlayer2Type());
+            this.player2 = new PlayerController(this, stageController.getStageController().player2View, 2, settingsModel.getPlayer2Type());
         }
 
         createNewTetrominos(2);

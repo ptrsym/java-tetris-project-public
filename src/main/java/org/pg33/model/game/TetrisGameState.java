@@ -16,11 +16,11 @@ import java.util.ArrayList;
 public class TetrisGameState {
     /**
      * The Logger for this class.
-     * <br><br>
+     * <p>
      * The Logger uses org.slf4j.LoggerFactory and logback.xml to enable the class to log events using the Class,
-     * and Method name where the logger is used.<br><br>
+     * and Method name where the logger is used.<p>
      * Usage: {@code logger.{LogLevel}("String to send to log.");}<br>
-     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<br><br>
+     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<p>
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     private static final Logger logger = LoggerFactory.getLogger(TetrisGameState.class);
@@ -51,7 +51,7 @@ public class TetrisGameState {
     //Variables: Local
     /**
      * Holds the Tetrominos for the players current Game.
-     * <br><br>
+     * <p>
      * Tetrominos are created in the GameController, then added to this ArrayList. This ensures 2 Player Games receive
      * the same sequence of Tetrominos.
      */
@@ -70,7 +70,7 @@ public class TetrisGameState {
 
     /**
      * Local Logger to print the Player Number in logs to distinguish errors between players.
-     * <br><br>
+     * <p>
      * The Logger {@code logger}, is still used at the class level.
      */
     private final Logger playerLogger;

@@ -13,7 +13,6 @@ import javafx.scene.layout.*;
 import org.pg33.controller.GameController;
 import org.pg33.controller.StageController;
 import org.pg33.controller.ui.PlayerController;
-import org.pg33.model.game.TetrisGameState;
 import org.pg33.model.grid.GameGrid;
 import org.pg33.model.grid.NextBlockGrid;
 import org.pg33.model.tetromino.Tetromino;
@@ -28,11 +27,11 @@ import java.util.Optional;
 public class PlayerView {
     /**
      * The Logger for this class.
-     * <br><br>
+     * <p>
      * The Logger uses org.slf4j.LoggerFactory and logback.xml to enable the class to log events using the Class,
-     * and Method name where the logger is used.<br><br>
+     * and Method name where the logger is used.<p>
      * Usage: {@code logger.{LogLevel}("String to send to log.");}<br>
-     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<br><br>
+     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<p>
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     static final Logger logger = LoggerFactory.getLogger(PlayerView.class);
@@ -141,27 +140,17 @@ public class PlayerView {
      */
     private PlayerController playerController;
 
-//    /**
-//     * The instance of the GameController class used to control the game.
-//     */
-//    private TetrisGameState gameState;
-
     /**
      * Local Logger to print the Player Number in logs to distinguish errors between players.
-     * <br><br>
+     * <p>
      * The Logger {@code logger}, is still used at the class level.
      */
     private Logger playerLogger;
 
 //    private Marker marker = (Marker) this;
 
-    public PlayerView() {
-    }
-
     /**
      * This method is used to inject the StageController into the instance of this class, allowing it to access it to change screens etc.
-     * <br>
-     *
      * @param stageController This is the main application StageController
      */
     public void injectStageController(StageController stageController) {
@@ -170,10 +159,8 @@ public class PlayerView {
     }
 
     /**
-     * This method is used to inject the StageController into the instance of this class, allowing it to access it to change screens etc.
-     * <br>
-     *
-     * @param gameController This is the main application StageController
+     * This method is used to inject the GameController into the instance of this class, allowing it to access it to change screens etc.
+     * @param gameController This is the main application GameController
      */
     public void injectGameController(GameController gameController) {
         this.gameController = gameController;
@@ -181,10 +168,8 @@ public class PlayerView {
     }
 
     /**
-     * This method is used to inject the playerController into the instance of this class, allowing it to access it.
-     * <br>
-     *
-     * @param playerController This is the main application StageController
+     * This method is used to inject the PlayerController into the instance of this class, allowing it to access it.
+     * @param playerController This PlayerController to inject into this Object
      */
     public void injectPlayerController(PlayerController playerController) {
         this.playerController = playerController;
@@ -194,7 +179,6 @@ public class PlayerView {
 
     /**
      * This method is return this PlayerView for other classes to utilise.
-     *
      * @return This PlayerView
      */
     public PlayerView getGameView() {
@@ -203,8 +187,6 @@ public class PlayerView {
 
     /**
      * This Method adds the given Tetromino onto the GameGrid at the top line in the center.
-     * <br><br>
-     *
      * @param tetromino The Active Tetromino shape to add to the GameGrid
      */
     public void showTetromino(Tetromino tetromino) {
@@ -225,25 +207,13 @@ public class PlayerView {
         }
     }
 
-//    /**
-//     * This Method reconfigures the gameGrid.
-//     * <br><br>
-//     * Removes all children from the gameGridFrame before recreating to not leave orphaned Panes
-//     * Creates a new gameGrid with the given number of rows/cols
-//     */
-//    public void reconfigureGameGrid(int cols, int rows, Tetromino tetromino) {
-//        gameGridFrame.getChildren().clear();
-//        gameGrid = new GameGrid(cols, rows); // Create new Game Grid as per the field size settings
-//        gameGridPane = gameGrid.getGrid();
-//        gameGridFrame.getChildren().add(gameGridPane); // Add new grid to screen inside the gridFrame StackPane
-//        showTetromino(tetromino);
-//    }
-
     /**
      * This Method reconfigures the gameGrid.
-     * <br><br>
+     * <p>
      * Removes all children from the gameGridFrame before recreating to not leave orphaned Panes
      * Creates a new gameGrid with the given number of rows/cols
+     * @param cols The number of columns for the GameGrid
+     * @param rows The number of rows for the GameGrid
      */
     public void reconfigureGameGrid(int cols, int rows) {
         gameGridFrame.getChildren().clear();
@@ -254,10 +224,11 @@ public class PlayerView {
 
     /**
      * This Method reconfigures the nextGrid.
-     * <br><br>
+     * <p>
      * Removes all children from the nextGridFrame before recreating to not leave orphaned Panes
      * Creates a new nextGrid with the same number of rows/cols as the Next Tetromino shape
      * Centers the Next Tetromino in the center of the nextGrid
+     * @param tetromino The {@code Tetromino} to add to the Next Block Grid
      */
     public void reconfigureNextGrid(Tetromino tetromino) {
         nextGridFrame.getChildren().clear();
@@ -268,23 +239,15 @@ public class PlayerView {
 
     /**
      * This Method returns the (GameGrid) gameGrid.
-     *
      * @return The gameGrid with data for all shown panes
      */
     public GameGrid getGameGrid() {
         return gameGrid;
     }
 
-//    /**
-//     * This Method makes sure the gameGrid has focus after events to make sure keypresses are captured.
-//     */
-//    public void getFocusGameGrid() {
-//        gameGridPane.requestFocus();
-//    }
-
     /**
      * This Method blurs the Game Screen.
-     * <br><br>
+     * <p>
      * Used in setScreenVisibility() when displaying other screens.
      */
     private void blurGameScreen() {
@@ -293,7 +256,7 @@ public class PlayerView {
 
     /**
      * This Method unblurs the Game Screen.
-     * <br><br>
+     * <p>
      * Used in setScreenVisibility() when hiding other screens.
      */
     private void unblurGameScreen() {
@@ -302,8 +265,8 @@ public class PlayerView {
 
     /**
      * This Method hides or shows the screen of given name.
-     * <br><br>
-     * It will also blur the Game screen when displaying another screen, and unblur the Game Screen when hiding another screen.<br>
+     * <p>
+     * It will also blur the Game screen when displaying another screen, and unblur the Game Screen when hiding another screen.<p>
      * It uses the {@code fx:id} of the screen stackPane to search
      * E.G. pauseScreen, gameoverScreen, newHighscoreScreen
      *
@@ -326,10 +289,11 @@ public class PlayerView {
 
     /**
      * This Method triggers showing either the Game Over or New High Score Game Over screens.
-     * <br><br>
-     * The game check to see if the current game score is higher than any existing High Score.<br>
+     * <p>
+     * The game check to see if the current game score is higher than any existing High Score.<p>
      * If so, the score will be added and the New High Score Screen will be shown.<br>
      * If not, Game Over Screen will be shown.
+     * @param newHighScore {@code true} or {@code false} if a new High Score was reached
      */
     public void gameOver(boolean newHighScore) {
         if (newHighScore) {
@@ -343,9 +307,8 @@ public class PlayerView {
 
     /**
      * This Method presents the user with a window to confirm they want to quit and return the main menu.
-     * <br><br>
+     * <p>
      * This is triggered when the player clicks the Quit Game button.
-     *
      * @param actionEvent The actionEvent produced by the FXML Element
      */
     public void quitToMainMenu(ActionEvent actionEvent) {
@@ -357,8 +320,11 @@ public class PlayerView {
 
     /**
      * This Method shows the Quit Confirmation window and returns the players response.
-     * <br><br>
+     * <p>
      * This is triggered when the player tries to Quit Game.
+     * @return
+     *     {@code true} if Player clicked Yes on the Confirmation window
+     *     {@code false} if Player clicked No on the Confirmation window
      */
     public boolean confirmQuitGame() {
         Optional<ButtonType> response = stageController.quitConfirmation.showAndWait();
@@ -401,7 +367,7 @@ public class PlayerView {
 
     /**
      * This Method hides the Start Screen and triggers the GameController to start timers and to listen for key press events.
-     * <br><br>
+     * <p>
      * This is triggered when the player clicks the Start Game button after entering their name.
      *
      * @param actionEvent The actionEvent produced by the FXML Element
@@ -421,7 +387,7 @@ public class PlayerView {
 
     /**
      * This Method hides the Game over screens and triggers initialising a new game.
-     * <br><br>
+     * <p>
      * This is triggered when the player clicks the Restart Game button after Game Over.
      *
      * @param actionEvent The actionEvent produced by the FXML Element
@@ -433,7 +399,7 @@ public class PlayerView {
 
     /**
      * This Method Shows the Pause Screen and triggers the game timer to pause.
-     * <br><br>
+     * <p>
      * This is triggered when the player clicks the Pause button.
      *
      * @param actionEvent The actionEvent produced by the FXML Element
@@ -445,7 +411,7 @@ public class PlayerView {
 
     /**
      * This Method Shows the Pause Screen and triggers the game timer to pause.
-     * <br><br>
+     * <p>
      * This is triggered when the player presses the "P" key while the game is playing.
      */
     public void pauseGame() {
@@ -455,7 +421,7 @@ public class PlayerView {
 
     /**
      * This Method Hides the Pause Screen and triggers the game timer to resume.
-     * <br><br>
+     * <p>
      * This is triggered when the player clicks the Resume Game button.
      *
      * @param actionEvent The actionEvent produced by the FXML Element
@@ -467,7 +433,7 @@ public class PlayerView {
 
     /**
      * This Method Hides the Pause Screen and triggers the game timer to resume.
-     * <br><br>
+     * <p>
      * This is triggered when the player presses the "P" key while the game is paused.
      */
     public void resumeGame() {
@@ -477,7 +443,7 @@ public class PlayerView {
 
     /**
      * This Method pauses the game and show the Quit Confirmation window.
-     * <br><br>
+     * <p>
      * This is triggered when the player clicks the Quit Game button while the game is playing. If the player chooses
      * no, the game resumes.
      *

@@ -2,6 +2,8 @@ package org.pg33.engine;
 
 import javafx.scene.Node;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
+import org.pg33.controller.ui.PlayerController;
 import org.pg33.model.game.TetrisGameState;
 import org.pg33.model.grid.GameGrid;
 import org.pg33.model.scores.GameScoreModel;
@@ -51,15 +53,21 @@ public class TetrisGameEngine {
      * Variable which holds the reference to the Player's GameState given as a Construction Parameter.
      */
     private final TetrisGameState gameState;
+    /**
+     * Variable which holds the reference to the PlayerController given as a Construction Parameter.
+     */
+    private final PlayerController playerController;
 
 
     //Constructors
     /**
      * Creates a TetrisGame Engine and adds the given GameState.
+     * @param playerController The PlayerController for the Player.
      * @param gameState The GameState for the Players current Game.
      */
-    public TetrisGameEngine(TetrisGameState gameState) {
+    public TetrisGameEngine(PlayerController playerController, TetrisGameState gameState) {
         this.gameState = gameState.getGameState();
+        this.playerController = playerController;
         this.playerLogger = LoggerFactory.getLogger("GameEngine: " + gameState.getPlayerNo());
         this.currentScore = Objects.requireNonNull(this.gameState).getGameScore();
 
@@ -74,7 +82,7 @@ public class TetrisGameEngine {
      * @param gameGrid The GameGrid to use in the Players current Game
      */
     public void setGameGrid(GameGrid gameGrid) {
-        playerLogger.debug("Setting the GameGrid: {}", gameGrid);
+        playerLogger.trace("Setting the GameGrid: {}", gameGrid);
         this.gameGrid = gameGrid;
     }
 
@@ -91,43 +99,94 @@ public class TetrisGameEngine {
 
 
     //Methods: Logic - Tetromino
+//    /**
+//     * Check if the given position and shape would collide with existing blocks or boundaries
+//     * @param x The {@code x} value of the Tetromino which corresponds to the Column on the grid
+//     * @param y The {@code y} value of the Tetromino which corresponds to the Row on the grid
+//     * @param shape The {@code shape} value of the Tetromino which defines the block locations of the Tetromino's Shape
+//     * @return
+//     *     {@code true} if Tetromino has no Collision
+//     *     {@code false} if Tetromino Collides when trying to move
+//     */
+//    public boolean checkCollision(int x, int y, int[][] shape) {
+//        playerLogger.trace("Checking if the Active Tetromino collides with any other Tetromino's or boundaries.");
+//        for (int row = 0; row < shape.length; row++) {
+//            for (int col = 0; col < shape[row].length; col++) {
+//                if (shape[row][col] != 0) {
+//                    int gridX = x + col;
+//                    int gridY = y + row;
+//
+//                    // Check boundaries
+//                    if (gridX < 0 || gridX >= gameGrid.getGrid().getColumnCount() ||
+//                        gridY < 0 || gridY >= gameGrid.getGrid().getRowCount()) {
+//                        playerLogger.trace("Out of bounds Collision.");
+//                        return true; // Out of bounds collision
+//                    }
+//
+//                    // Check collision with existing blocks
+//                    for (Node node : gameGrid.getGrid().getChildren()) {
+//                        Integer nodeRow = GridPane.getRowIndex(node);
+//                        Integer nodeCol = GridPane.getColumnIndex(node);
+//
+//                        // Skip nodes that are part of the current active piece
+//                        if (gameState.getActiveTetromino().getShapePanes().contains(node)) {
+//                            playerLogger.trace("Skip node as it is part of the Active Tetromino");
+//                            continue;
+//                        }
+//
+//                        if (nodeRow != null && nodeRow == gridY &&
+//                            nodeCol != null && nodeCol == gridX) {
+//                            playerLogger.debug("Collision with existing block");
+//                            return true; // Collision with existing block
+//                        }
+//                    }
+//                }
+//            }
+//        }
+//        playerLogger.trace("No Collision detected.");
+//        return false;
+//    }
+
     /**
      * Check if the given position and shape would collide with existing blocks or boundaries
      * @param x The {@code x} value of the Tetromino which corresponds to the Column on the grid
      * @param y The {@code y} value of the Tetromino which corresponds to the Row on the grid
-     * @param shape The {@code shape} value of the Tetromino which defines the block locations of the Tetromino's Shape
+     * @param blockShape The {@code shape} value of the Tetromino which defines the block locations of the Tetromino's Shape
      * @return
      *     {@code true} if Tetromino has no Collision
      *     {@code false} if Tetromino Collides when trying to move
      */
-    public boolean checkCollision(int x, int y, int[][] shape) {
+    public boolean checkCollision(int x, int y, Pane[][] blockShape) {
         playerLogger.trace("Checking if the Active Tetromino collides with any other Tetromino's or boundaries.");
-        for (int row = 0; row < shape.length; row++) {
-            for (int col = 0; col < shape[row].length; col++) {
-                if (shape[row][col] != 0) {
+
+        // get list of nodes in the gameGrid Except for the Nodes in the Active Tetromino
+        ArrayList<Node> gameGridNodes = new ArrayList<>();
+        for (Node node : gameGrid.getGrid().getChildren()) {
+            if (!gameState.getActiveTetromino().getShapePanes().contains(node)) {
+                gameGridNodes.add(node);
+            }
+        }
+
+        for (int row = 0; row < blockShape.length; row++) {
+            for (int col = 0; col < blockShape[row].length; col++) {
+                if (blockShape[row][col] != null) {
                     int gridX = x + col;
                     int gridY = y + row;
-                    
+
                     // Check boundaries
-                    if (gridX < 0 || gridX >= gameGrid.getGrid().getColumnCount() || 
-                        gridY < 0 || gridY >= gameGrid.getGrid().getRowCount()) {
+                    if (gridX < 0 || gridX >= gameGrid.getGrid().getColumnCount() ||
+                            gridY < 0 || gridY >= gameGrid.getGrid().getRowCount()) {
                         playerLogger.trace("Out of bounds Collision.");
                         return true; // Out of bounds collision
                     }
-                    
+
                     // Check collision with existing blocks
-                    for (Node node : gameGrid.getGrid().getChildren()) {
+                    for (Node node : gameGridNodes) {
                         Integer nodeRow = GridPane.getRowIndex(node);
                         Integer nodeCol = GridPane.getColumnIndex(node);
-                        
-                        // Skip nodes that are part of the current active piece
-                        if (gameState.getActiveTetromino().getShapePanes().contains(node)) {
-                            playerLogger.trace("Skip node as it is part of the Active Tetromino");
-                            continue;
-                        }
-                        
-                        if (nodeRow != null && nodeRow == gridY && 
-                            nodeCol != null && nodeCol == gridX) {
+
+                        if (nodeRow != null && nodeRow == gridY &&
+                                nodeCol != null && nodeCol == gridX) {
                             playerLogger.debug("Collision with existing block");
                             return true; // Collision with existing block
                         }
@@ -148,11 +207,11 @@ public class TetrisGameEngine {
     public boolean moveLeft() {
         Tetromino active = gameState.getActiveTetromino();
         if (!checkCollision(active.getX() - 1, active.getY(), active.getShape())) {
-            playerLogger.trace("No Collision detected, moving left.");
+            playerLogger.debug("No Collision detected, moving left.");
             active.moveLeft();
             return true;
         }
-        playerLogger.trace("Collision detected when moving left, cannot move.");
+        playerLogger.debug("Collision detected when moving left, cannot move.");
         return false;
     }
     
@@ -164,11 +223,11 @@ public class TetrisGameEngine {
     public boolean moveRight() {
         Tetromino active = gameState.getActiveTetromino();
         if (!checkCollision(active.getX() + 1, active.getY(), active.getShape())) {
-            playerLogger.trace("No Collision detected, moving right.");
+            playerLogger.debug("No Collision detected, moving right.");
             active.moveRight();
             return true;
         }
-        playerLogger.trace("Collision detected when moving right, cannot move.");
+        playerLogger.debug("Collision detected when moving right, cannot move.");
         return false;
     }
     
@@ -181,11 +240,11 @@ public class TetrisGameEngine {
     public boolean moveDown() {
         Tetromino active = gameState.getActiveTetromino();
         if (!checkCollision(active.getX(), active.getY() + 1, active.getShape())) {
-            playerLogger.trace("No Collision detected, moving down.");
+            playerLogger.debug("No Collision detected, moving down.");
             active.moveDown();
             return true;
         }
-        playerLogger.trace("Collision detected when moving down, piece should be locked.");
+        playerLogger.debug("Collision detected when moving down, piece should be locked.");
         return false;
     }
     
@@ -193,8 +252,14 @@ public class TetrisGameEngine {
      * Rotate the active tetromino clockwise
      */
     public void rotate() {
-        playerLogger.trace("Rotating Tetromino.");
-        gameState.getActiveTetromino().rotateClockwise();
+        playerLogger.debug("Rotating Tetromino.");
+        Tetromino active = gameState.getActiveTetromino();
+        if (!checkCollision(active.getX(), active.getY(), active.getNextRotation())) {
+            gameState.getActiveTetromino().rotateClockwise();
+            logger.debug("Rotated Tetromino.");
+        } else {
+            logger.debug("Rotating Collision: Can't rotate Tetromino.");
+        }
     }
 
     /**
@@ -207,21 +272,20 @@ public class TetrisGameEngine {
      *     {@code false} if new Tetromino Collides when trying to add to the GameGrid, GameOver
      */
     public boolean spawnNextTetromino() {
-        playerLogger.trace("Tetromino position finalized. Swapping next to active and creating new next piece.");
+        playerLogger.debug("Tetromino position finalized. Swapping next to active and creating new next piece.");
         //Removes the First Index ([0] Active Tetromino) from the Array. This causes the Second Index ([1] Next Tetromino) to move to Index [0]
         gameState.removeActiveTetromino();
         //Gets the New Active Tetromino
         Tetromino active = gameState.getActiveTetromino();
-        int[][] shape = active.getShape();
         int x = active.getX();
         int y = active.getY();
         
         // Check if next tetromino can be placed
-        if (!checkCollision(x, y, shape)) {
-            playerLogger.trace("No Collision detected Next Tetromino can be placed on the GameGrid.");
+        if (!checkCollision(x, y, active.getShape())) {
+            playerLogger.debug("No Collision detected Next Tetromino can be placed on the GameGrid.");
             return true;
         } else {
-            playerLogger.trace("Collision detected when placing new tetromino - game over.");
+            playerLogger.debug("Collision detected when placing new tetromino - game over.");
             return false;
         }
     }
@@ -311,11 +375,24 @@ public class TetrisGameEngine {
             }
             currentScore.processScore(addScore, rowsCleared);
             gameState.addLinesCleared(rowsCleared);
+            calcLevel();
             playerLogger.debug("Rows cleared: {}; adding: {} to score.", rowsCleared, addScore);
             playerLogger.debug("Score updated from: {} to: {}", oldScore, currentScore.getScore());
             return true;
         }
         playerLogger.trace("No full Rows found.");
         return false;
+    }
+
+    private void calcLevel() {
+        int startLevel = gameState.getStartLevel();
+        int currentLevel = gameState.getCurrentLevel();
+        int linesCleared = gameState.getLinesCleared();
+        int newLevel = startLevel + Math.floorDiv(linesCleared, 10);
+        if (newLevel > currentLevel) {
+            gameState.setCurrentLevel(newLevel);
+            playerController.updateLevelLabel(gameState.getCurrentLevelString());
+            playerController.updateTimeControllerInterval(newLevel);
+        }
     }
 }

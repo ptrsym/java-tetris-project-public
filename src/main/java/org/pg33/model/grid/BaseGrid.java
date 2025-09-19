@@ -9,12 +9,12 @@ import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
 
-// Refactored to change to interface to allow for more flexible implementation. Each time the 
-// grid is created, a new instance of the implementing class will be used, allowing for different
-// configurations and behaviors.
-
-
-
+/**
+ * Class which contains the basic structure of Grid elements used in the Game Screen.
+ * <p>
+ * Each time the grid is created, a new instance of the implementing class will be used, allowing for different
+ * configurations and behaviors.
+ */
 abstract class BaseGrid implements GridContainer {
     /**
      * The Logger for this class.

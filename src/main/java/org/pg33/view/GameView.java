@@ -47,11 +47,4 @@ public class GameView {
         this.gameController = gameController;
         logger.debug("Game Controller Loaded: {}", this.gameController);
     }
-
-    /**
-     * This Method setups up the initial setup of the Game Screen for a new game.
-     */
-    public void initGame() {
-        gameController = stageController.gameController.getGameController();
-    }
 }

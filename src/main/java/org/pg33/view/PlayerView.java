@@ -136,7 +136,7 @@ public class PlayerView {
     private GameController gameController;
 
     /**
-     * The instance of the GameController class used to control the game.
+     * The instance of the PlayerController class used to coordinate the Player Class elements.
      */
     private PlayerController playerController;
 
@@ -147,7 +147,6 @@ public class PlayerView {
      */
     private Logger playerLogger;
 
-//    private Marker marker = (Marker) this;
 
     /**
      * This method is used to inject the StageController into the instance of this class, allowing it to access it to change screens etc.
@@ -178,30 +177,23 @@ public class PlayerView {
     }
 
     /**
-     * This method is return this PlayerView for other classes to utilise.
-     * @return This PlayerView
-     */
-    public PlayerView getGameView() {
-        return this;
-    }
-
-    /**
      * This Method adds the given Tetromino onto the GameGrid at the top line in the center.
      * @param tetromino The Active Tetromino shape to add to the GameGrid
      */
     public void showTetromino(Tetromino tetromino) {
         // Get the shape and position of the current Tetromino
-        int[][] shape = tetromino.getShape();
+        Pane[][] shape = tetromino.getShape();
         int x = tetromino.getX();
         int y = tetromino.getY();
-
+        logger.debug("Show Tetormino on Grid: {}", (Object) shape);
         // Render the Tetromino on the grid and add reference to the Pane in the Tetromino.shapePanes Arraylist
         for (int row = 0; row < shape.length; row++) {              // loops each row of the tromino shape
             for (int col = 0; col < shape[row].length; col++) {     // loops each column of the tetromino shape
-                if (shape[row][col] != 0) {                         // Non-zero indicates a block / check if block exists
-                    Pane block = tetromino.getBlock();
+                if (shape[row][col] != null) {                         // Non-zero indicates a block / check if block exists
+                    logger.debug("Adding Block to Grid: Row: {}, Col {}", row, col);
+                    Pane block = tetromino.getBlock(col, row);
+                    logger.debug("Added Block to Grid: Row: {}, Col {}; {}", row, col, block);
                     gameGridPane.add(block, x + col, y + row);
-                    tetromino.addShapePane(block);
                 }
             }
         }
@@ -216,6 +208,7 @@ public class PlayerView {
      * @param rows The number of rows for the GameGrid
      */
     public void reconfigureGameGrid(int cols, int rows) {
+        logger.debug("Reconfiguring Players GameGrid");
         gameGridFrame.getChildren().clear();
         gameGrid = new GameGrid(cols, rows); // Create new Game Grid as per the field size settings
         gameGridPane = gameGrid.getGrid();
@@ -231,6 +224,7 @@ public class PlayerView {
      * @param tetromino The {@code Tetromino} to add to the Next Block Grid
      */
     public void reconfigureNextGrid(Tetromino tetromino) {
+        logger.debug("Reconfiguring Players NextBlock Grid");
         nextGridFrame.getChildren().clear();
         NextBlockGrid newGrid = new NextBlockGrid(tetromino);
         nextGrid = newGrid.getGrid();
@@ -333,10 +327,10 @@ public class PlayerView {
 
 
     /**
-     * This Method setups up the initial setup of the Game Screen for a new game.
+     * Sets the initial labels and visibility of the Players Game Screen for a new game.
      */
-    public void initGame() {
-
+    public void initGameUI() {
+        playerLogger.debug("Players Game UI Initialised");
         setScreenVisibility("pauseScreen", false);
         setScreenVisibility("newHighscoreScreen", false);
         setScreenVisibility("gameoverScreen", false);
@@ -381,7 +375,6 @@ public class PlayerView {
         playerGameNameLabel.setText(playerController.getPlayerName());
         playerHighScoreNameLabel.setText(playerController.getPlayerName());
 
-//        playerController.startGame();
         gameController.startGame();
     }
 
@@ -529,6 +522,4 @@ public class PlayerView {
     public void setPlayerHighScoreScoreLabel(String label) {
         this.playerHighScoreScoreLabel.setText(label);
     }
-
-
 }

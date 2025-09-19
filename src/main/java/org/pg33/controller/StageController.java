@@ -147,52 +147,52 @@ public class StageController {
 
 
     /**
-     * This Method loads screen from the FXML file for the given string.
+     * This Method loads the Game Screen add  from the FXML file for the given string.
      * <p>
      * After Loading the FXML File and
      */
-    public void loadGameView() {
+    public void loadGameView(boolean isPlayer2Enabled, int cols, int rows) {
         logger.info("Loading Screen Game");
-        int cols = settingsModel.getFieldWidth();
-        int rows = settingsModel.getFieldHeight();
         ArrayList<Object> gameLoaded = loadFXML("Game");
         StackPane gameStackPane = (StackPane) gameLoaded.getFirst();
-        GameView gameView = (GameView) gameLoaded.get(1);
+        gameView = (GameView) gameLoaded.get(1);
         gameView.injectStageController(this);
-        this.gameView = gameView;
         HBox gameHBox = (HBox) gameStackPane.getChildren().getFirst();
 
+        logger.debug("Loading FXML Game screen for Player1");
         ArrayList<Object> player1Loaded = loadFXML("Player1");
         StackPane player1StackPane = (StackPane) player1Loaded.getFirst();
-        this.player1View = (PlayerView) player1Loaded.get(1);
+        player1View = (PlayerView) player1Loaded.get(1);
         player1View.injectStageController(this);
-        this.player1View.reconfigureGameGrid(cols, rows);
+        player1View.reconfigureGameGrid(cols, rows);
+        player1View.getPlayerStartButton().setText("Ready!");
         player1StackPane.setId("screenGamePlayer1");
 
         gameHBox.getChildren().add(player1StackPane);
 
-        logger.debug("Player1 GameScreen: {}", player1StackPane);
-        logger.debug("Player1 PlayerView: {}", player1View);
-        logger.debug("Player1 loaded list: {}", player1Loaded);
+        logger.trace("Player1 GameScreen: {}", player1StackPane);
+        logger.trace("Player1 PlayerView: {}", player1View);
+        logger.trace("Player1 loaded list: {}", player1Loaded);
 
-        if (settingsModel.getExtendedPlayEnabled()) {
+        if (isPlayer2Enabled) {
             logger.debug("Extended Mode Enabled: 2 Player Mode");
+            logger.debug("Loading FXML Game screen for Player1");
             ArrayList<Object> player2Loaded = loadFXML("Player2");
-            StackPane player2StackPane = (StackPane) player2Loaded.getFirst();
-            this.player2View = (PlayerView) player2Loaded.get(1);
-            player2View.injectStageController(this);
 
-            this.player2View.reconfigureGameGrid(cols, rows);
+            StackPane player2StackPane = (StackPane) player2Loaded.getFirst();
+
+            player2View = (PlayerView) player2Loaded.get(1);
+            player2View.injectStageController(this);
+            player2View.reconfigureGameGrid(cols, rows);
+            player2View.getPlayerStartButton().setText("Ready!");
             player2StackPane.setId("screenGamePlayer2");
+
             gameHBox.getChildren().add(player2StackPane);
             gameHBox.setPadding(new Insets(10,10,10,10));
 
-            player1View.getPlayerStartButton().setText("Ready!");
-            player2View.getPlayerStartButton().setText("Ready!");
-
-            logger.debug("Player2 GameScreen: {}", player2StackPane);
-            logger.debug("Player2 PlayerView: {}", player2View);
-            logger.debug("Player2 loaded list: {}", player2Loaded);
+            logger.trace("Player2 GameScreen: {}", player2StackPane);
+            logger.trace("Player2 PlayerView: {}", player2View);
+            logger.trace("Player2 loaded list: {}", player2Loaded);
         }
 
         ScreenPane screen = new ScreenPane(gameStackPane);
@@ -215,48 +215,32 @@ public class StageController {
 
         ScreenPane screen = screens.get(screenName);
 
-        this.currentScreen = screenName;
 
         screen.updateSize();
 
         double width = screen.getPrefWidthValue();
         double height = screen.getMinHeightValue();
 
-        this.stage.setWidth(width);
-        this.stage.setHeight(height);
 
         updateAspectRatio(width, height);
 
-        root.getChildren().setAll(screen);
-        root.layout();
-
         screen.scaleXProperty().bind(root.getScene().widthProperty().divide(width));
         screen.scaleYProperty().bind(root.getScene().heightProperty().divide(height));
+
+        this.stage.setWidth(width);
+        this.stage.setHeight(height);
+
+//        Tetris.
+//        Listener
+        this.currentScreen = screenName;
+        root.getChildren().setAll(screen);
+
+        logger.debug("Screen Size set to: [Height: {}, Width: {}]", height, width);
     }
-
-    public void restartGame() {
-        int cols = settingsModel.getFieldWidth();
-        int rows = settingsModel.getFieldHeight();
-        this.player1View.reconfigureGameGrid(cols, rows);
-        if (settingsModel.getExtendedPlayEnabled()) {
-            this.player2View.reconfigureGameGrid(cols, rows);
-        }
-
-    }
-
-//    public Object getFxmlElementByName(String name) {
-//        String lookupName = "#" + name;
-//        return this.getScene().lookup(lookupName);
-//    }
 
     public void updateAspectRatio(double width, double height) {
         currentAspectRatio = width / height;
     }
-
-//    public StackPane lookupScreen(String screenName) {
-//        String lookupName = "#" + screenName;
-//        return (StackPane) this.getScene().lookup(lookupName);
-//    }
 
     public StackPane getRoot() {
         return root;
@@ -269,22 +253,6 @@ public class StageController {
     public void showStage() {
         this.stage.show();
     }
-
-//    public double getPrefHeight() {
-//        return prefHeight;
-//    }
-//
-//    public void setPrefHeight(double prefHeight) {
-//        this.prefHeight = prefHeight;
-//    }
-//
-//    public double getPrefWidth() {
-//        return prefWidth;
-//    }
-//
-//    public void setPrefWidth(double prefWidth) {
-//        this.prefWidth = prefWidth;
-//    }
 
     public StageController getStageController() {
         return this;

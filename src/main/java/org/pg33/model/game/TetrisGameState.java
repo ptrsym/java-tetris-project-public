@@ -56,11 +56,14 @@ public class TetrisGameState {
      * the same sequence of Tetrominos.
      */
     private ArrayList<Tetromino> tetrominos;
+    private final int startLevel;
     private int currentLevel;
     private int linesCleared;
     private String playerName;
     private String playerType;
     private int playerNo;
+    private final int gameGridCols;
+    private final int gameGridRows;
 
 
     //Variables: Object
@@ -82,9 +85,11 @@ public class TetrisGameState {
      * @param playerNo Number used to identify the player
      * @param playerType The PlayerType {@code Human}, {@code AI}, {@code External}
      */
-    public TetrisGameState(int playerNo, String playerType) {
+    public TetrisGameState(int playerNo, String playerType, int gameGridCols, int gameGridRows) {
+
         this.tetrominos = new ArrayList<>();
         this.gameScore = new GameScoreModel();
+        this.startLevel = SettingsModel.getInstance().getLevel();
         this.currentLevel = SettingsModel.getInstance().getLevel();
         this.linesCleared = 0;
         this.gameGrid = null;
@@ -92,8 +97,37 @@ public class TetrisGameState {
         this.playerName = "Player " + playerNo;
         this.playerNo = playerNo;
         this.playerType = playerType;
+        this.gameGridCols = gameGridCols;
+        this.gameGridRows = gameGridRows;
         this.playerLogger = LoggerFactory.getLogger("GameState: " + this.playerNo);
         playerLogger.debug("Created New GameState for Player {}: {}: {}", playerNo, playerType, this);
+    }
+
+    /**
+     * Creates a TetrisGameState to store all data related to the given Players number from the given SettingModel.
+     * @param playerNo Number used to identify the player
+     * @param settingsModel The Model containing the settings as set on the Settings Screen
+     */
+    public TetrisGameState(int playerNo, SettingsModel settingsModel) {
+
+        this.tetrominos = new ArrayList<>();
+        this.gameScore = new GameScoreModel();
+        this.startLevel = settingsModel.getLevel();
+        this.currentLevel = this.startLevel;
+        this.linesCleared = 0;
+        this.gameGrid = null;
+        this.gameStatus = GameStatus.NOT_STARTED;
+        this.playerNo = playerNo;
+        this.playerName = "Player " + this.playerNo;
+        this.gameGridCols = settingsModel.getFieldWidth();
+        this.gameGridRows = settingsModel.getFieldHeight();
+        if (this.playerNo == 2) {
+            this.playerType = settingsModel.getPlayer2Type();
+        } else {
+            this.playerType = settingsModel.getPlayer1Type();
+        }
+        this.playerLogger = LoggerFactory.getLogger("GameState: " + this.playerNo);
+        playerLogger.debug("Created New GameState from SettingsModel for Player {}: {}: {}", this.playerNo, this.playerType, this);
     }
 
 
@@ -255,8 +289,47 @@ public class TetrisGameState {
      * Returns the current level for the Players current Game.
      * @return The current level of the Game as an {@code int}.
      */
-    public Integer getCurrentLevel() {
+    public int getCurrentLevel() {
         return currentLevel;
+    }
+
+    /**
+     * Returns the start level for the Players current Game.
+     * @return The start level of the Game as an {@code int}.
+     */
+    public int getStartLevel() {
+        return startLevel;
+    }
+
+    /**
+     * Returns the current level for the Players current Game.
+     * @return The current level of the Game as a {@code String}.
+     */
+    public String getCurrentLevelString() {
+        return String.valueOf(currentLevel);
+    }
+
+    /**
+     * Returns the start level for the Players current Game.
+     * @return The start level of the Game as a {@code String}.
+     */
+    public String getStartLevelString() {
+        return String.valueOf(startLevel);
+    }
+
+    /**
+     * Returns the height of the GameGrid in rows for the Players current Game.
+     * @return How many rows high the GameGrid for the Game is as an {@code int}.
+     */
+    public int getGameGridRows() {
+        return gameGridRows;
+    }
+    /**
+     * Returns the width of the GameGrid in columns for the Players current Game.
+     * @return How many columns wide the GameGrid for the Game is as an {@code int}.
+     */
+    public int getGameGridCols() {
+        return gameGridCols;
     }
 
 
@@ -267,7 +340,7 @@ public class TetrisGameState {
     public void restartGame() {
         tetrominos = new ArrayList<>();
         gameScore = new GameScoreModel();
-        currentLevel = SettingsModel.getInstance().getLevel();
+        currentLevel = startLevel;
         linesCleared = 0;
         gameGrid = null;
         gameStatus = GameStatus.NOT_STARTED;

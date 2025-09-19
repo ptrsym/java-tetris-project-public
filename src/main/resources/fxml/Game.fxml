@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.net.URL?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.StackPane?>
+<?import java.net.*?>
+<?import javafx.scene.layout.*?>
 
-<StackPane fx:id="screenGame" alignment="TOP_LEFT" styleClass="background" xmlns="http://javafx.com/javafx/21.0.8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.GameView">
+<StackPane fx:id="screenGame" alignment="TOP_LEFT" styleClass="background" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.GameView">
   <children>
-    <HBox fx:id="gameScreen" fillHeight="false" spacing="10.0" style="-fx-background-color: black;" StackPane.alignment="BOTTOM_RIGHT">
+    <HBox fx:id="gameScreen" fillHeight="false" spacing="10.0" style="-fx-background-color: black;">
       <children>
 <!--        <fx:include source="/fxml/Player1.fxml" />-->
       </children>

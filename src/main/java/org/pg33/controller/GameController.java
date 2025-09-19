@@ -11,16 +11,19 @@ import org.pg33.model.tetromino.TetrominoTypes;
 import org.pg33.view.PlayerView;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.pg33.controller.SoundController;
 
 /**
- * Refactored GameController that acts as a coordinator between the game engine, 
- * UI controller, game state, and input handler. No longer a god object - 
- * responsibilities are properly separated.
+ * Class that acts as a coordinator between the game engine, UI controller, Players GameState, and input handler.
  */
 public class GameController implements TetrisInputHandler.InputCommandHandler {
     /**
      * The Logger for this class.
+     * <p>
+     * The Logger uses org.slf4j.LoggerFactory and logback.xml to enable the class to log events using the Class,
+     * and Method name where the logger is used.<p>
+     * Usage: {@code logger.{LogLevel}("String to send to log.");}<br>
+     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<p>
+     * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     static final Logger logger = LoggerFactory.getLogger(GameController.class);
     
@@ -29,7 +32,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     private PlayerController player1;
     private PlayerController player2;
 
-    private boolean player2Enabled;
+    private boolean isPlayer2Enabled;
     private boolean pause;
 
     // Dependencies
@@ -42,22 +45,33 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
         initGame();
     }
 
-    public GameController getGameController() {
-        return this;
-    }
 
     /**
-     * Initialize a new game by setting up all components
+     * Initialize a new game and sets up all required components.
      */
     public void initGame() {
-        player2Enabled = settingsModel.getExtendedPlayEnabled();
-        logger.debug("Player 2: {}", player2Enabled);
+        isPlayer2Enabled = settingsModel.getExtendedPlayEnabled();
+        logger.debug("Is Player 2 Enabled: {}", isPlayer2Enabled);
 
-        stageController.loadGameView();
+        stageController.loadGameView(isPlayer2Enabled, settingsModel.getFieldWidth(), settingsModel.getFieldHeight());
 
-        this.player1 = new PlayerController(this, stageController.getStageController().player1View, 1, settingsModel.getPlayer1Type());
-        if (player2Enabled) {
-            this.player2 = new PlayerController(this, stageController.getStageController().player2View, 2, settingsModel.getPlayer2Type());
+
+        this.player1 = new PlayerController(this,
+                stageController.getStageController().player1View,
+                1,
+                settingsModel.getPlayer1Type(),
+                settingsModel.getFieldWidth(),
+                settingsModel.getFieldHeight()
+        );
+
+        if (isPlayer2Enabled) {
+            this.player2 = new PlayerController(this,
+                    stageController.getStageController().player2View,
+                    2,
+                    settingsModel.getPlayer2Type(),
+                    settingsModel.getFieldWidth(),
+                    settingsModel.getFieldHeight()
+            );
         }
 
         createNewTetrominos(2);
@@ -72,45 +86,41 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     }
 
     public void restartGame() {
-        if (player2Enabled) {
+        if (isPlayer2Enabled) {
             if (player1.isGameOver() && player2.isGameOver()) {
                 logger.debug("Restarting 2 Player Game.");
                 player1.restartGame();
                 player2.restartGame();
-                stageController.restartGame();
                 createNewTetrominos(2);
                 setupUI();
             }
         } else {
             logger.debug("Restarting Game.");
             player1.restartGame();
-            stageController.restartGame();
             createNewTetrominos(2);
             setupUI();
         }
     }
 
     /**
-     * Setup UI components after stage controller is injected
+     * Triggers set up the Game UI components for the enabled Players.
      */
     private void setupUI() {
-
+        // Initialize UI controllers for player1, and player 2 if enabled
+        player1.initializeGameUI();
+        if (isPlayer2Enabled) {
+            player2.initializeGameUI();
+        }
         // Change to Game Screen if not already on it
         if (!stageController.isCurrentScreen("Game")){
             stageController.changeScreenTo("Game");
-        }
-
-        // Initialize UI controllers for player1, and player 2 if enabled
-        player1.initializeGameUI();
-        if (player2Enabled) {
-            player2.initializeGameUI();
         }
     }
 
     // InputCommandHandler implementation
     @Override
     public void moveLeft(KeyCode keyCode) {
-        if (player2Enabled && keyCode.equals(KeyCode.LEFT) ) {
+        if (isPlayer2Enabled && keyCode.equals(KeyCode.LEFT) ) {
             player2.moveLeft();
         } else {
             player1.moveLeft();
@@ -119,7 +129,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
 
     @Override
     public void moveRight(KeyCode keyCode) {
-        if (player2Enabled && keyCode.equals(KeyCode.RIGHT) ) {
+        if (isPlayer2Enabled && keyCode.equals(KeyCode.RIGHT) ) {
             player2.moveRight();
         } else {
             player1.moveRight();
@@ -128,7 +138,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
 
     @Override
     public void moveDown(KeyCode keyCode) {
-        if (player2Enabled && keyCode.equals(KeyCode.DOWN) ) {
+        if (isPlayer2Enabled && keyCode.equals(KeyCode.DOWN) ) {
             player2.moveDown();
         } else {
             player1.moveDown();
@@ -137,7 +147,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
 
     @Override
     public void rotate(KeyCode keyCode) {
-        if (player2Enabled && keyCode.equals(KeyCode.UP) ) {
+        if (isPlayer2Enabled && keyCode.equals(KeyCode.UP) ) {
             player2.rotate();
         } else {
             player1.rotate();
@@ -146,7 +156,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
 
     @Override
     public void drop(KeyCode keyCode) {
-        if (player2Enabled && keyCode.equals(KeyCode.CONTROL) ) {
+        if (isPlayer2Enabled && keyCode.equals(KeyCode.CONTROL) ) {
             player2.drop();
         } else {
             player1.drop();
@@ -204,7 +214,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             }
         });
         player1.startGame();
-        if (player2Enabled) {
+        if (isPlayer2Enabled) {
             player2.startGame();
         }
         pause = false;
@@ -214,19 +224,20 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
      * Creates new Tetromino's of the same shape but different instances of the objects for both players.
      */
     public void createNewTetromino() {
-        if (player2Enabled) {
-        TetrominoTypes.TetrominoType tetrominoType = TetrominoFactory.getRandomTetrominoType();
+        if (isPlayer2Enabled) {
+            TetrominoTypes.TetrominoType tetrominoType = TetrominoFactory.getRandomTetrominoType();
 
-        Tetromino newPlayer1Tetromino = TetrominoFactory.createTetromino(tetrominoType, settingsModel.getFieldWidth());
-        logger.debug("New Player1 Tetromino created: {}", newPlayer1Tetromino);
-        player1.addNewTetromino(newPlayer1Tetromino);
+            Tetromino newPlayer1Tetromino = TetrominoFactory.createTetromino(tetrominoType, settingsModel.getFieldWidth());
+            logger.debug("New Player1 Tetromino created: {}", newPlayer1Tetromino);
+            player1.addNewTetromino(newPlayer1Tetromino);
 
-        // create a New tetromino of the same type and add to Player2's Tetromino's Array.
-        Tetromino newPlayer2Tetromino = TetrominoFactory.createTetromino(tetrominoType, settingsModel.getFieldWidth());
-        logger.debug("New Player2 Tetromino created: {}", newPlayer2Tetromino);
-        player2.addNewTetromino(newPlayer2Tetromino);
+            // create a New tetromino of the same type and add to Player2's Tetromino's Array.
+            Tetromino newPlayer2Tetromino = TetrominoFactory.createTetromino(tetrominoType, settingsModel.getFieldWidth());
+            logger.debug("New Player2 Tetromino created: {}", newPlayer2Tetromino);
+            player2.addNewTetromino(newPlayer2Tetromino);
         } else {
             Tetromino newPlayer1Tetromino = TetrominoFactory.createRandomTetromino(settingsModel.getFieldWidth());
+            logger.debug("New Player1 Tetromino created: {}", newPlayer1Tetromino);
             player1.addNewTetromino(newPlayer1Tetromino);
         }
 
@@ -242,7 +253,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     public void pauseGame() {
         logger.debug("Pause Game.");
         player1.pauseGame();
-        if (player2Enabled) {
+        if (isPlayer2Enabled) {
             player2.pauseGame();
         }
         pause = true;
@@ -251,7 +262,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     public void resumeGame() {
         logger.debug("Resume Game.");
         player1.resumeGame();
-        if (player2Enabled) {
+        if (isPlayer2Enabled) {
             player2.resumeGame();
         }
         pause = false;
@@ -259,7 +270,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     
     public void quitToMainMenu(PlayerView playerView) {
         logger.debug("Confirm Quit.");
-        if (player2Enabled) {
+        if (isPlayer2Enabled) {
             if (player1.isGameOver() && player2.isGameOver()) {
                 if (playerView.confirmQuitGame()) {
                     logger.debug("Quiting 2 Player Game.");
@@ -276,11 +287,4 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             }
         }
     }
-    
-//    public void gameOver() {
-//        player1.stopGameTime();
-//        if (player2Enabled) {
-//            player2.stopGameTime();
-//        }
-//    }
 }

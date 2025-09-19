@@ -2,11 +2,10 @@ package org.pg33.controller;
 
 import javafx.animation.AnimationTimer;
 import org.pg33.controller.ui.PlayerController;
-import org.pg33.model.SettingsModel;
-import org.pg33.model.tetromino.Tetromino;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import static org.pg33.model.game.TetrisGameState.GameStatus.PLAYING;
 
 /**
  * Controller responsible for time and automatic downward movement of Tetrominos in the Players current Game.
@@ -26,10 +25,7 @@ public class TimeController extends AnimationTimer {
     //Variables: Local
     private long ticks = 0;
     private long lastTick = 0;
-    private final int startLevel;
     private double interval;
-    private boolean paused = true;
-    private int currentLevel;
     /**
      * Local Logger to print the Player Number in logs to distinguish errors between players.
      * <p>
@@ -39,6 +35,9 @@ public class TimeController extends AnimationTimer {
 
 
     //Variables: Object
+    /**
+     * The instance of the PlayerController class used to coordinate the Player Class elements.
+     */
     private final PlayerController playerController;
 
 
@@ -46,52 +45,28 @@ public class TimeController extends AnimationTimer {
     /**
      * Creates a TimeController for the given PlayerController.
      * @param playerController The PlayerController that this TimeController is associated with
+     * @param startLevel The start level for the Players Game
      */
-    public TimeController(PlayerController playerController) {
+    public TimeController(PlayerController playerController, int startLevel) {
         this.playerController = playerController;
-        this.startLevel = SettingsModel.getInstance().getLevel();
-        this.playerLogger = LoggerFactory.getLogger("TimeController: " + playerController.getPlayerNo());
+        updateInterval(startLevel);
+        this.playerLogger = LoggerFactory.getLogger("TimeController: " + this.playerController.getPlayerNo());
         playerLogger.debug("New TimeController Created: {}", this);
     }
 
     @Override
     public void handle(long now) {
-        if (!paused) {
+        if (playerController.getGameStatus() == PLAYING) {
             ticks++;
-            int cleared = playerController.getLinesCleared() / 10;
-            currentLevel = startLevel + cleared;
-            int newInterval = (200 - ((currentLevel * 10) / 2));
-            // Clamp to minimum interval
-            if (newInterval < 10) {
-                newInterval = 10;
-            }
-            interval = newInterval;
+
             // Perform action if enough ticks have passed
-            if ((ticks - lastTick) >= interval) {
-                lastTick = ticks;
-                drop();
+            if (ticks >= interval) {
+                logger.debug("Dropping on Interval: {}", interval);
+                playerController.moveDown();
+                ticks = 0;
             }
         }
     }
-
-    private void drop() {
-        playerLogger.trace("Dropping Tetromino");
-        playerController.updateLevelLabel(String.valueOf(currentLevel));
-
-        // Get active tetromino 
-        Tetromino active = playerController.getActiveTetromino();
-        
-        // Check if piece can move down one step
-        if (!playerController.checkCollision(active.getX(), active.getY() + 1, active.getShape())) {
-            // NO collision - safe to move down
-            active.moveDown();  // Update the tetromino's Y position
-            playerController.updateActiveTetrominoOnGrid("down");  // Move the visual blocks
-        } else {
-            // Collision detected - piece can't move down anymore
-            playerController.setTetrominoPosition();
-        }
-    }
-
 
     public void reset() {
         ticks = 0;
@@ -99,13 +74,16 @@ public class TimeController extends AnimationTimer {
         interval = 0;
     }
 
-    public void pause() {
-        paused = true;
+    /**
+     * Updates the interval at which the Active Tetromino moves down a row
+     * @param level The current level of the Game
+     */
+    public void updateInterval(int level) {
+        int newInterval = (200 - ((level * 10) / 2));
+        // Clamp to minimum interval
+        if (newInterval < 20) {
+            newInterval = 20;
+        }
+        this.interval = newInterval;
     }
-
-    public void resume() {
-        paused = false;
-    }
-
-    public boolean getPaused() { return paused; }
 }

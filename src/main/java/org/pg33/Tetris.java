@@ -63,7 +63,7 @@ public class Tetris extends Application {
         stageController.changeScreenTo("Loading");
         stageController.showStage();
 
-//        SoundController.getInstance().playMusic(SoundController.Music.THEME);
+        SoundController.getInstance().playMusic(SoundController.Music.THEME);
         logger.info("Started Tetris with StackPane navigation.");
         logger.debug("TetrominoType Image Values: {}", TetrominoTypes.TetrominoImage.values());
 

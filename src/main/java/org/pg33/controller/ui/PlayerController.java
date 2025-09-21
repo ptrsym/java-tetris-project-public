@@ -139,6 +139,7 @@ public class PlayerController {
         playerLogger.debug("Restarting Player {} Game.", getPlayerNo());
         stopGameTime();
         gameState.restartGame();
+        timeController.updateInterval(gameState.getStartLevel());
     }
 
     /**
@@ -272,6 +273,7 @@ public class PlayerController {
             playerView.showTetromino(getActiveTetromino());
             playerView.reconfigureNextGrid(gameState.getNextTetromino());
         }
+        timeController.resetTicks();
     }
 
     /**
@@ -490,7 +492,7 @@ public class PlayerController {
      */
     public void stopGameTime() {
         timeController.stop();
-        timeController.reset();
+        timeController.resetTicks();
     }
 
     /**

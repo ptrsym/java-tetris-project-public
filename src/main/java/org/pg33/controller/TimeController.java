@@ -24,7 +24,6 @@ public class TimeController extends AnimationTimer {
 
     //Variables: Local
     private long ticks = 0;
-    private long lastTick = 0;
     private double interval;
     /**
      * Local Logger to print the Player Number in logs to distinguish errors between players.
@@ -68,10 +67,8 @@ public class TimeController extends AnimationTimer {
         }
     }
 
-    public void reset() {
+    public void resetTicks() {
         ticks = 0;
-        lastTick = 0;
-        interval = 0;
     }
 
     /**

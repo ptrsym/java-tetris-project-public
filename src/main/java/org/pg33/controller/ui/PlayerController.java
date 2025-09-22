@@ -2,6 +2,7 @@ package org.pg33.controller.ui;
 
 import javafx.scene.layout.Pane;
 import org.pg33.controller.GameController;
+import org.pg33.controller.SoundController;
 import org.pg33.controller.TimeController;
 import org.pg33.engine.TetrisGameEngine;
 import org.pg33.model.SettingsModel;
@@ -254,11 +255,13 @@ public class PlayerController {
     public void setTetrominoPosition() {
         playerLogger.info("Piece hit bottom or another piece - spawning new one.");
         boolean isRowsCleared = gameEngine.clearFullRows(gameState.getGameGrid().getGrid());
+        SoundController.getInstance().playEffect(SoundController.Effect.CLICK);
 
         if (isRowsCleared) {
             playerLogger.debug("Rows have been cleared");
             playerView.setPlayerGameScoreLabel(String.valueOf(gameState.getCurrentScoreString()));
             playerView.setPlayerGameLinesClearedLabel(gameState.getLinesClearedString());
+            SoundController.getInstance().playEffect(SoundController.Effect.FEEDBACK);
         }
 
         if (!gameEngine.spawnNextTetromino()) {

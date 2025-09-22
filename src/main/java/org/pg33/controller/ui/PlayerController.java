@@ -7,6 +7,7 @@ import org.pg33.controller.TimeController;
 import org.pg33.engine.TetrisGameEngine;
 import org.pg33.model.SettingsModel;
 import org.pg33.model.game.TetrisGameState;
+import org.pg33.model.grid.GameGrid;
 import org.pg33.model.scores.HighScoresModel;
 import org.pg33.model.tetromino.Tetromino;
 import org.pg33.view.PlayerView;
@@ -250,6 +251,14 @@ public class PlayerController {
     }
 
     /**
+     * Returns the underlying game grid for this player.
+     * @return the player's GameGrid instance
+     */
+    public GameGrid getGameGrid() {
+        return gameState.getGameGrid();
+    }
+
+    /**
      * Sets the Active Tetromino in position on the Game Grid once it is unable to move down further, and Triggers creation of new Tetromino.
      */
     public void setTetrominoPosition() {
@@ -270,12 +279,13 @@ public class PlayerController {
         } else {
             if (gameState.isCreateTetrominoRequired()) {
                 playerLogger.debug("New Tetromino Required. Tetrominos array size: {}", gameState.getTetrominosSize());
-                gameController.createNewTetromino();
+                gameController.createNewTetromino(this);
             }
             playerLogger.debug("New Tetromino Not Required. Tetrominos array size: {}", gameState.getTetrominosSize());
             playerView.showTetromino(getActiveTetromino());
             playerView.reconfigureNextGrid(gameState.getNextTetromino());
         }
+        gameController.onPlayerPieceSpawned(this);
         timeController.resetTicks();
     }
 

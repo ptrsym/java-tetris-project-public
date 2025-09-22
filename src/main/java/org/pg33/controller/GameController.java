@@ -83,12 +83,17 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
         
         // Initialize AI Manager after players are created
         aiManager = new AIManager(this);
-        
-        // Enable AI if Player 1 type is set to "AI" in settings
+
         boolean isPlayer1AI = "AI".equals(settingsModel.getPlayer1Type());
-        aiManager.setEnabled(isPlayer1AI);
-        
-        logger.debug("AI Manager initialized. AI enabled: {}", isPlayer1AI);
+        aiManager.registerPlayer(player1, 1, isPlayer1AI);
+
+        if (isPlayer2Enabled) {
+            boolean isPlayer2AI = "AI".equals(settingsModel.getPlayer2Type());
+            aiManager.registerPlayer(player2, 2, isPlayer2AI);
+            logger.debug("AI Manager initialized. Player1 AI: {}, Player2 AI: {}", isPlayer1AI, isPlayer2AI);
+        } else {
+            logger.debug("AI Manager initialized. Player1 AI: {}", isPlayer1AI);
+        }
 
         // Setup UI when stage controller is available
         setupUI();
@@ -115,8 +120,15 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
         // Re-check AI setting after restart in case user changed settings
         if (aiManager != null) {
             boolean isPlayer1AI = "AI".equals(settingsModel.getPlayer1Type());
-            aiManager.setEnabled(isPlayer1AI);
-            logger.debug("AI setting refreshed on restart. AI enabled: {}", isPlayer1AI);
+            aiManager.setEnabled(1, isPlayer1AI);
+
+            if (isPlayer2Enabled) {
+                boolean isPlayer2AI = "AI".equals(settingsModel.getPlayer2Type());
+                aiManager.setEnabled(2, isPlayer2AI);
+                logger.debug("AI settings refreshed on restart. Player1 AI: {}, Player2 AI: {}", isPlayer1AI, isPlayer2AI);
+            } else {
+                logger.debug("AI settings refreshed on restart. Player1 AI: {}", isPlayer1AI);
+            }
         }
     }
 
@@ -236,12 +248,25 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             player2.startGame();
         }
         pause = false;
+
+        if (aiManager != null) {
+            aiManager.onGameStarted();
+        }
     }
 
     /**
      * Creates new Tetromino's of the same shape but different instances of the objects for both players.
+     * This variant does not notify the AI manager (used during initial setup).
      */
     public void createNewTetromino() {
+        createNewTetromino(null);
+    }
+
+    /**
+     * Creates new Tetromino's of the same shape but different instances of the objects for both players.
+     * @param triggeringPlayer the player whose active piece just changed, or {@code null} during pre-game setup
+     */
+    public void createNewTetromino(PlayerController triggeringPlayer) {
         if (isPlayer2Enabled) {
             TetrominoTypes.TetrominoType tetrominoType = TetrominoFactory.getRandomTetrominoType();
 
@@ -250,26 +275,24 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             player1.addNewTetromino(newPlayer1Tetromino);
 
             // create a New tetromino of the same type and add to Player2's Tetromino's Array.
-            Tetromino newPlayer2Tetromino = TetrominoFactory.createTetromino(tetrominoType, settingsModel.getFieldWidth());
-            logger.debug("New Player2 Tetromino created: {}", newPlayer2Tetromino);
-            player2.addNewTetromino(newPlayer2Tetromino);
+            if (player2 != null) {
+                Tetromino newPlayer2Tetromino = TetrominoFactory.createTetromino(tetrominoType, settingsModel.getFieldWidth());
+                logger.debug("New Player2 Tetromino created: {}", newPlayer2Tetromino);
+                player2.addNewTetromino(newPlayer2Tetromino);
+            }
         } else {
             Tetromino newPlayer1Tetromino = TetrominoFactory.createRandomTetromino(settingsModel.getFieldWidth());
             logger.debug("New Player1 Tetromino created: {}", newPlayer1Tetromino);
             player1.addNewTetromino(newPlayer1Tetromino);
         }
-        
-        // Notify AI Manager of new piece for Player 1
-        if (aiManager != null) {
-            aiManager.onNewPiece();
-        }
+
 
     }
 
     public void createNewTetrominos(int number) {
         for (int i = 0; i < number; i++) {
             logger.debug("Creating Tetromino: {}", i);
-            createNewTetromino();
+            createNewTetromino(null);
         }
     }
     
@@ -305,6 +328,9 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                     logger.debug("Quiting 2 Player Game.");
                     player1.stopGameTime();
                     player2.stopGameTime();
+                    if (aiManager != null) {
+                        aiManager.shutdown();
+                    }
                     stageController.changeScreenTo("MainMenu");
                     return true;
                 }
@@ -313,6 +339,9 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             if (playerView.confirmQuitGame()) {
                 logger.debug("Quiting Game.");
                 player1.stopGameTime();
+                if (aiManager != null) {
+                    aiManager.shutdown();
+                }
                 stageController.changeScreenTo("MainMenu");
                 return true;
             }
@@ -320,39 +349,77 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
         return false;
     }
     
+    /**
+     * Notify AI controller that a player has a new active piece ready for decisions.
+     */
+    public void onPlayerPieceSpawned(PlayerController playerController) {
+        if (aiManager != null && playerController != null) {
+            aiManager.onNewPiece(playerController);
+        }
+    }
+
+
     // AI Control Methods
     
     /**
-     * Enable or disable the AI for Player 1
-     * Also updates the settings model to persist the choice
-     * @param enabled true to enable AI, false to disable
+     * Enable or disable AI control for the specified player.
+     * @param playerNumber target player number
+     * @param enabled true to enable, false to disable
+     */
+    public void setAIEnabled(int playerNumber, boolean enabled) {
+        if (aiManager == null) {
+            return;
+        }
+        aiManager.setEnabled(playerNumber, enabled);
+        if (playerNumber == 1) {
+            settingsModel.setPlayer1Type(enabled ? "AI" : "Human");
+        } else if (playerNumber == 2) {
+            settingsModel.setPlayer2Type(enabled ? "AI" : "Human");
+        }
+        logger.info("AI for player {} set to: {}", playerNumber, enabled ? "enabled" : "disabled");
+    }
+
+    /**
+     * Convenience overload for player one AI control.
      */
     public void setAIEnabled(boolean enabled) {
-        if (aiManager != null) {
-            aiManager.setEnabled(enabled);
-            // Update settings model to persist choice
-            settingsModel.setPlayer1Type(enabled ? "AI" : "Human");
-            logger.info("AI set to: {} (settings updated)", enabled ? "enabled" : "disabled");
-        }
+        setAIEnabled(1, enabled);
     }
-    
+
     /**
-     * Check if AI is currently enabled
-     * @return true if AI is enabled and functional
+     * Check whether AI control is enabled for the specified player.
+     * @param playerNumber target player number
+     * @return true if AI is active
+     */
+    public boolean isAIEnabled(int playerNumber) {
+        return aiManager != null && aiManager.isEnabled(playerNumber);
+    }
+
+    /**
+     * Check whether AI is active for player one.
+     * @return true if player one AI is active
      */
     public boolean isAIEnabled() {
-        return aiManager != null && aiManager.isEnabled();
+        return isAIEnabled(1);
     }
-    
+
     /**
-     * Toggle AI on/off
-     * Also updates the settings model to persist the choice
+     * Toggle AI control for the specified player.
+     * @param playerNumber target player number
+     */
+    public void toggleAI(int playerNumber) {
+        if (aiManager == null) {
+            return;
+        }
+        boolean newState = !aiManager.isEnabled(playerNumber);
+        setAIEnabled(playerNumber, newState);
+    }
+
+    /**
+     * Convenience overload to toggle player one AI.
      */
     public void toggleAI() {
-        if (aiManager != null) {
-            boolean newState = !aiManager.isEnabled();
-            setAIEnabled(newState); // Use setAIEnabled to also update settings
-        }
+        toggleAI(1);
     }
     
     /**

@@ -52,6 +52,12 @@ public class AIManager {
     public void onNewPiece() {
         if (!enabled || player1 == null) return;
         
+        // Don't make moves if game is paused
+        if (gameController.isPaused()) {
+            logger.debug("AI skipping move - game is paused");
+            return;
+        }
+        
         // Get active tetromino from player1
         Tetromino active = player1.getActiveTetromino();
         if (active == null) return;
@@ -101,6 +107,12 @@ public class AIManager {
     private void executeMove(AIMove move) {
         if (player1 == null) return;
         
+        // Don't execute moves if game is paused
+        if (gameController.isPaused()) {
+            logger.debug("AI cancelling move execution - game is paused");
+            return;
+        }
+        
         Tetromino active = player1.getActiveTetromino();
         if (active == null) return;
         cancelActiveTimeline();
@@ -113,7 +125,9 @@ public class AIManager {
         // Rotation steps - call player1.rotate() directly
         for (int i = 0; i < rotations; i++) {
             int fi = frameIndex++;
-            activeTimeline.getKeyFrames().add(new KeyFrame(Duration.millis(fi * STEP_DELAY_MS), e -> player1.rotate()));
+            activeTimeline.getKeyFrames().add(new KeyFrame(Duration.millis(fi * STEP_DELAY_MS), e -> {
+                if (!gameController.isPaused()) player1.rotate();
+            }));
         }
         // Horizontal steps
         // Because active reference will update coords, we read direction each frame
@@ -121,6 +135,7 @@ public class AIManager {
         for (int i = 0; i < maxSteps; i++) {
             int fi = frameIndex++;
             activeTimeline.getKeyFrames().add(new KeyFrame(Duration.millis(fi * STEP_DELAY_MS), e -> {
+                if (gameController.isPaused()) return; // Skip if paused
                 Tetromino cur = player1.getActiveTetromino();
                 if (cur != null) {
                     if (cur.getX() > targetX) {
@@ -132,7 +147,9 @@ public class AIManager {
             }));
         }
         // Final drop - call player1.drop() directly
-        activeTimeline.getKeyFrames().add(new KeyFrame(Duration.millis(frameIndex * STEP_DELAY_MS + STEP_DELAY_MS), e -> player1.drop()));
+        activeTimeline.getKeyFrames().add(new KeyFrame(Duration.millis(frameIndex * STEP_DELAY_MS + STEP_DELAY_MS), e -> {
+            if (!gameController.isPaused()) player1.drop();
+        }));
         activeTimeline.setOnFinished(e -> activeTimeline = null);
         activeTimeline.play();
     }

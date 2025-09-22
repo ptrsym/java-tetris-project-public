@@ -279,6 +279,12 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
         if (isPlayer2Enabled) {
             player2.pauseGame();
         }
+        
+        // Cancel any ongoing AI moves when pausing
+        if (aiManager != null) {
+            aiManager.cancelOngoing();
+        }
+        
         pause = true;
     }
     
@@ -347,5 +353,13 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             boolean newState = !aiManager.isEnabled();
             setAIEnabled(newState); // Use setAIEnabled to also update settings
         }
+    }
+    
+    /**
+     * Check if the game is currently paused
+     * @return true if game is paused
+     */
+    public boolean isPaused() {
+        return pause;
     }
 }

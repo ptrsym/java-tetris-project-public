@@ -2,6 +2,7 @@ package org.pg33.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.input.KeyCode;
+import org.pg33.ai.AIManager;
 import org.pg33.controller.input.TetrisInputHandler;
 import org.pg33.controller.ui.PlayerController;
 import org.pg33.model.SettingsModel;
@@ -31,6 +32,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     private TetrisInputHandler inputHandler;
     private PlayerController player1;
     private PlayerController player2;
+    private AIManager aiManager;
 
     private boolean isPlayer2Enabled;
     private boolean pause;
@@ -78,6 +80,15 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
 
         // Initialize input handler
         inputHandler = new TetrisInputHandler(this);
+        
+        // Initialize AI Manager after players are created
+        aiManager = new AIManager(this);
+        
+        // Enable AI if Player 1 type is set to "AI" in settings
+        boolean isPlayer1AI = "AI".equals(settingsModel.getPlayer1Type());
+        aiManager.setEnabled(isPlayer1AI);
+        
+        logger.debug("AI Manager initialized. AI enabled: {}", isPlayer1AI);
 
         // Setup UI when stage controller is available
         setupUI();
@@ -99,6 +110,13 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             player1.restartGame();
             createNewTetrominos(2);
             setupUI();
+        }
+        
+        // Re-check AI setting after restart in case user changed settings
+        if (aiManager != null) {
+            boolean isPlayer1AI = "AI".equals(settingsModel.getPlayer1Type());
+            aiManager.setEnabled(isPlayer1AI);
+            logger.debug("AI setting refreshed on restart. AI enabled: {}", isPlayer1AI);
         }
     }
 
@@ -240,6 +258,11 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             logger.debug("New Player1 Tetromino created: {}", newPlayer1Tetromino);
             player1.addNewTetromino(newPlayer1Tetromino);
         }
+        
+        // Notify AI Manager of new piece for Player 1
+        if (aiManager != null) {
+            aiManager.onNewPiece();
+        }
 
     }
 
@@ -289,5 +312,40 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             }
         }
         return false;
+    }
+    
+    // AI Control Methods
+    
+    /**
+     * Enable or disable the AI for Player 1
+     * Also updates the settings model to persist the choice
+     * @param enabled true to enable AI, false to disable
+     */
+    public void setAIEnabled(boolean enabled) {
+        if (aiManager != null) {
+            aiManager.setEnabled(enabled);
+            // Update settings model to persist choice
+            settingsModel.setPlayer1Type(enabled ? "AI" : "Human");
+            logger.info("AI set to: {} (settings updated)", enabled ? "enabled" : "disabled");
+        }
+    }
+    
+    /**
+     * Check if AI is currently enabled
+     * @return true if AI is enabled and functional
+     */
+    public boolean isAIEnabled() {
+        return aiManager != null && aiManager.isEnabled();
+    }
+    
+    /**
+     * Toggle AI on/off
+     * Also updates the settings model to persist the choice
+     */
+    public void toggleAI() {
+        if (aiManager != null) {
+            boolean newState = !aiManager.isEnabled();
+            setAIEnabled(newState); // Use setAIEnabled to also update settings
+        }
     }
 }

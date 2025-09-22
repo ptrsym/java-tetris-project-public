@@ -31,6 +31,13 @@ public class AIManager {
         this.gameController = controller;
     }
 
+    /**
+     * Registers or updates an AI controller for a specific player.
+     * If the player already has an AI, it updates the controller and enabled state.
+     * @param controller The player controller to associate with AI
+     * @param playerNumber The player number (1 or 2)
+     * @param enabled Whether AI should be enabled for this player
+     */
     public void registerPlayer(PlayerController controller, int playerNumber, boolean enabled) {
         if (controller == null) {
             logger.warn("Attempted to register null player controller for AI (player {}).", playerNumber);
@@ -56,10 +63,19 @@ public class AIManager {
         }
     }
 
+    /**
+     * Notifies all registered AIs that the game has started.
+     * This triggers immediate AI move evaluation for enabled players.
+     */
     public void onGameStarted() {
         playersByNumber.values().forEach(PlayerAI::queueMoveIfReady);
     }
 
+    /**
+     * Notifies the AI for a specific player that a new piece has been spawned.
+     * The AI will evaluate and queue moves if enabled and game is active.
+     * @param controller The player controller that received the new piece
+     */
     public void onNewPiece(PlayerController controller) {
         PlayerAI playerAI = playersByController.get(controller);
         if (playerAI != null) {
@@ -67,16 +83,29 @@ public class AIManager {
         }
     }
 
+    /**
+     * Cancels any ongoing AI move executions for all players.
+     * Used when the game is paused or stopped.
+     */
     public void cancelOngoing() {
         playersByNumber.values().forEach(PlayerAI::cancelActiveTimeline);
     }
 
+    /**
+     * Shuts down all AI instances and clears all registrations.
+     * Should be called when the game is closing.
+     */
     public void shutdown() {
         playersByNumber.values().forEach(PlayerAI::shutdown);
         playersByNumber.clear();
         playersByController.clear();
     }
 
+    /**
+     * Enables or disables AI for a specific player.
+     * @param playerNumber The player number (1 or 2)
+     * @param enabled Whether to enable or disable AI
+     */
     public void setEnabled(int playerNumber, boolean enabled) {
         PlayerAI playerAI = playersByNumber.get(playerNumber);
         if (playerAI == null) {
@@ -91,11 +120,21 @@ public class AIManager {
         logger.info("AI for player {} {}", playerNumber, enabled ? "enabled" : "disabled");
     }
 
+    /**
+     * Checks if AI is enabled for a specific player.
+     * @param playerNumber The player number (1 or 2)
+     * @return true if AI is enabled for the player, false otherwise
+     */
     public boolean isEnabled(int playerNumber) {
         PlayerAI playerAI = playersByNumber.get(playerNumber);
         return playerAI != null && playerAI.isEnabled();
     }
 
+    /**
+     * Converts a piece type string to an integer representation for AI processing.
+     * @param type The piece type string (e.g., "O", "T", "S", etc.)
+     * @return Integer representation (0=O, 1=T, 2=S, 3=Z, 4=I, 5=J, 6=L)
+     */
     private static int convertPieceType(String type) {
         return switch (type.toUpperCase()) {
             case "O" -> 0;
@@ -109,6 +148,10 @@ public class AIManager {
         };
     }
 
+    /**
+     * Inner class representing AI control for a single player.
+     * Manages move evaluation, execution timing, and game state monitoring.
+     */
     private final class PlayerAI {
         private final int playerNumber;
         private final TetrisAI ai;
@@ -116,6 +159,12 @@ public class AIManager {
         private Timeline activeTimeline;
         private boolean enabled;
 
+        /**
+         * Creates a new AI instance for a player.
+         * @param playerNumber The player number this AI controls
+         * @param controller The player controller to manipulate
+         * @param enabled Whether AI should be initially enabled
+         */
         private PlayerAI(int playerNumber, PlayerController controller, boolean enabled) {
             this.playerNumber = playerNumber;
             this.controller = controller;
@@ -142,6 +191,10 @@ public class AIManager {
             return enabled;
         }
 
+        /**
+         * Evaluates the current game state and queues AI moves if conditions are met.
+         * Checks if AI is enabled, game is not paused, and a piece is active.
+         */
         private void queueMoveIfReady() {
             if (!enabled || controller == null) {
                 return;
@@ -185,6 +238,11 @@ public class AIManager {
             Platform.runLater(() -> executeMove(move, horizontalStepsCap));
         }
 
+        /**
+         * Executes a sequence of moves (rotations, horizontal movement, drop) using a Timeline.
+         * @param move The AI move containing target position and rotations
+         * @param maxHorizontalSteps Maximum steps to attempt horizontal movement
+         */
         private void executeMove(AIMove move, int maxHorizontalSteps) {
             if (!enabled || controller == null) {
                 return;
@@ -245,6 +303,9 @@ public class AIManager {
             activeTimeline.play();
         }
 
+        /**
+         * Cancels any currently active move execution timeline.
+         */
         private void cancelActiveTimeline() {
             if (activeTimeline != null) {
                 activeTimeline.stop();
@@ -252,6 +313,9 @@ public class AIManager {
             }
         }
 
+        /**
+         * Shuts down this AI instance, cancelling any active timelines.
+         */
         private void shutdown() {
             cancelActiveTimeline();
         }

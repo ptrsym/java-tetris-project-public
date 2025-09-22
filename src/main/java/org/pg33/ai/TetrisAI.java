@@ -17,6 +17,11 @@ public class TetrisAI {
     private OrtEnvironment env;
     private OrtSession session;
 
+    /**
+     * Creates a new TetrisAI instance and loads the ONNX model.
+     * The model file "tetris_ai.onnx" must be available in the classpath resources.
+     * @throws RuntimeException if the model file cannot be loaded
+     */
     public TetrisAI() {
         try {
             env = OrtEnvironment.getEnvironment();
@@ -35,14 +40,9 @@ public class TetrisAI {
     }
 
     /**
-     * Given the current game state, returns the best move.
-     * @param state A float array representing [linesCleared, holes, bumpiness, height]
-     * @return The index of the best move (to be defined)
-     */
-    /**
-     * Run ONNX inference on a single state to get Q-value.
-     * @param state The state features [linesCleared, holes, bumpiness, height]
-     * @return The Q-value for this state
+     * Runs ONNX inference on board state features to get a Q-value score.
+     * @param state The state features as [linesCleared, holes, bumpiness, height]
+     * @return The Q-value score for this state, or 0.0f if inference fails
      */
     private float runInference(float[] state) {
         if (session == null) return 0.0f;
@@ -131,6 +131,10 @@ public class TetrisAI {
 
     // Helper methods implementing the Python Tetris logic
     
+    /**
+     * Returns the shape definitions for all Tetris pieces.
+     * @return 3D array where [pieceType][row][col] defines each piece shape
+     */
     private int[][][] getPieces() {
         return new int[][][] {
             {{1, 1}, {1, 1}}, // O piece
@@ -143,12 +147,22 @@ public class TetrisAI {
         };
     }
     
+    /**
+     * Returns the number of distinct rotations for a given piece type.
+     * @param pieceType The piece type (0=O, 1=T, 2=S, 3=Z, 4=I, 5=J, 6=L)
+     * @return Number of rotations (1 for O, 2 for S/Z/I, 4 for others)
+     */
     private int getNumRotations(int pieceType) {
         if (pieceType == 0) return 1; // O piece
         if (pieceType == 2 || pieceType == 3 || pieceType == 4) return 2; // S, Z, I
         return 4; // T, J, L
     }
     
+    /**
+     * Counts the number of full lines (rows) in the board.
+     * @param board The current board state
+     * @return Number of completed lines
+     */
     private int countClearedLines(int[][] board) {
         int cleared = 0;
         for (int[] row : board) {
@@ -164,6 +178,11 @@ public class TetrisAI {
         return cleared;
     }
     
+    /**
+     * Counts the number of holes (empty cells below filled cells) in the board.
+     * @param board The current board state
+     * @return Number of holes
+     */
     private int countHoles(int[][] board) {
         int holes = 0;
         int height = board.length;
@@ -185,6 +204,11 @@ public class TetrisAI {
         return holes;
     }
     
+    /**
+     * Calculates the total height of all columns and the bumpiness (height differences between adjacent columns).
+     * @param board The current board state
+     * @return int[] where [0] = total height, [1] = bumpiness
+     */
     private int[] getHeightAndBumpiness(int[][] board) {
         int height = board.length;
         int width = board[0].length;
@@ -213,6 +237,11 @@ public class TetrisAI {
         return new int[] {totalHeight, bumpiness};
     }
     
+    /**
+     * Rotates a piece 90 degrees clockwise.
+     * @param piece The piece shape to rotate
+     * @return The rotated piece shape
+     */
     private int[][] rotatePiece(int[][] piece) {
         int rows = piece.length;
         int cols = piece[0].length;
@@ -226,6 +255,13 @@ public class TetrisAI {
         return rotated;
     }
     
+    /**
+     * Simulates dropping a piece at a specific x position and returns the resulting board state.
+     * @param board The current board state
+     * @param piece The piece shape to drop
+     * @param x The x position to drop the piece
+     * @return The board state after dropping and clearing lines, or null if invalid position
+     */
     private int[][] simulateDrop(int[][] board, int[][] piece, int x) {
         int height = board.length;
         int width = board[0].length;
@@ -260,6 +296,14 @@ public class TetrisAI {
         return clearLines(newBoard);
     }
     
+    /**
+     * Checks if a piece would collide with the board or boundaries at the given position.
+     * @param board The current board state
+     * @param piece The piece shape
+     * @param x The x position
+     * @param y The y position
+     * @return true if collision detected, false otherwise
+     */
     private boolean checkCollision(int[][] board, int[][] piece, int x, int y) {
         int height = board.length;
         int width = board[0].length;
@@ -285,6 +329,11 @@ public class TetrisAI {
         return false;
     }
     
+    /**
+     * Removes all full lines from the board and shifts remaining lines down.
+     * @param board The board state with potential full lines
+     * @return The board state with full lines cleared
+     */
     private int[][] clearLines(int[][] board) {
         int height = board.length;
         int width = board[0].length;

@@ -10,6 +10,12 @@ import org.pg33.model.tetromino.Tetromino;
  * Cells: 0 empty, 1 occupied (locked blocks).
  */
 public class BoardStateExtractor {
+    /**
+     * Extracts the current board state as a 2D integer array, excluding the active tetromino.
+     * @param gameGrid The game grid containing the board state
+     * @param active The currently active tetromino (excluded from board state)
+     * @return 2D array where 0=empty, 1=occupied by locked blocks
+     */
     public static int[][] extract(GameGrid gameGrid, Tetromino active) {
         int rows = gameGrid.getRows();
         int cols = gameGrid.getCols();

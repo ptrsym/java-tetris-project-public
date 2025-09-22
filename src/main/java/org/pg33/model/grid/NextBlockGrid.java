@@ -2,11 +2,8 @@ package org.pg33.model.grid;
 
 
 import org.pg33.model.tetromino.Tetromino;
-import org.pg33.view.SettingsView;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import static javafx.scene.layout.Priority.NEVER;
 
 public class NextBlockGrid extends BaseGrid {
     /**
@@ -22,14 +19,15 @@ public class NextBlockGrid extends BaseGrid {
 
     public NextBlockGrid(Tetromino tetromino) {
         super();
-        this.hGrow = NEVER;
-        this.vGrow = NEVER;
         this.cols = tetromino.getCols();
         this.rows = tetromino.getRows();
-        this.cellPercentageSize = 16.66666666666667;
-        this.applyRows();
-        this.applyCols();
+        this.colPercent = 16.66666666666667;
+        this.rowPercent = 16.66666666666667;
+        this.cellSize = 25;
+        this.addRows();
+        this.addCols();
         this.showTetrominoOnGrid(tetromino);
+
     }
 
     private void showTetrominoOnGrid(Tetromino tetromino) {

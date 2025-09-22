@@ -25,6 +25,7 @@ abstract class Block {
         // Create a Pane and the loaded image bound to the panes dimensions
         ImageView image = loadImageView();
         Pane pane = new Pane();
+        pane.prefWidthProperty().bind(pane.heightProperty());
         pane.getChildren().add(image);
         image.fitHeightProperty().bind(pane.heightProperty());
         image.fitWidthProperty().bind(pane.widthProperty());

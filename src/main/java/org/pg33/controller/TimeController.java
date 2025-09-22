@@ -22,46 +22,38 @@ public class TimeController extends AnimationTimer {
     private long ticks = 0;
     private long lastTick = 0;
     private final int level;
-    private double interval = 120;
-    private double dropStep = 10;
-    private int rampRate = 1800;
+    private double interval;
     private boolean paused = true;
     private final GameController gameController;
+    private int currentLevel;
 
     public TimeController(GameController gameController) {
         this.gameController = gameController;
         this.level = SettingsModel.getInstance().getLevel();
-        setLevel();
     }
 
     @Override
     public void handle(long now) {
         if (!paused) {
             ticks++;
-        }
-
-        int steps = (int) (ticks / rampRate);
-        double newInterval = 120 - steps * dropStep;
-
-        // Clamp to minimum interval
-        if (newInterval < 10) {
-            newInterval = 10;
-        }
-
-        interval = newInterval;
-
-        // Perform action if enough ticks have passed
-        if ((ticks - lastTick) >= interval) {
-            lastTick = ticks;
-            drop();
+            int cleared = gameController.getLinesCleared() / 10;
+            currentLevel = level + cleared;
+            int newInterval = (200 - ((currentLevel * 10) / 2));
+            // Clamp to minimum interval
+            if (newInterval < 10) {
+                newInterval = 10;
+            }
+            interval = newInterval;
+            // Perform action if enough ticks have passed
+            if ((ticks - lastTick) >= interval) {
+                lastTick = ticks;
+                drop();
+            }
         }
     }
 
     private void drop() {
-        System.out.println("move " + ticks);
-        System.out.println("Current drop interval: " + interval + " " + level +  " " + rampRate);
-
-        gameController.cLevel(interval);
+        gameController.cLevel(currentLevel);
 
         // Get active tetromino 
         Tetromino active = gameController.getActiveTetromino();
@@ -69,37 +61,19 @@ public class TimeController extends AnimationTimer {
         // Check if piece can move down one step
         if (!gameController.checkCollision(active.getX(), active.getY() + 1, active.getShape())) {
             // NO collision - safe to move down
-            System.out.println(active.getX() + " " + active.getY() + " " + active.getShape());
             active.moveDown();  // Update the tetromino's Y position
             gameController.updateActiveTetrominoOnGrid("down");  // Move the visual blocks
         } else {
             // Collision detected - piece can't move down anymore
             gameController.setTetrominoPosition();
         }
-        System.out.println("Current drop interval: " + interval);
-
     }
 
-    public void setLevel() {
-        rampRate = switch (level) {
-            case 1 -> 1800;
-            case 2 -> 1620;
-            case 3 -> 1440;
-            case 4 -> 1260;
-            case 5 -> 1080;
-            case 6 -> 900;
-            case 7 -> 720;
-            case 8 -> 540;
-            case 9 -> 360;
-            case 10 -> 180;
-            default -> 1860;
-        };
-    }
 
     public void reset() {
         ticks = 0;
         lastTick = 0;
-        interval = 120;
+        interval = 0;
     }
 
     public void pause() {

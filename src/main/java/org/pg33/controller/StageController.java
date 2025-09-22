@@ -1,20 +1,27 @@
 package org.pg33.controller;
 
+import javafx.beans.property.DoubleProperty;
+import javafx.beans.value.ChangeListener;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
-import javafx.scene.layout.StackPane;
+import javafx.scene.layout.*;
 import javafx.stage.Stage;
+import org.pg33.engine.TetrisGameEngine;
+import org.pg33.model.SettingsModel;
+import org.pg33.model.pane.ScreenPane;
 import org.pg33.model.scores.HighScoresModel;
 import org.pg33.view.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 public class StageController {
     /**
@@ -27,13 +34,18 @@ public class StageController {
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     static final Logger logger = LoggerFactory.getLogger(StageController.class);
-    private final Map<String, Parent> screens = new HashMap<>();  // Store loaded screens
+
+    private final Map<String, ScreenPane> screens = new HashMap<>();  // Store loaded screens
     // List of names for screen FXML files to load
-    private final String[] screenList = {"Loading", "MainMenu", "Settings", "Game", "HighScores"};
+    private final String[] standardScreenList = {"Loading", "MainMenu", "Settings", "HighScores"};
+    private final String[] gameScreenList = {"Game1Player", "Game2Player"};
+
     public MainMenuView mainMenuView;
     public LoadingView loadingView;
     public SettingsView settingsView;
     public GameView gameView;
+    public PlayerView player1View;
+    public PlayerView player2View;
     public HighScoresView highScoresView;
     public GameController gameController;
     public Alert exitConfirmation;
@@ -41,7 +53,23 @@ public class StageController {
     public Alert saveSettingsConfirmation;
     public Alert saveHighScoresConfirmation;
     private Stage stage;
+    private Scene scene;
     private StackPane root;  // Main container for all screens
+    private String currentScreen;
+    private SettingsModel settingsModel;
+    private ChangeListener<DoubleProperty> widthListener;
+    private ChangeListener<DoubleProperty> heightListener;
+    private ChangeListener<Number> stageSizeListener;
+    private double currentAspectRatio;
+
+    private double prefHeight;
+    private double prefWidth;
+
+//    public void setGameEngine(TetrisGameEngine gameEngine) {
+//        this.gameEngine = gameEngine;
+//    }
+
+//    private TetrisGameEngine gameEngine;
 
     public void setStage(Stage stage) {
         this.stage = stage;
@@ -49,27 +77,30 @@ public class StageController {
 
     public void initializeRoot() {
         this.root = new StackPane();  // Create the main container
+
+        this.scene = new Scene(root);
+        this.stage.setScene(scene);
         // creates confirmation alert windows for quiting or exiting game
         this.exitConfirmation = new Alert(Alert.AlertType.CONFIRMATION, "Are you sure you want to exit the game?", ButtonType.YES, ButtonType.NO);
         this.quitConfirmation = new Alert(Alert.AlertType.CONFIRMATION, "Are you sure you want to quit your current game?", ButtonType.YES, ButtonType.NO);
         this.saveSettingsConfirmation = new Alert(Alert.AlertType.CONFIRMATION, "Do you want to save the settings?", ButtonType.YES, ButtonType.NO);
         this.saveHighScoresConfirmation = new Alert(Alert.AlertType.CONFIRMATION, "Do you want to save the your High Score?", ButtonType.YES, ButtonType.NO);
-        this.loadScreens();
+        this.loadStandardScreens();
         this.gameController = new GameController();
         this.gameController.injectStageController(this);
+        this.settingsModel = SettingsModel.getInstance();
     }
 
-    public void loadScreens() {
-        // Load all FXML screens into memory from screenList names
-        for (String screen : screenList) {
+    public void loadStandardScreens() {
+        // Load all FXML screens into memory from standardScreenList names
+        for (String screen : standardScreenList) {
             try {
-                screens.put(screen, loadScreen(screen));
+                screens.put(screen, loadStandardScreen(screen));
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
-
-        logger.info("All screens loaded: {}", screens.keySet());
+        logger.info("Screens loaded: {}", screens.keySet());
     }
 
     /**
@@ -81,14 +112,13 @@ public class StageController {
      * @return The JavaFX Parent element from the FXML file
      * @throws IOException If an issue with file occurs
      */
-    private Parent loadScreen(String screenName) throws IOException {
+    private ScreenPane loadStandardScreen(String screenName) throws IOException {
         logger.info("Loading Screen fxml: {}", screenName);
-        String fxmlPath = "/fxml/" + screenName + ".fxml";
-        FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
-        Parent screen = loader.load();
+        ArrayList<Object> loaded = loadFXML(screenName);
+        StackPane stackPane = (StackPane) loaded.getFirst();
+        Object viewController = loaded.get(1);
 
         // Inject this StageController into the screen's viewController
-        Object viewController = loader.getController();
         if (viewController instanceof LoadingView) {
             ((LoadingView) viewController).injectStageController(this);
             this.loadingView = (LoadingView) viewController;
@@ -101,10 +131,6 @@ public class StageController {
             ((SettingsView) viewController).injectStageController(this);
             this.settingsView = (SettingsView) viewController;
         }
-        if (viewController instanceof GameView) {
-            ((GameView) viewController).injectStageController(this);
-            this.gameView = (GameView) viewController;
-        }
         if (viewController instanceof HighScoresView) {
             ((HighScoresView) viewController).injectStageController(this);
             this.highScoresView = (HighScoresView) viewController;
@@ -112,20 +138,120 @@ public class StageController {
         }
         // Add other viewController types as needed here and in the screensList.
 
-        return screen;
+        return new ScreenPane(stackPane);
+    }
+
+    private ArrayList<Object> loadFXML(String name) {
+        logger.info("Loading fxml: {}", name);
+        ArrayList<Object> list = new ArrayList<>();
+        String fxmlPath = "/fxml/" + name + ".fxml";
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+        try {
+            list.add(loader.load());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        list.add(loader.getController());
+
+        return list;
+    }
+
+
+    /**
+     * This Method loads screen from the FXML file for the given string.
+     * <br><br>
+     * After Loading the FXML File and
+     */
+    public void loadGameView() {
+        logger.info("Loading Screen Game");
+        int cols = settingsModel.getFieldWidth();
+        int rows = settingsModel.getFieldHeight();
+        ArrayList<Object> gameLoaded = loadFXML("Game");
+        StackPane gameStackPane = (StackPane) gameLoaded.getFirst();
+        GameView gameView = (GameView) gameLoaded.get(1);
+        gameView.injectStageController(this);
+        this.gameView = gameView;
+        HBox gameHBox = (HBox) gameStackPane.getChildren().getFirst();
+
+        ArrayList<Object> player1Loaded = loadFXML("Player1");
+        StackPane player1StackPane = (StackPane) player1Loaded.getFirst();
+        PlayerView player1View = (PlayerView) player1Loaded.get(1);
+        player1View.injectStageController(this);
+        this.player1View = player1View;
+        this.player1View.reconfigureGameGrid(cols, rows);
+
+        gameHBox.getChildren().add(player1StackPane);
+
+        if (settingsModel.getExtendedPlayEnabled()) {
+            logger.debug("Extended Mode Enabled: 2 Player Mode");
+            ArrayList<Object> player2Loaded = loadFXML("Player2");
+            StackPane player2StackPane = (StackPane) player2Loaded.getFirst();
+            PlayerView player2View = (PlayerView) player1Loaded.get(1);
+            player2View.injectStageController(this);
+
+            this.player2View = player2View;
+            this.player2View.reconfigureGameGrid(cols, rows);
+            gameHBox.getChildren().add(player2StackPane);
+            gameHBox.setPadding(new Insets(10,10,10,10));
+
+            player1View.getPlayerStartButton().setText("Ready!");
+            player2View.getPlayerStartButton().setText("Ready!");
+        }
+
+        ScreenPane screen = new ScreenPane(gameStackPane);
+
+        logger.debug("Game Screen StackPane Width: {}; Height: {}", gameStackPane.getMinWidth(), gameStackPane.getMinHeight());
+        screens.put("Game", screen);
+//        return gameStackPane;
     }
 
     public void changeSceneTo(String screenName) {
-        Parent screen = screens.get(screenName);
-        if (screen != null) {
-            // Replace all children with new screen
-            root.getChildren().setAll(screen);
-            logger.debug("Changed to screen: {}", screenName);
+
+        if (this.currentScreen != null) {
+            logger.debug("Change Scene To: {}; From: {}", screenName, this.currentScreen);
+            ScreenPane currentScreen = screens.get(this.currentScreen);
+
+            currentScreen.scaleXProperty().unbind();
+            currentScreen.scaleYProperty().unbind();
         } else {
-            logger.error(" Screen not found: {}", screenName);
+            logger.debug("Change Scene To: {}; From: Current Scene is null.", screenName);
         }
+
+        ScreenPane screen = screens.get(screenName);
+
+        this.currentScreen = screenName;
+
+        screen.updateSize();
+
+        double width = screen.getPrefWidthValue();
+        double height = screen.getMinHeightValue();
+
+        this.stage.setWidth(width);
+        this.stage.setHeight(height);
+
+        updateAspectRatio(width, height);
+
+        root.getChildren().setAll(screen);
+        root.layout();
+
+        screen.scaleXProperty().bind(root.getScene().widthProperty().divide(width));
+        screen.scaleYProperty().bind(root.getScene().heightProperty().divide(height));
     }
 
+    public Object getFxmlElementByName(String name) {
+        String lookupName = "#" + name;
+        return this.getScene().lookup(lookupName);
+    }
+
+    public void updateAspectRatio(double width, double height) {
+        double newAspectRatio = width / height;
+        settingsModel.setAspetRatio(newAspectRatio);
+    }
+
+    public StackPane lookupScreen(String screenName) {
+        String lookupName = "#" + screenName;
+        return (StackPane) this.getScene().lookup(lookupName);
+    }
     public StackPane getRoot() {
         return root;
     }
@@ -136,5 +262,25 @@ public class StageController {
 
     public void showStage() {
         this.stage.show();
+    }
+
+    public double getPrefHeight() {
+        return prefHeight;
+    }
+
+    public void setPrefHeight(double prefHeight) {
+        this.prefHeight = prefHeight;
+    }
+
+    public double getPrefWidth() {
+        return prefWidth;
+    }
+
+    public void setPrefWidth(double prefWidth) {
+        this.prefWidth = prefWidth;
+    }
+
+    public StageController getStageController() {
+        return this;
     }
 }

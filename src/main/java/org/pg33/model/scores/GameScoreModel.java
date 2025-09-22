@@ -12,6 +12,7 @@ public class GameScoreModel
     private int score;
 
     //Variables: Object
+    //TODO: Can settingsModel be removed from GameScore Model, it doesn't seem to be used.
     private SettingsModel settingsModel;
 
     //Methods: Setters
@@ -19,6 +20,7 @@ public class GameScoreModel
 
     //Methods: Getters
     public int getScore()   { return score; }
+    public String getScoreString()   { return String.valueOf(score); }
 
     //Methods: Logic
     //This function can handle all scoring throughout the game. It gets passed what settings the game is working with and uses that for the game difficulty

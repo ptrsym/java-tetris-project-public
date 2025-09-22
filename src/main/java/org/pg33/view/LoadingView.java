@@ -7,7 +7,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 import org.pg33.controller.StageController;
 import org.slf4j.Logger;
@@ -22,11 +21,11 @@ import java.util.ResourceBundle;
 public class LoadingView implements Initializable {
     /**
      * The Logger for this class.
-     * <br><br>
+     * <p>
      * The Logger uses org.slf4j.LoggerFactory and logback.xml to enable the class to log events using the Class,
-     * and Method name where the logger is used.<br><br>
+     * and Method name where the logger is used.<p>
      * Usage: {@code logger.{LogLevel}("String to send to log.");}<br>
-     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<br><br>
+     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<p>
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     static final Logger logger = LoggerFactory.getLogger(LoadingView.class);
@@ -67,12 +66,12 @@ public class LoadingView implements Initializable {
 
         if (loadingProgressBar != null) {
             // Splash screen - animate progress bar for 3 seconds
-            Timeline timeline = new Timeline(new KeyFrame(Duration.ZERO, new KeyValue(loadingProgressBar.progressProperty(), 0)), new KeyFrame(Duration.seconds(0.1), new KeyValue(loadingProgressBar.progressProperty(), 1)));
-            timeline.setOnFinished(e -> stageController.changeSceneTo("MainMenu"));
+            Timeline timeline = new Timeline(new KeyFrame(Duration.ZERO, new KeyValue(loadingProgressBar.progressProperty(), 0)), new KeyFrame(Duration.seconds(0.2), new KeyValue(loadingProgressBar.progressProperty(), 1)));
+            timeline.setOnFinished(e -> stageController.changeScreenTo("MainMenu"));
             timeline.play();
         } else {
             // Regular loading screen - wait 2 seconds
-            Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(2), e -> stageController.changeSceneTo("MainMenu")));
+            Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(2), e -> stageController.changeScreenTo("MainMenu")));
             timeline.play();
         }
     }

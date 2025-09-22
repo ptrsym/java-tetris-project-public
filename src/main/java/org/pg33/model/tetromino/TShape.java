@@ -1,10 +1,16 @@
 package org.pg33.model.tetromino;
 
+import javafx.scene.image.Image;
+import javafx.scene.layout.Pane;
+
 public class TShape implements TetrominoShapeProvider{
-    public int[][] getShape() {
-        return new int[][]{
-                {0, 1, 0}, // Row 0: empty, filled, empty
-                {1, 1, 1}  // Row 1: filled, filled, filled
+    public Image getImage() {
+        return TetrominoTypes.TetrominoImage.T.getImage();
+    }
+    public Pane[][] getShape() {
+        return new Pane[][]{
+                {null, new Pane(), null}, // Row 0: empty, filled, empty
+                {new Pane(), new Pane(), new Pane()}  // Row 1: filled, filled, filled
         };
     }
     public String getName() {

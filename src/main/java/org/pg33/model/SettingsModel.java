@@ -19,7 +19,6 @@ public class SettingsModel {
     private Integer soundFXVolume;
     private String player1Type;
     private String player2Type;
-    private double aspetRatio;
 
     //Default constructor if no file provided
     private SettingsModel() {
@@ -31,6 +30,8 @@ public class SettingsModel {
         level = 1;
         musicVolume = 100;
         soundFXVolume = 100;
+        player1Type = "Human";
+        player2Type = "Human";
     }
 
     private SettingsModel(String file)
@@ -52,10 +53,8 @@ public class SettingsModel {
         this.soundFXVolume = loaded.soundFXVolume;
         this.player1Type = loaded.player1Type;
         this.player2Type = loaded.player2Type;
-        this.aspetRatio = loaded.aspetRatio;
+
         System.out.println("SettingsModel loaded from file: " + file);
-
-
     }
 
     public static SettingsModel getInstance() {
@@ -95,5 +94,4 @@ public class SettingsModel {
     public void setSoundFXVolume(Integer volume) { this.soundFXVolume = volume; }
     public void setPlayer1Type(String player1Type) { this.player1Type = player1Type; }
     public void setPlayer2Type(String player2Type) { this.player2Type = player2Type; }
-    public void setAspetRatio(double aspetRatio) { this.aspetRatio = aspetRatio; }
 }

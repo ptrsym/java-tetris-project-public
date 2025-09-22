@@ -19,11 +19,11 @@ import java.util.ArrayList;
 public class HighScoresView {
     /**
      * The Logger for this class.
-     * <br><br>
+     * <p>
      * The Logger uses org.slf4j.LoggerFactory and logback.xml to enable the class to log events using the Class,
-     * and Method name where the logger is used.<br><br>
+     * and Method name where the logger is used.<p>
      * Usage: {@code logger.{LogLevel}("String to send to log.");}<br>
-     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<br><br>
+     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<p>
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     static final Logger logger = LoggerFactory.getLogger(HighScoresView.class);
@@ -35,8 +35,6 @@ public class HighScoresView {
     public Button buttonBack;
     @FXML
     private Pane highscoresScreen;
-    @FXML
-    private Label labelHighScoreName0;
     @FXML
     private Label labelHighScoreName1;
     @FXML
@@ -56,7 +54,7 @@ public class HighScoresView {
     @FXML
     private Label labelHighScoreName9;
     @FXML
-    private Label labelHighScoreScore0;
+    private Label labelHighScoreName10;
     @FXML
     private Label labelHighScoreScore1;
     @FXML
@@ -75,6 +73,8 @@ public class HighScoresView {
     private Label labelHighScoreScore8;
     @FXML
     private Label labelHighScoreScore9;
+    @FXML
+    private Label labelHighScoreScore10;
     @FXML
     private Label labelHighScoreType1;
     @FXML
@@ -108,26 +108,26 @@ public class HighScoresView {
      * @param highScores An ArrayList which contains HighScore Objects
      */
     public void updateHighScores(ArrayList<HighScore> highScores) {
-        this.labelHighScoreName0.setText(String.valueOf(highScores.get(0).name()));
-        this.labelHighScoreName1.setText(String.valueOf(highScores.get(1).name()));
-        this.labelHighScoreName2.setText(String.valueOf(highScores.get(2).name()));
-        this.labelHighScoreName3.setText(String.valueOf(highScores.get(3).name()));
-        this.labelHighScoreName4.setText(String.valueOf(highScores.get(4).name()));
-        this.labelHighScoreName5.setText(String.valueOf(highScores.get(5).name()));
-        this.labelHighScoreName6.setText(String.valueOf(highScores.get(6).name()));
-        this.labelHighScoreName7.setText(String.valueOf(highScores.get(7).name()));
-        this.labelHighScoreName8.setText(String.valueOf(highScores.get(8).name()));
-        this.labelHighScoreName9.setText(String.valueOf(highScores.get(9).name()));
-        this.labelHighScoreScore0.setText(String.valueOf(highScores.get(0).score()));
-        this.labelHighScoreScore1.setText(String.valueOf(highScores.get(1).score()));
-        this.labelHighScoreScore2.setText(String.valueOf(highScores.get(2).score()));
-        this.labelHighScoreScore3.setText(String.valueOf(highScores.get(3).score()));
-        this.labelHighScoreScore4.setText(String.valueOf(highScores.get(4).score()));
-        this.labelHighScoreScore5.setText(String.valueOf(highScores.get(5).score()));
-        this.labelHighScoreScore6.setText(String.valueOf(highScores.get(6).score()));
-        this.labelHighScoreScore7.setText(String.valueOf(highScores.get(7).score()));
-        this.labelHighScoreScore8.setText(String.valueOf(highScores.get(8).score()));
-        this.labelHighScoreScore9.setText(String.valueOf(highScores.get(9).score()));
+        this.labelHighScoreName1.setText(String.valueOf(highScores.get(0).name()));
+        this.labelHighScoreName2.setText(String.valueOf(highScores.get(1).name()));
+        this.labelHighScoreName3.setText(String.valueOf(highScores.get(2).name()));
+        this.labelHighScoreName4.setText(String.valueOf(highScores.get(3).name()));
+        this.labelHighScoreName5.setText(String.valueOf(highScores.get(4).name()));
+        this.labelHighScoreName6.setText(String.valueOf(highScores.get(5).name()));
+        this.labelHighScoreName7.setText(String.valueOf(highScores.get(6).name()));
+        this.labelHighScoreName8.setText(String.valueOf(highScores.get(7).name()));
+        this.labelHighScoreName9.setText(String.valueOf(highScores.get(8).name()));
+        this.labelHighScoreName10.setText(String.valueOf(highScores.get(9).name()));
+        this.labelHighScoreScore1.setText(String.valueOf(highScores.get(0).score()));
+        this.labelHighScoreScore2.setText(String.valueOf(highScores.get(1).score()));
+        this.labelHighScoreScore3.setText(String.valueOf(highScores.get(2).score()));
+        this.labelHighScoreScore4.setText(String.valueOf(highScores.get(3).score()));
+        this.labelHighScoreScore5.setText(String.valueOf(highScores.get(4).score()));
+        this.labelHighScoreScore6.setText(String.valueOf(highScores.get(5).score()));
+        this.labelHighScoreScore7.setText(String.valueOf(highScores.get(6).score()));
+        this.labelHighScoreScore8.setText(String.valueOf(highScores.get(7).score()));
+        this.labelHighScoreScore9.setText(String.valueOf(highScores.get(8).score()));
+        this.labelHighScoreScore10.setText(String.valueOf(highScores.get(9).score()));
         this.labelHighScoreType1.setText(String.valueOf(highScores.get(0).type()));
         this.labelHighScoreType2.setText(String.valueOf(highScores.get(1).type()));
         this.labelHighScoreType3.setText(String.valueOf(highScores.get(2).type()));
@@ -157,7 +157,7 @@ public class HighScoresView {
      */
     public void backToMainMenu() {
         logger.debug("Stage Controller change scene from HighScores to: MainMenu");
-        stageController.changeSceneTo("MainMenu");
+        stageController.changeScreenTo("MainMenu");
     }
 
     /**

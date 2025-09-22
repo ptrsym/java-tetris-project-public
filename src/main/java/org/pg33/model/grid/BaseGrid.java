@@ -8,22 +8,21 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.ArrayList;
-import java.util.Stack;
 
-// Refactored to change to interface to allow for more flexible implementation. Each time the 
-// grid is created, a new instance of the implementing class will be used, allowing for different
-// configurations and behaviors.
-
-
-
+/**
+ * Class which contains the basic structure of Grid elements used in the Game Screen.
+ * <p>
+ * Each time the grid is created, a new instance of the implementing class will be used, allowing for different
+ * configurations and behaviors.
+ */
 abstract class BaseGrid implements GridContainer {
     /**
      * The Logger for this class.
-     * <br><br>
+     * <p>
      * The Logger uses org.slf4j.LoggerFactory and logback.xml to enable the class to log events using the Class,
-     * and Method name where the logger is used.<br><br>
+     * and Method name where the logger is used.<p>
      * Usage: {@code logger.{LogLevel}("String to send to log.");}<br>
-     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<br><br>
+     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<p>
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     static final Logger logger = LoggerFactory.getLogger(BaseGrid.class);
@@ -49,7 +48,7 @@ abstract class BaseGrid implements GridContainer {
     }
 
     void addCols() {
-        logger.debug("Cols: {}", cols);
+//        logger.debug("Cols: {}", cols);
         for (int i = 0; i < cols; i++) {
             ColumnConstraints col = new ColumnConstraints();
             col.setHgrow(hGrow);
@@ -61,7 +60,7 @@ abstract class BaseGrid implements GridContainer {
     }
 
     void addRows() {
-        logger.debug("Rows: {}", rows);
+//        logger.debug("Rows: {}", rows);
         for (int i = 0; i < rows; i++) {
             RowConstraints row = new RowConstraints();
             row.setVgrow(vGrow);

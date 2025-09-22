@@ -1,88 +1,86 @@
 package org.pg33.controller;
 
 import javafx.animation.AnimationTimer;
-import org.pg33.model.SettingsModel;
-import org.pg33.model.tetromino.Tetromino;
+import org.pg33.controller.ui.PlayerController;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import static org.pg33.model.game.TetrisGameState.GameStatus.PLAYING;
 
+/**
+ * Controller responsible for time and automatic downward movement of Tetrominos in the Players current Game.
+ */
 public class TimeController extends AnimationTimer {
     /**
      * The Logger for this class.
-     * <br><br>
+     * <p>
      * The Logger uses org.slf4j.LoggerFactory and logback.xml to enable the class to log events using the Class,
-     * and Method name where the logger is used.<br><br>
+     * and Method name where the logger is used.<p>
      * Usage: {@code logger.{LogLevel}("String to send to log.");}<br>
-     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<br><br>
+     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<p>
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     static final Logger logger = LoggerFactory.getLogger(TimeController.class);
 
+    //Variables: Local
     private long ticks = 0;
-    private long lastTick = 0;
-    private final int level;
     private double interval;
-    private boolean paused = true;
-    private final GameController gameController;
-    private int currentLevel;
+    /**
+     * Local Logger to print the Player Number in logs to distinguish errors between players.
+     * <p>
+     * The Logger {@code logger}, is still used at the class level.
+     */
+    private final Logger playerLogger;
 
-    public TimeController(GameController gameController) {
-        this.gameController = gameController;
-        this.level = SettingsModel.getInstance().getLevel();
+
+    //Variables: Object
+    /**
+     * The instance of the PlayerController class used to coordinate the Player Class elements.
+     */
+    private final PlayerController playerController;
+
+
+    //Constructors
+    /**
+     * Creates a TimeController for the given PlayerController.
+     * @param playerController The PlayerController that this TimeController is associated with
+     * @param startLevel The start level for the Players Game
+     */
+    public TimeController(PlayerController playerController, int startLevel) {
+        this.playerController = playerController;
+        updateInterval(startLevel);
+        this.playerLogger = LoggerFactory.getLogger("TimeController: " + this.playerController.getPlayerNo());
+        playerLogger.debug("New TimeController Created: {}", this);
     }
 
     @Override
     public void handle(long now) {
-        if (!paused) {
+        if (playerController.getGameStatus() == PLAYING) {
             ticks++;
-            int cleared = gameController.getLinesCleared() / 10;
-            currentLevel = level + cleared;
-            int newInterval = (200 - ((currentLevel * 10) / 2));
-            // Clamp to minimum interval
-            if (newInterval < 10) {
-                newInterval = 10;
-            }
-            interval = newInterval;
+
             // Perform action if enough ticks have passed
-            if ((ticks - lastTick) >= interval) {
-                lastTick = ticks;
-                drop();
+            if (ticks >= interval) {
+                logger.debug("Dropping on Interval: {}", interval);
+                playerController.moveDown();
+                ticks = 0;
             }
         }
     }
 
-    private void drop() {
-        gameController.cLevel(currentLevel);
-
-        // Get active tetromino 
-        Tetromino active = gameController.getActiveTetromino();
-        
-        // Check if piece can move down one step
-        if (!gameController.checkCollision(active.getX(), active.getY() + 1, active.getShape())) {
-            // NO collision - safe to move down
-            active.moveDown();  // Update the tetromino's Y position
-            gameController.updateActiveTetrominoOnGrid("down");  // Move the visual blocks
-        } else {
-            // Collision detected - piece can't move down anymore
-            gameController.setTetrominoPosition();
-        }
-    }
-
-
-    public void reset() {
+    public void resetTicks() {
         ticks = 0;
-        lastTick = 0;
-        interval = 0;
     }
 
-    public void pause() {
-        paused = true;
+    /**
+     * Updates the interval at which the Active Tetromino moves down a row
+     * @param level The current level of the Game
+     */
+    public void updateInterval(int level) {
+        int newInterval = (200 - ((level * 10) / 2));
+        // Clamp to minimum interval
+        if (newInterval < 20) {
+            newInterval = 20;
+        }
+        this.interval = newInterval;
     }
-
-    public void resume() {
-        paused = false;
-    }
-
-    public boolean getPaused() { return paused; }
 }

@@ -4,9 +4,9 @@ import org.pg33.controller.GameController;
 import org.pg33.controller.StageController;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-//TODO: GameView can possibly be removed as it seems to not do anything anymore.
+
 /**
- * Class to control the layout/view of the Game Screen
+ * Class to control the layout/view of the Game Screen, for both 1, and 2 player games
  */
 public class GameView {
     /**
@@ -37,14 +37,5 @@ public class GameView {
     public void injectStageController(StageController stageController) {
         this.stageController = stageController;
         logger.debug("Stage Controller Loaded: {}", this.stageController);
-    }
-
-    /**
-     * This method is used to inject the StageController into the instance of this class, allowing it to access it to change screens etc.
-     * @param gameController This is the main application StageController
-     */
-    public void injectGameController(GameController gameController) {
-        this.gameController = gameController;
-        logger.debug("Game Controller Loaded: {}", this.gameController);
     }
 }

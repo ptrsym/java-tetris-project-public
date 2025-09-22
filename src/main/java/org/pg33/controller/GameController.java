@@ -268,7 +268,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
         pause = false;
     }
     
-    public void quitToMainMenu(PlayerView playerView) {
+    public boolean quitToMainMenu(PlayerView playerView) {
         logger.debug("Confirm Quit.");
         if (isPlayer2Enabled) {
             if (player1.isGameOver() && player2.isGameOver()) {
@@ -277,6 +277,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                     player1.stopGameTime();
                     player2.stopGameTime();
                     stageController.changeScreenTo("MainMenu");
+                    return true;
                 }
             }
         } else {
@@ -284,7 +285,9 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                 logger.debug("Quiting Game.");
                 player1.stopGameTime();
                 stageController.changeScreenTo("MainMenu");
+                return true;
             }
         }
+        return false;
     }
 }

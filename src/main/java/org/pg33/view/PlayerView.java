@@ -307,9 +307,9 @@ public class PlayerView {
      */
     public void quitToMainMenu(ActionEvent actionEvent) {
         logger.trace("Button Clicked: Quit; {}", actionEvent);
-        if (confirmQuitGame()) {
+//        if (confirmQuitGame()) {
             gameController.quitToMainMenu(this);
-        }
+//        }
     }
 
     /**
@@ -444,9 +444,9 @@ public class PlayerView {
      */
     public void quitButtonPressed(ActionEvent actionEvent) {
         pauseGame(actionEvent);
-        if (confirmQuitGame()) {
-            gameController.quitToMainMenu(this);
-        } else {
+//        if (confirmQuitGame()) {
+        if (!gameController.quitToMainMenu(this)) {
+//        } else {
             resumeGame(actionEvent);
         }
     }

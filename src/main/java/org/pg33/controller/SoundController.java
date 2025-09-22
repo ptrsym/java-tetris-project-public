@@ -31,6 +31,12 @@ public class SoundController {
 
     private static SoundController instance;
 
+    /**
+     * Returns the singleton instance of SoundController.
+     *
+     * @return the shared SoundController instance
+     */
+
     public static SoundController getInstance() {
         logger.debug("Getting SoundController Instance.");
         if (instance == null) instance = new SoundController();
@@ -52,7 +58,10 @@ public class SoundController {
     private final Map<Effect, AudioClip> cache = new EnumMap<>(Effect.class);
 
     /**
-     * Plays a short sound effect.
+     * Plays a short sound effect if sound FX are enabled.
+     * Caches the AudioClip after first load.
+     *
+     * @param effect the Effect enum representing the sound to play
      */
     public void playEffect (Effect effect) {
         logger.debug("Playing Effect: {}", effect);
@@ -67,6 +76,10 @@ public class SoundController {
 
     /**
      * Loads an AudioClip for the given effect safely.
+     * Returns null if the effect has no associated path.
+     *
+     * @param effect the Effect enum to load
+     * @return the loaded AudioClip, or null if not found
      */
     private AudioClip load(Effect effect) {
         logger.debug("Loading Effect: {}", effect);
@@ -88,8 +101,12 @@ public class SoundController {
     );
 
     /**
-     * Plays a music track.
+     * Plays the selected music track if music is enabled.
+     * Initializes MediaPlayer if needed.
+     *
+     * @param track the Music enum representing the track to play
      */
+
     public void playMusic(Music track) {
         logger.debug("Playing Music Track: {}", track);
         SettingsModel model = SettingsModel.getInstance();
@@ -124,6 +141,13 @@ public class SoundController {
 //
 //    }
 
+    /**
+     * Initializes the MediaPlayer for the given music track.
+     * Sets looping and volume based on current settings.
+     *
+     * @param track the Music enum representing the track to initialize
+     */
+
     private void initMediaPlayer(Music track) {
         logger.debug("Initialising Media Player Music Track: {}", track);
         String path = MUSIC_PATHS.get(track);
@@ -140,6 +164,7 @@ public class SoundController {
 
     /**
      * Stops and disposes of the current music track.
+     * Clears the MediaPlayer reference.
      */
     public void stopMusic() {
         logger.debug("Stopping Music.");
@@ -150,7 +175,7 @@ public class SoundController {
         }
     }
     /**
-     * Pauses music audio output.
+     * Pauses the currently playing music track.
      */
     public void pauseMusic() {
         logger.debug("Pausing Music.");
@@ -160,7 +185,7 @@ public class SoundController {
     }
 
     /**
-     * resumes music if enabled.
+     * Resumes music playback if music is enabled.
      */
     public void unpauseMusic() {
         logger.debug("Unpausing Music.");
@@ -170,7 +195,8 @@ public class SoundController {
     }
 
     /**
-     * updates the currently playing track with new volume settings.
+     * Updates the volume of the currently playing music track.
+     * Uses the latest value from SettingsModel.
      */
     public void updateMusicVolume() {
         logger.debug("Updating Music Volume.");

@@ -5,6 +5,7 @@ import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import org.pg33.controller.SoundController;
 import org.pg33.controller.StageController;
+import org.pg33.model.Sound.SoundEffect;
 import org.pg33.model.tetromino.TetrominoTypes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -64,7 +65,9 @@ public class Tetris extends Application {
         stageController.showStage();
         SoundController.getInstance().playMusic(SoundController.Music.THEME);
         logger.info("Started Tetris with StackPane navigation.");
-        logger.debug("TetrominoType Image Values: {}", TetrominoTypes.TetrominoImage.values());
+        logger.debug("TetrominoType Image Values: {}", (Object) TetrominoTypes.TetrominoImage.values());
+        logger.debug("Sound EffectType Values: {}", (Object) SoundEffect.EffectType.values());
+        logger.debug("Sound EffectSound Values: {}", (Object) SoundEffect.EffectSound.values());
 
     }
 

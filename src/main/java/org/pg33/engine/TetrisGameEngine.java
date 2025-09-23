@@ -4,6 +4,7 @@ import javafx.scene.Node;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import org.pg33.controller.ui.PlayerController;
+import org.pg33.model.Sound.SoundEffect;
 import org.pg33.model.game.TetrisGameState;
 import org.pg33.model.grid.GameGrid;
 import org.pg33.model.scores.GameScoreModel;
@@ -360,18 +361,34 @@ public class TetrisGameEngine {
             if (fullRow == -1) break;
             
             rowsCleared++;
-            clearRow(grid, fullRow);
-            shiftRowsDown(grid, fullRow);
+            clearRow(grid, fullRow); //TODO: Animate Row Removal - Probably needs to be moved to after score update and after animation delay
+            shiftRowsDown(grid, fullRow); // TODO: Animate Row Removal - Shift rows above down after animation delay and row clear
         }
         
         if (rowsCleared > 0) {
             int oldScore = currentScore.getScore();
             int addScore = 0;
             switch (rowsCleared) {
-                case 1 -> addScore = 100;
-                case 2 -> addScore = 150;
-                case 3 -> addScore = 200;
-                case 4 -> addScore = 250;
+                case 1 -> {
+                    addScore = 100;
+                    if (gameState.getLinesCleared() == 0) {
+                        SoundEffect.EffectSound.FIRST_LINE_CLEARED.play();
+                    } else {
+                        SoundEffect.EffectSound.ONE_LINE_CLEARED.play();
+                    }
+                }
+                case 2 -> {
+                    addScore = 150;
+                    SoundEffect.EffectSound.TWO_LINES_CLEARED.play();
+                }
+                case 3 -> {
+                    addScore = 200;
+                    SoundEffect.EffectSound.THREE_LINES_CLEARED.play();
+                }
+                case 4 -> {
+                    addScore = 250;
+                    SoundEffect.EffectSound.FOUR_LINES_CLEARED.play();
+                }
             }
             currentScore.processScore(addScore, rowsCleared);
             gameState.addLinesCleared(rowsCleared);

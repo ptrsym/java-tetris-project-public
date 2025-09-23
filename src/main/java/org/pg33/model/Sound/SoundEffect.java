@@ -2,13 +2,12 @@ package org.pg33.model.Sound;
 
 import javafx.scene.media.AudioClip;
 import org.pg33.Tetris;
+import org.pg33.model.SettingsModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
+import java.util.stream.IntStream;
 
 public class SoundEffect {
     /**
@@ -93,16 +92,27 @@ public class SoundEffect {
          * If sound effects are disabled in settings, this method does nothing.
          */
         public void play() {
-            int totalWeight = effectWeights.stream().mapToInt(Integer::intValue).sum();
-            int randomWeight = (int) (Math.random() * totalWeight);
-            int cumulativeWeight = 0;
-            for (int i = 0; i < effectSounds.size(); i++) {
-                cumulativeWeight += effectWeights.get(i);
+            if (!SettingsModel.getInstance().getSoundFXEnabled()) {
+                logger.debug("Sound Effects are disabled in settings. Not playing sound.");
+                return;
+            }
+            int totalWeight = effectWeights.stream().mapToInt(Integer::intValue).sum(); // Sum of all weights
+            int randomWeight = (int) (Math.random() * totalWeight); // Random number between 0 and totalWeight
+            int cumulativeWeight = 0; // Cumulative weight to compare against randomWeight
+            ArrayList<Integer> indices = new ArrayList<>(IntStream.range(0, effectSounds.size())
+                    .boxed()
+                    .toList()); // List of effectSounds indices to shuffle
+            logger.debug("Indices: {}", indices);
+            Collections.shuffle(indices); // Shuffle the indices to add randomness
+            logger.debug("Shuffled Indices: {}", indices);
+            // Iterate through the effects and play the one where the randomWeight falls within its weight range using the value from the shuffled indices to select the sound
+            for (int i = 0; i < indices.size(); i++) {
+                cumulativeWeight += effectWeights.get((int) indices.get(i));
                 if (randomWeight < cumulativeWeight) {
                     AudioClip clip = effectSounds.get(i);
                     clip.setVolume(0.5);
                     clip.play();
-                    logger.debug("Playing Sound Effect: {}; {}", effectNames.get(i), clip);
+                    logger.debug("Playing Chosen Index: {}; Sound Effect: {}; {}", i, effectNames.get(i), clip);
                     break;
                 }
             }

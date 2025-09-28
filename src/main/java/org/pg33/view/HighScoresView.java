@@ -170,6 +170,11 @@ public class HighScoresView {
         backToMainMenu();
     }
 
+    public void ResetButtonClicked(ActionEvent actionEvent) {
+        HighScoresModel.getInstance().resetHighScores();
+        this.stageController.highScoresView.updateHighScores(HighScoresModel.getInstance().getHighScores());
+    }
+
     /**
      * This method is return this HighScoresView for other classes to utilise.
      *

@@ -10,8 +10,12 @@ import org.pg33.model.scores.GameScoreModel;
 import org.pg33.model.tetromino.Tetromino;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import javafx.animation.FadeTransition;
+import javafx.animation.ParallelTransition;
 
+import javafx.util.Duration;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -315,73 +319,207 @@ public class TetrisGameEngine {
         return -1;
     }
     
+//    /**
+//     * Clear a specific row from the grid
+//     */
+//    private void clearRow(GridPane grid, int row) {
+//        playerLogger.trace("Removing Row: {}", row);
+//        //TODO: Animate Row Removal
+//        List<Node> toRemove = new ArrayList<>();
+//        for (Node node : grid.getChildren()) {
+//            Integer nodeRow = GridPane.getRowIndex(node);
+//            if (nodeRow != null && nodeRow == row) {
+//                toRemove.add(node);
+//            }
+//        }
+// //        playerLogger.trace("Removing Elements: {}", toRemove);
+//            grid.getChildren().removeAll(toRemove);
+//            // shift down
+//            shiftRowsDown(grid, row);
+//    }
+    
+//    /**
+//     * Shift all rows above the cleared row down by one
+//     */
+//    private void shiftRowsDown(GridPane grid, int clearedRow) {
+//        playerLogger.trace("Shifting Rows Down to: {}", clearedRow);
+//        for (Node node : grid.getChildren()) {
+//            Integer nodeRow = GridPane.getRowIndex(node);
+//            if (nodeRow != null && nodeRow < clearedRow) {
+//                GridPane.setRowIndex(node, nodeRow + 1);
+//            }
+//        }
+//    }
+    
+//    /**
+//     * Clear all full rows and update score
+//     * @param grid The {@code GridPane} to check and clear Full Rows from
+//     * @return
+//     *     {@code true} if rows have been cleared from the given GameGrid
+//     *     {@code false} if NO rows have been cleared from the given GameGrid
+//     */
+//    public boolean clearFullRows(GridPane grid) {
+//        playerLogger.trace("Clearing full Rows");
+//        int rowsCleared = 0;
+//        while (true) {
+//            int fullRow = findLowestFullRow(grid);
+//            if (fullRow == -1) break;
+//
+//            rowsCleared++;
+//            clearRow(grid, fullRow);
+//            shiftRowsDown(grid, fullRow);
+//        }
+//
+//        if (rowsCleared > 0) {
+//            int oldScore = currentScore.getScore();
+//            int addScore = 0;
+//            switch (rowsCleared) {
+//                case 1 -> addScore = 100;
+//                case 2 -> addScore = 150;
+//                case 3 -> addScore = 200;
+//                case 4 -> addScore = 250;
+//            }
+//            currentScore.processScore(addScore, rowsCleared);
+//            gameState.addLinesCleared(rowsCleared);
+//            calcLevel();
+//
+//            playerLogger.debug("Rows cleared: {}; adding: {} to score.", rowsCleared, addScore);
+//            playerLogger.debug("Score updated from: {} to: {}", oldScore, currentScore.getScore());
+//            return true;
+//        }
+//        playerLogger.trace("No full Rows found.");
+//        return false;
+//    }
+
     /**
-     * Clear a specific row from the grid
+     * Find all full rows in the given GridPane and return them as a sorted list.
+     * This replaces the old findLowestFullRow() approach and collects *all* full rows at once.
      */
-    private void clearRow(GridPane grid, int row) {
-        playerLogger.trace("Removing Row: {}", row);
-        //TODO: Animate Row Removal
+    private List<Integer> findFullRows(GridPane grid) {
+        List<Integer> fullRows = new ArrayList<>();
+
+        // Scan from bottom row (highest index) up to top row (index 0)
+        for (int row = gameGrid.getRows() - 1; row >= 0; row--) {
+            int filledCells = 0;
+
+            // Count how many blocks exist in this row
+            for (Node node : grid.getChildren()) {
+                Integer nodeRow = GridPane.getRowIndex(node);
+                if (nodeRow != null && nodeRow == row) {
+                    filledCells++;
+                }
+            }
+
+            if (filledCells == gameGrid.getCols()) {
+                // Row is completely filled → mark it for clearing
+                fullRows.add(row);
+            }
+        }
+
+        // Sort ascending so we clear top-most rows first
+        Collections.sort(fullRows);
+        return fullRows;
+    }
+
+    /**
+     * Animate clearing all the given rows at once, then actually remove their nodes.
+     */
+    private void animateAndClearRows(GridPane grid, List<Integer> fullRows, Runnable onComplete) {
         List<Node> toRemove = new ArrayList<>();
+
+        // Collect all nodes in the rows that are full
         for (Node node : grid.getChildren()) {
             Integer nodeRow = GridPane.getRowIndex(node);
-            if (nodeRow != null && nodeRow == row) {
+            if (nodeRow != null && fullRows.contains(nodeRow)) {
                 toRemove.add(node);
             }
         }
-//        playerLogger.trace("Removing Elements: {}", toRemove);
-        grid.getChildren().removeAll(toRemove);
+
+        if (toRemove.isEmpty()) {
+            onComplete.run();
+            return;
+        }
+
+        // Build fade-out transitions for each block in the rows to be removed
+        List<FadeTransition> transitions = new ArrayList<>();
+        for (Node block : toRemove) {
+            FadeTransition ft = new FadeTransition(Duration.millis(200), block);
+            ft.setFromValue(1.0);
+            ft.setToValue(0.0);
+            transitions.add(ft);
+        }
+
+        // Play all fades together in parallel
+        ParallelTransition pt = new ParallelTransition();
+        pt.getChildren().addAll(transitions);
+
+        // After animation completes, remove blocks and notify callback
+        pt.setOnFinished(event -> {
+            grid.getChildren().removeAll(toRemove);
+            onComplete.run();
+        });
+
+        pt.play();
     }
-    
+
     /**
-     * Shift all rows above the cleared row down by one
+     * Shift all rows above the *highest cleared row* downward by one for each cleared row.
      */
-    private void shiftRowsDown(GridPane grid, int clearedRow) {
-        playerLogger.trace("Shifting Rows Down to: {}", clearedRow);
-        for (Node node : grid.getChildren()) {
-            Integer nodeRow = GridPane.getRowIndex(node);
-            if (nodeRow != null && nodeRow < clearedRow) {
-                GridPane.setRowIndex(node, nodeRow + 1);
+    private void shiftRowsDown(GridPane grid, List<Integer> clearedRows) {
+        // We process rows in ascending order to avoid messing up indices as we shift
+        for (Integer clearedRow : clearedRows) {
+            for (Node node : grid.getChildren()) {
+                Integer nodeRow = GridPane.getRowIndex(node);
+                if (nodeRow != null && nodeRow < clearedRow) {
+                    GridPane.setRowIndex(node, nodeRow + 1); // shift down one
+                }
             }
         }
     }
-    
+
     /**
-     * Clear all full rows and update score
-     * @param grid The {@code GridPane} to check and clear Full Rows from
-     * @return
-     *     {@code true} if rows have been cleared from the given GameGrid
-     *     {@code false} if NO rows have been cleared from the given GameGrid
+     * Update score and level based on the number of cleared rows.
+     */
+    private void updateScoreAndLevel(int rowsCleared) {
+        int oldScore = currentScore.getScore();
+        int addScore = 0;
+
+        // Standard Tetris scoring (customizable)
+        switch (rowsCleared) {
+            case 1 -> addScore = 100;
+            case 2 -> addScore = 150;
+            case 3 -> addScore = 200;
+            case 4 -> addScore = 250;
+        }
+
+        currentScore.processScore(addScore, rowsCleared);
+        gameState.addLinesCleared(rowsCleared);
+        calcLevel();
+
+        playerLogger.debug("Rows cleared: {}; adding: {} to score.", rowsCleared, addScore);
+        playerLogger.debug("Score updated from: {} to: {}", oldScore, currentScore.getScore());
+    }
+
+    /**
+     * Main method to find, animate, clear, shift, and score full rows.
      */
     public boolean clearFullRows(GridPane grid) {
-        playerLogger.trace("Clearing full Rows");
-        int rowsCleared = 0;
-        while (true) {
-            int fullRow = findLowestFullRow(grid);
-            if (fullRow == -1) break;
-            
-            rowsCleared++;
-            clearRow(grid, fullRow);
-            shiftRowsDown(grid, fullRow);
+        List<Integer> fullRows = findFullRows(grid);
+
+        if (fullRows.isEmpty()) {
+            playerLogger.trace("No full rows found.");
+            return false;
         }
-        
-        if (rowsCleared > 0) {
-            int oldScore = currentScore.getScore();
-            int addScore = 0;
-            switch (rowsCleared) {
-                case 1 -> addScore = 100;
-                case 2 -> addScore = 150;
-                case 3 -> addScore = 200;
-                case 4 -> addScore = 250;
-            }
-            currentScore.processScore(addScore, rowsCleared);
-            gameState.addLinesCleared(rowsCleared);
-            calcLevel();
-            playerLogger.debug("Rows cleared: {}; adding: {} to score.", rowsCleared, addScore);
-            playerLogger.debug("Score updated from: {} to: {}", oldScore, currentScore.getScore());
-            return true;
-        }
-        playerLogger.trace("No full Rows found.");
-        return false;
+
+        playerLogger.trace("Clearing full rows: {}", fullRows);
+
+        // Animate → then remove → then shift → then update score/level
+        animateAndClearRows(grid, fullRows, () -> {
+            shiftRowsDown(grid, fullRows);
+            updateScoreAndLevel(fullRows.size());
+        });
+
+        return true;
     }
 
     private void calcLevel() {

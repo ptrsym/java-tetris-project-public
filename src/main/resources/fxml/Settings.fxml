@@ -15,76 +15,92 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane fx:id="screenSettings" alignment="TOP_LEFT" minHeight="484.0" minWidth="435.0" styleClass="background" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.SettingsView">
+<StackPane fx:id="screenSettings" alignment="TOP_LEFT" minHeight="512.0" minWidth="435.0" prefHeight="620.0" prefWidth="490.0" styleClass="background" xmlns="http://javafx.com/javafx/21.0.8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.SettingsView">
     <children>
       <VBox alignment="TOP_CENTER" spacing="20.0" StackPane.alignment="CENTER">
          <children>
-                <Label alignment="CENTER" styleClass="text-title" text="Settings" textAlignment="CENTER" />
-                <GridPane alignment="CENTER" hgap="15.0" vgap="5.0">
-                    <columnConstraints>
-                        <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" />
-                        <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" />
-                    </columnConstraints>
-                    <rowConstraints>
-                        <RowConstraints fillHeight="false" valignment="CENTER" vgrow="SOMETIMES" />
+            <VBox alignment="CENTER">
+               <children>
+                      <Label alignment="CENTER" styleClass="text-title" text="Settings" textAlignment="CENTER">
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="20.0" right="20.0" top="20.0" />
+                     </VBox.margin>
+                  </Label>
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" VBox.vgrow="ALWAYS">
+               <children>
+                      <GridPane alignment="CENTER" hgap="15.0" vgap="5.0" VBox.vgrow="ALWAYS">
+                          <columnConstraints>
+                              <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" />
+                              <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" />
+                          </columnConstraints>
+                          <rowConstraints>
+                              <RowConstraints fillHeight="false" valignment="CENTER" vgrow="SOMETIMES" />
+                              <RowConstraints fillHeight="false" vgrow="SOMETIMES" />
+                              <RowConstraints fillHeight="false" vgrow="SOMETIMES" />
+                              <RowConstraints fillHeight="false" vgrow="SOMETIMES" />
+                              <RowConstraints fillHeight="false" vgrow="SOMETIMES" />
+                              <RowConstraints fillHeight="false" vgrow="SOMETIMES" />
+                              <RowConstraints fillHeight="false" vgrow="SOMETIMES" />
+                              <RowConstraints fillHeight="false" vgrow="SOMETIMES" />
+                              <RowConstraints fillHeight="false" vgrow="SOMETIMES" />
                         <RowConstraints fillHeight="false" vgrow="SOMETIMES" />
-                        <RowConstraints fillHeight="false" vgrow="SOMETIMES" />
-                        <RowConstraints fillHeight="false" vgrow="SOMETIMES" />
-                        <RowConstraints fillHeight="false" vgrow="SOMETIMES" />
-                        <RowConstraints fillHeight="false" vgrow="SOMETIMES" />
-                        <RowConstraints fillHeight="false" vgrow="SOMETIMES" />
-                        <RowConstraints fillHeight="false" vgrow="SOMETIMES" />
-                        <RowConstraints fillHeight="false" vgrow="SOMETIMES" />
-                  <RowConstraints fillHeight="false" vgrow="SOMETIMES" />
-                    </rowConstraints>
-                    <children>
-                        <Label alignment="CENTER_RIGHT" styleClass="text-heading" text="Start Level" textAlignment="CENTER" />
-                        <Slider fx:id="settingStartLevel" majorTickUnit="1.0" max="10.0" maxWidth="300.0" min="1.0" minWidth="250.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="1.0" GridPane.columnIndex="1" />
-                        <Label alignment="CENTER_RIGHT" styleClass="text-heading" text="Music" textAlignment="CENTER" GridPane.rowIndex="1" />
-                        <CheckBox fx:id="settingMusicEnabled" mnemonicParsing="false" onAction="#musicEnableCheckbox" selected="true" styleClass="text-setting-option" text="Enabled" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <Label alignment="CENTER_RIGHT" layoutX="206.0" styleClass="text-heading" text="Music Volume" textAlignment="CENTER" GridPane.rowIndex="2" />
-                        <Slider fx:id="settingMusicVolume" blockIncrement="2.0" layoutX="334.0" minorTickCount="5" showTickLabels="true" showTickMarks="true" snapToTicks="true" stylesheets="@../css/Defaults.css" value="100.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                        <Label alignment="CENTER_RIGHT" styleClass="text-heading" text="Sound FX" textAlignment="CENTER" GridPane.rowIndex="3" />
-                        <CheckBox fx:id="settingSoundFXEnabled" mnemonicParsing="false" onAction="#soundFXEnableCheckbox" selected="true" styleClass="text-setting-option" text="Enabled" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                        <Label alignment="CENTER_RIGHT" layoutX="163.0" styleClass="text-heading" text="Sound FX Volume" textAlignment="CENTER" GridPane.rowIndex="4" />
-                        <Slider fx:id="settingSoundFXVolume" blockIncrement="2.0" layoutX="334.0" minorTickCount="5" showTickLabels="true" showTickMarks="true" snapToTicks="true" stylesheets="@../css/Defaults.css" value="100.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                        <Label alignment="CENTER_RIGHT" styleClass="text-heading" text="Field Width" textAlignment="CENTER" GridPane.rowIndex="5" />
-                        <Slider fx:id="settingFieldWidth" blockIncrement="1.0" majorTickUnit="1.0" max="15.0" min="5.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" snapToTicks="true" stylesheets="@../css/Defaults.css" value="10.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                        <Label alignment="CENTER_RIGHT" layoutX="166.0" styleClass="text-heading" text="Field Height" textAlignment="CENTER" GridPane.rowIndex="6" />
-                        <Slider fx:id="settingFieldHeight" blockIncrement="1.0" layoutX="334.0" majorTickUnit="1.0" max="30.0" min="15.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" snapToTicks="true" stylesheets="@../css/Defaults.css" value="20.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                        <Label alignment="CENTER_RIGHT" styleClass="text-heading" text="Extended Mode" textAlignment="CENTER" GridPane.rowIndex="7" />
-                        <CheckBox fx:id="settingExtendedPlayEnabled" mnemonicParsing="false" onAction="#extendedModeEnableCheckbox" styleClass="text-setting-option" text="Enabled" GridPane.columnIndex="1" GridPane.rowIndex="7" />
-                        <Label alignment="CENTER_RIGHT" styleClass="text-heading" text="Player 1 Type" textAlignment="CENTER" GridPane.rowIndex="8" />
-                  <HBox fx:id="player1RadioGroup" layoutX="155.0" layoutY="340.0" spacing="15.0" GridPane.columnIndex="1" GridPane.rowIndex="8">
-                     <children>
-                        <RadioButton mnemonicParsing="false" selected="true" text="Human">
-                           <toggleGroup>
-                              <ToggleGroup fx:id="player1ToggleGroup" />
-                           </toggleGroup>
-                        </RadioButton>
-                        <RadioButton mnemonicParsing="false" text="AI" toggleGroup="$player1ToggleGroup" />
-                        <RadioButton mnemonicParsing="false" text="External" toggleGroup="$player1ToggleGroup" />
-                     </children>
-                  </HBox>
-                  <Label alignment="CENTER_RIGHT" layoutX="41.0" layoutY="309.0" styleClass="text-heading" text="Player 2 Type" textAlignment="CENTER" GridPane.rowIndex="9" />
-                  <HBox fx:id="player2RadioGroup" spacing="15.0" GridPane.columnIndex="1" GridPane.rowIndex="9">
-                     <children>
-                        <RadioButton mnemonicParsing="false" selected="true" text="Human">
-                           <toggleGroup>
-                              <ToggleGroup fx:id="player2ToggleGroup" />
-                           </toggleGroup>
-                        </RadioButton>
-                        <RadioButton mnemonicParsing="false" text="AI" toggleGroup="$player2ToggleGroup" />
-                        <RadioButton mnemonicParsing="false" text="External" toggleGroup="$player2ToggleGroup" />
-                     </children>
-                  </HBox>
-                    </children>
-                </GridPane>
-                  <Button fx:id="buttonBack" alignment="CENTER" mnemonicParsing="false" onAction="#backButtonClicked" text="Return to Main Menu" textAlignment="CENTER">
-               <VBox.margin>
-                  <Insets />
-               </VBox.margin>
-            </Button>
+                          </rowConstraints>
+                          <children>
+                              <Label alignment="CENTER_RIGHT" styleClass="text-setting-heading" text="Start Level" textAlignment="CENTER" />
+                              <Slider fx:id="settingStartLevel" majorTickUnit="1.0" max="10.0" maxWidth="300.0" min="1.0" minWidth="250.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="1.0" GridPane.columnIndex="1" />
+                              <Label alignment="CENTER_RIGHT" styleClass="text-setting-heading" text="Music" textAlignment="CENTER" GridPane.rowIndex="1" />
+                              <CheckBox fx:id="settingMusicEnabled" mnemonicParsing="false" onAction="#musicEnableCheckbox" selected="true" styleClass="text-setting-option" text="Enabled" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label alignment="CENTER_RIGHT" layoutX="206.0" styleClass="text-setting-heading" text="Music Volume" textAlignment="CENTER" GridPane.rowIndex="2" />
+                              <Slider fx:id="settingMusicVolume" blockIncrement="2.0" layoutX="334.0" minorTickCount="5" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="100.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <Label alignment="CENTER_RIGHT" styleClass="text-setting-heading" text="Sound FX" textAlignment="CENTER" GridPane.rowIndex="3" />
+                              <CheckBox fx:id="settingSoundFXEnabled" mnemonicParsing="false" onAction="#soundFXEnableCheckbox" selected="true" styleClass="text-setting-option" text="Enabled" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              <Label alignment="CENTER_RIGHT" layoutX="163.0" styleClass="text-setting-heading" text="Sound FX Volume" textAlignment="CENTER" GridPane.rowIndex="4" />
+                              <Slider fx:id="settingSoundFXVolume" blockIncrement="2.0" layoutX="334.0" minorTickCount="5" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="100.0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                              <Label alignment="CENTER_RIGHT" styleClass="text-setting-heading" text="Field Width" textAlignment="CENTER" GridPane.rowIndex="5" />
+                              <Slider fx:id="settingFieldWidth" blockIncrement="1.0" majorTickUnit="1.0" max="15.0" min="5.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" snapToTicks="true" value="10.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                              <Label alignment="CENTER_RIGHT" layoutX="166.0" styleClass="text-setting-heading" text="Field Height" textAlignment="CENTER" GridPane.rowIndex="6" />
+                              <Slider fx:id="settingFieldHeight" blockIncrement="1.0" layoutX="334.0" majorTickUnit="1.0" max="30.0" min="15.0" minorTickCount="0" showTickLabels="true" showTickMarks="true" snapToTicks="true" styleClass="text-setting-option" value="20.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                              <Label alignment="CENTER_RIGHT" styleClass="text-setting-heading" text="Extended Mode" textAlignment="CENTER" GridPane.rowIndex="7" />
+                              <CheckBox fx:id="settingExtendedPlayEnabled" mnemonicParsing="false" onAction="#extendedModeEnableCheckbox" styleClass="text-setting-option" text="Enabled" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                              <Label alignment="CENTER_RIGHT" styleClass="text-setting-heading" text="Player 1 Type" textAlignment="CENTER" GridPane.rowIndex="8" />
+                        <HBox fx:id="player1RadioGroup" layoutX="155.0" layoutY="340.0" spacing="15.0" GridPane.columnIndex="1" GridPane.rowIndex="8">
+                           <children>
+                              <RadioButton mnemonicParsing="false" selected="true" styleClass="text-setting-option" text="Human">
+                                 <toggleGroup>
+                                    <ToggleGroup fx:id="player1ToggleGroup" />
+                                 </toggleGroup>
+                              </RadioButton>
+                              <RadioButton mnemonicParsing="false" styleClass="text-setting-option" text="AI" toggleGroup="$player1ToggleGroup" />
+                              <RadioButton mnemonicParsing="false" styleClass="text-setting-option" text="External" toggleGroup="$player1ToggleGroup" />
+                           </children>
+                        </HBox>
+                        <Label alignment="CENTER_RIGHT" layoutX="41.0" layoutY="309.0" styleClass="text-setting-heading" text="Player 2 Type" textAlignment="CENTER" GridPane.rowIndex="9" />
+                        <HBox fx:id="player2RadioGroup" spacing="15.0" GridPane.columnIndex="1" GridPane.rowIndex="9">
+                           <children>
+                              <RadioButton mnemonicParsing="false" selected="true" styleClass="text-setting-option" text="Human">
+                                 <toggleGroup>
+                                    <ToggleGroup fx:id="player2ToggleGroup" />
+                                 </toggleGroup>
+                              </RadioButton>
+                              <RadioButton mnemonicParsing="false" styleClass="text-setting-option" text="AI" toggleGroup="$player2ToggleGroup" />
+                              <RadioButton mnemonicParsing="false" styleClass="text-setting-option" text="External" toggleGroup="$player2ToggleGroup" />
+                           </children>
+                        </HBox>
+                          </children>
+                      </GridPane>
+               </children>
+            </VBox>
+            <VBox alignment="CENTER">
+               <children>
+                        <Button fx:id="buttonBack" alignment="CENTER" mnemonicParsing="false" onAction="#backButtonClicked" text="Return to Main Menu" textAlignment="CENTER">
+                     <VBox.margin>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
+                     </VBox.margin>
+                  </Button>
+               </children>
+            </VBox>
          </children>
       </VBox>
     </children>

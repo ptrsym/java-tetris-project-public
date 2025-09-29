@@ -1,158 +1,194 @@
 package org.pg33.controller.ui;
 
-import org.pg33.controller.StageController;
+import javafx.scene.layout.Pane;
+import org.pg33.controller.GameController;
+import org.pg33.controller.SoundController;
+import org.pg33.controller.TimeController;
 import org.pg33.engine.TetrisGameEngine;
+import org.pg33.model.SettingsModel;
+import org.pg33.model.Sound.SoundEffect;
 import org.pg33.model.game.TetrisGameState;
 import org.pg33.model.scores.HighScoresModel;
 import org.pg33.model.tetromino.Tetromino;
 import org.pg33.view.PlayerView;
-import org.pg33.view.HighScoresView;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import static org.pg33.model.game.TetrisGameState.GameStatus.*;
+
 /**
- * Controller responsible for managing UI updates and interactions.
- * Handles updating game labels, managing screen visibility, and coordinating with PlayerView.
+ * Controller responsible for controlling and co-ordinating the players game.
+ * <p>
+ * Co-ordinates between the PlayerView, TetrisGameEngine, TimeController, TetrisGameState.
  */
 public class PlayerController {
-    private static final Logger logger = LoggerFactory.getLogger(PlayerController.class);
-    
-    private PlayerView playerView;
-    private TetrisGameState gameState;
-    private TetrisGameEngine gameEngine;
-    private HighScoresView highScoresView;
-    private final HighScoresModel highScoresModel = HighScoresModel.getInstance();
-    
-    public PlayerController(StageController stageController, int player) {
-        this.gameState = new TetrisGameState();
-        this.gameEngine = new TetrisGameEngine();
-        if (player == 1) {
-            this.playerView = stageController.player1View.getGameView();
-        } else if (player == 2) {
-            this.playerView = stageController.player2View.getGameView();
-        }
-        this.playerView = stageController.player1View.getGameView();
-        this.highScoresView = stageController.highScoresView.getHighScoresView();
-    }
-    
     /**
-     * Initialize the game UI for a new game
+     * The Logger for this class.
+     * <p>
+     * The Logger uses org.slf4j.LoggerFactory and logback.xml to enable the class to log events using the Class,
+     * and Method name where the logger is used.<p>
+     * Usage: {@code logger.{LogLevel}("String to send to log.");}<br>
+     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<p>
+     * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
-    public void initializeGameUI(Tetromino tetromino) {
-        playerView.initGame();
-        updateAllLabels();
-        playerView.showTetromino(tetromino);
-        gameState.setGameGrid(playerView.getGameGrid());
-        gameEngine.setGameGrid(playerView.getGameGrid());
-        configureNextGrid();
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    private final PlayerView playerView;
+    private final TetrisGameState gameState;
+    private final TetrisGameEngine gameEngine;
+    private final TimeController timeController;
+    private final GameController gameController;
+    /**
+     * Local Logger to print the Player Number in logs to distinguish errors between players.
+     * <p>
+     * The Logger {@code logger}, is still used at the class level.
+     */
+    private final Logger playerLogger;
+    private final HighScoresModel highScoresModel;
+
+    /**
+     * Creates a PlayerController for the Player Number Given and setups required Objects for the Game to play.
+     * @param gameController The GameController for the Players current Game.
+     * @param playerView The PlayerView for the Player
+     * @param playerNo The Number for the Player
+     * @param playerType The Player Type for the Player
+     * @param gameGridCols The number of columns wide the GameGrid will be
+     * @param gameGridRows The number of rows high the GameGrid will be
+     */
+    public PlayerController(
+            GameController gameController,
+            PlayerView playerView,
+            int playerNo, String playerType,
+            int gameGridCols,
+            int gameGridRows)
+    {
+        logger.debug("Creating Player {} PlayerController.", playerNo);
+        this.gameController = gameController;
+        this.gameState = new TetrisGameState(playerNo, playerType, gameGridCols, gameGridRows);
+        this.playerLogger = LoggerFactory.getLogger(this.getClass() + ": " + getPlayerNo());
+        this.gameEngine = new TetrisGameEngine(this, gameState );
+        this.timeController = new TimeController(this, this.gameState.getStartLevel());
+        this.playerView = playerView;
+        this.playerView.injectPlayerController(this);
+        this.playerView.injectGameController(gameController);
+        this.highScoresModel = HighScoresModel.getInstance();
+
+        playerLogger.debug("Player Controller created: {}", this);
+        playerLogger.trace("{} - GameController: {}", this, this.gameController);
+        playerLogger.trace("{} - gameState: {}", this, this.gameState);
+        playerLogger.trace("{} - gameEngine: {}", this, this.gameEngine);
+        playerLogger.trace("{} - TimeController: {}", this, this.timeController);
+        playerLogger.trace("{} - PlayerView: {}", this,this. playerView);
     }
 
     /**
-     * Update all game labels with current state
+     * Creates a PlayerController for the Player Number Given and setups required Objects for the Game to play.
+     * @param gameController The GameController for the Players current Game.
+     * @param playerView The PlayerView for the Player
+     * @param playerNo The Number for the Player
      */
-    public void updateAllLabels() {
-        updateScoreLabel(gameState.getScoreValue());
-        updateLinesClearedLabel(gameState.getLinesClearedString());
-        updatePlayerNameLabel(gameState.getPlayerName());
-        updatePlayerTypeLabel(gameState.getPlayerType());
+    public PlayerController(
+            GameController gameController,
+            PlayerView playerView,
+            int playerNo)
+    {
+        logger.debug("Creating Player {} from SettingsModel PlayerController.", playerNo);
+        this.gameController = gameController;
+        this.gameState = new TetrisGameState(playerNo, SettingsModel.getInstance());
+        this.playerLogger = LoggerFactory.getLogger(this.getClass() + ": " + getPlayerNo());
+        this.gameEngine = new TetrisGameEngine(this, gameState);
+        this.timeController = new TimeController(this, this.gameState.getStartLevel());
+        this.playerView = playerView;
+        this.playerView.injectPlayerController(this);
+        this.playerView.injectGameController(gameController);
+        this.highScoresModel = HighScoresModel.getInstance();
+
+        playerLogger.debug("Player Controller created: {}", this);
+        playerLogger.trace("{} - GameController: {}", this, this.gameController);
+        playerLogger.trace("{} - gameState: {}", this, this.gameState);
+        playerLogger.trace("{} - gameEngine: {}", this, this.gameEngine);
+        playerLogger.trace("{} - TimeController: {}", this, this.timeController);
+        playerLogger.trace("{} - PlayerView: {}", this,this. playerView);
     }
-    
+
+
     /**
-     * Update the current score label
-     */
-    public void updateScoreLabel(int score) {
-        playerView.setCurrentScoreLabel(String.valueOf(score));
-    }
-    
-    /**
-     * Update the lines cleared label
-     */
-    public void updateLinesClearedLabel(String linesCleared) {
-        playerView.setLinesClearedLabel(linesCleared);
-    }
-    
-    /**
-     * Update the current level label
+     * Updates the current level label in the GameDetails Pane.
+     * @param level The current Game level to update the Level Label to as a {@code String}
      */
     public void updateLevelLabel(String level) {
-        playerView.setCurrentLevelLabel(level);
+        playerView.setPlayerGameLevelLabel(level);
     }
-    
+
+    // Game state management methods
     /**
-     * Update the player name labels
+     * Initialize the game UI for a new game.
      */
-    public void updatePlayerNameLabel(String playerName) {
-        playerView.setPlayerNameLabel(playerName);
-        playerView.setCurrentPlayerNameLabel(playerName);
+    public void initializeGameUI() {
+        playerLogger.debug("Initializing Player {} Game UI.", getPlayerNo());
+        playerView.initGameUI();
+        playerView.reconfigureGameGrid(gameState.getGameGridCols(), gameState.getGameGridRows());
+        playerView.showTetromino(getActiveTetromino());
+        gameState.setGameGrid(playerView.getGameGrid());
+        gameEngine.setGameGrid(playerView.getGameGrid());
+        playerView.reconfigureNextGrid(gameState.getNextTetromino());
     }
 
     /**
-     * Update the player type label
+     * Resets Players GameState for a new game.
      */
-    public void updatePlayerTypeLabel(String type) {
-        playerView.setCurrentPlayerTypeLabel(type);
+    public void restartGame() {
+        playerLogger.debug("Restarting Player {} Game.", getPlayerNo());
+        stopGameTime();
+        gameState.restartGame();
+        timeController.updateInterval(gameState.getStartLevel());
     }
 
     /**
-     * Configure the game grid for a new game
+     * Triggers the Player game to start.
      */
-    public void configureGameGrid(int cols, int rows, Tetromino activeTetromino) {
-        playerView.reconfigureGameGrid(cols, rows, activeTetromino);
+    public void startGame() {
+        playerLogger.debug("Start Game.");
+        gameState.setPlayerName(getPlayerName());
+        gameState.setGameStatus(PLAYING);
+        timeController.start();
     }
-    
-    /**
-     * Configure the next block grid
-     */
-    public void configureNextGrid() {
-        playerView.reconfigureNextGrid(gameEngine.getNextTetromino());
-    }
-    
-    /**
-     * Update the visual position of the active tetromino
-     */
-    public void updateTetrominoPosition(String direction) {
-        // Delegate to game view - this could be enhanced to be more generic
-        // For now, maintaining compatibility with existing PlayerView method
-        if (playerView instanceof PlayerView) {
-            // We need to access the updateActiveTetrominoOnGrid method
-            // This might need to be refactored further to make it more generic
-        }
-    }
-    
-    /**
-     * Show a tetromino on the game grid
-     */
-    public void showTetromino(Tetromino tetromino) {
-        playerView.showTetromino(tetromino);
-    }
-    
-    /**
-     * Set focus on the game grid
-     */
-    public void setGameGridFocus() {
-        playerView.getFocusGameGrid();
-    }
-    
+
     /**
      * Handle pause game UI changes
      */
     public void pauseGame() {
+        playerLogger.debug("Pause Game.");
         playerView.pauseGame();
+        gameState.setGameStatus(PAUSED);
     }
     
     /**
      * Handle resume game UI changes
      */
     public void resumeGame() {
+        playerLogger.debug("Resume Game.");
         playerView.resumeGame();
+        gameState.setGameStatus(PLAYING);
+    }
+
+    /**
+     * Handle Game Over UI changes
+     */
+    public void gameOver() {
+        playerLogger.debug("Game Over!");
+        gameState.setGameStatus(GAME_OVER);
+        timeController.stop();
     }
     
     /**
      * Handle game over scenario
+     * @param isNewHighScore {@code boolean} indicating whether a new High Score was achieved or not.
      */
-    public void handleGameOver(TetrisGameState gameState, boolean isNewHighScore) {
+    public void handleGameOver(boolean isNewHighScore) {
+        playerLogger.debug("Handling Game Over.");
         if (isNewHighScore) {
-            handleNewHighScore(gameState);
+            handleNewHighScore();
         }
         playerView.gameOver(isNewHighScore);
     }
@@ -160,24 +196,25 @@ public class PlayerController {
     /**
      * Handle new high score scenario
      */
-    private void handleNewHighScore(TetrisGameState gameState) {
+    private void handleNewHighScore() {
         String playerName = gameState.getPlayerName();
-        int score = gameState.getScoreValue();
-        
-        logger.debug("New High Score by {}!!! Score: {}", playerName, score);
-        
-        int position = highScoresModel.addHighScore(playerName, score);
-        //TODO: Move updating the HighScores out of PlayerController
-        highScoresView.updateHighScores(highScoresModel.getHighScores());
-        
+        String type = gameState.getPlayerType();
+        int score = gameState.getCurrentScore();
+        playerLogger.debug("Handling New High Score by {}!!! Score: {}", playerName, score);
+
+        //Add the new High Score to the HighScoresModel
+        int position = highScoresModel.addHighScore(playerName, score, type);
+
+        //Update the HighScore Game Over screen to display the new High Score and it's position
         String scoreText = formatScorePosition(position, score);
-        playerView.setPlayerScoreLabel(scoreText);
+        playerView.setPlayerHighScoreScoreLabel(scoreText);
     }
     
     /**
      * Format the score position text (1st, 2nd, 3rd, etc.)
      */
     private String formatScorePosition(int position, int score) {
+        playerLogger.debug("Formatting Score Position.");
         String suffix = switch (position) {
             case 1 -> "st";
             case 2 -> "nd";
@@ -186,35 +223,295 @@ public class PlayerController {
         };
         return position + suffix + ": " + score;
     }
-    
+
+    /**
+     * Uses the GameEngine to check if the given position and shape would collide with existing blocks or boundaries
+     * @param x The {@code x} value of the Tetromino which corresponds to the Column on the grid
+     * @param y The {@code y} value of the Tetromino which corresponds to the Row on the grid
+     * @param blockShape The {@code blockShape} value of the Tetromino which defines the block locations of the Tetromino's Shape
+     * @return
+     *     {@code true} if Tetromino has no Collision
+     *     {@code false} if Tetromino Collides when trying to move
+     */
+    public boolean checkBlockCollision(int x, int y, Pane[][] blockShape) {
+        playerLogger.trace("Checking for collision.");
+        return gameEngine.checkCollision(x, y, blockShape);
+    }
+
+    // Delegation methods for compatibility with existing TimeController
+
+    /**
+     * Gets the Active Tetromino for the player from the Players GameState.
+     * @return
+     * The Active Tetromino
+     */
+    public Tetromino getActiveTetromino() {
+        playerLogger.trace("Getting Active Tetromino.");
+        return gameState.getActiveTetromino();
+    }
+
+    /**
+     * Sets the Active Tetromino in position on the Game Grid once it is unable to move down further, and Triggers creation of new Tetromino.
+     */
+    public void setTetrominoPosition() {
+        playerLogger.info("Piece hit bottom or another piece - spawning new one.");
+        boolean isRowsCleared = gameEngine.clearFullRows(gameState.getGameGrid().getGrid());
+        SoundController.getInstance().playEffect(SoundController.Effect.CLICK);
+
+        if (isRowsCleared) {
+            playerLogger.debug("Rows have been cleared");
+            playerView.setPlayerGameScoreLabel(String.valueOf(gameState.getCurrentScoreString()));
+            playerView.setPlayerGameLinesClearedLabel(gameState.getLinesClearedString());
+            SoundController.getInstance().playEffect(SoundController.Effect.FEEDBACK);
+        }
+
+        if (!gameEngine.spawnNextTetromino()) {
+            playerLogger.debug("Unable to add new Tetromino to Game Grid. GameOver!");
+            endGame();
+        } else {
+            if (gameState.isCreateTetrominoRequired()) {
+                playerLogger.debug("New Tetromino Required. Tetrominos array size: {}", gameState.getTetrominosSize());
+                gameController.createNewTetromino();
+            }
+            playerLogger.debug("New Tetromino Not Required. Tetrominos array size: {}", gameState.getTetrominosSize());
+            playerView.showTetromino(getActiveTetromino());
+            playerView.reconfigureNextGrid(gameState.getNextTetromino());
+        }
+        timeController.resetTicks();
+    }
+
+    /**
+     * Updates the position of the Active Tetromino on the current Game Grid.
+     * @param direction
+     * The direction to move the Tetromino
+     */
+    public void updateActiveTetrominoOnGrid(String direction) {
+        playerLogger.trace("Updating Tetromino to move: {}", direction);
+        // For compatibility with existing TimeController - delegate to UI
+        // This could be improved by having the engine handle visual updates directly
+        Tetromino tetromino = getActiveTetromino();
+
+        switch (direction) {
+            case "down" -> {
+                tetromino.setY(tetromino.getY());
+                for (javafx.scene.layout.Pane block : tetromino.getShapePanes()) {
+                    int currentRow = javafx.scene.layout.GridPane.getRowIndex(block);
+                    javafx.scene.layout.GridPane.setRowIndex(block, currentRow + 1);
+                }
+            }
+            case "left" -> {
+                tetromino.setX(tetromino.getX());
+                for (javafx.scene.layout.Pane block : tetromino.getShapePanes()) {
+                    int currentCol = javafx.scene.layout.GridPane.getColumnIndex(block);
+                    javafx.scene.layout.GridPane.setColumnIndex(block, currentCol - 1);
+                }
+            }
+            case "right" -> {
+                tetromino.setX(tetromino.getX());
+                for (javafx.scene.layout.Pane block : tetromino.getShapePanes()) {
+                    int currentCol = javafx.scene.layout.GridPane.getColumnIndex(block);
+                    javafx.scene.layout.GridPane.setColumnIndex(block, currentCol + 1);
+                }
+            }
+        }
+    }
+
+    /**
+     * Adds the given Tetromino to the Tetrominos Array in the Players Game State.
+     * @param tetromino
+     * the New Tetromino to add
+     */
+    public void addNewTetromino(Tetromino tetromino) {
+        gameState.addNewTetromino(tetromino);
+        playerLogger.debug("New Tetromino added to GameState Tetromino's array: {}", tetromino);
+    }
+
+    /**
+     * Trigger Game Over when a new Tetromino can not be added to the Game Grid
+     */
+    public void endGame() {
+        boolean isNewHighScore = isNewHighScore(gameState.getCurrentScore());
+
+        if (isNewHighScore) {
+            playerLogger.debug("End Game, HighScore.");
+            gameOver();
+            handleGameOver(true);
+            SoundEffect.EffectSound.GAME_OVER_HIGH_SCORE.play();
+        } else {
+            playerLogger.debug("End Game.");
+            gameOver();
+            handleGameOver(false);
+            SoundEffect.EffectSound.GAME_OVER.play();
+        }
+    }
+
+    //Methods: Movement
+    /**
+     * Attempts to move the Active Tetromino Left on the Game Grid.
+     */
+    public void moveLeft() {
+        playerLogger.trace("Player {} move left.", getPlayerNo());
+        if (gameEngine.moveLeft()) {
+            updateActiveTetrominoOnGrid("left");
+        }
+    }
+
+    /**
+     * Attempts to move the Active Tetromino Right on the Game Grid.
+     */
+    public void moveRight() {
+        playerLogger.trace("Player {} move right.", getPlayerNo());
+        if (gameEngine.moveRight()) {
+            updateActiveTetrominoOnGrid("right");
+        }
+    }
+
+    /**
+     * Attempts to move the Active Tetromino Down on the Game Grid.
+     */
+    public void moveDown() {
+        playerLogger.trace("Player {} move down.", getPlayerNo());
+        if (gameEngine.moveDown()) {
+            updateActiveTetrominoOnGrid("down");
+        } else {
+            setTetrominoPosition();
+        }
+    }
+
+    /**
+     * Attempts to rotate the Active Tetromino on the Game Grid.
+     */
+    public void rotate() {
+        playerLogger.trace("Player {} move rotate.", getPlayerNo());
+        gameEngine.rotate();
+    }
+
+    /**
+     * Drops the Active Tetromino to the lowest row on the Game Grid.
+     */
+    public void drop() {
+        playerLogger.trace("Player {} move drop.", getPlayerNo());
+        // Drop the piece step by step, updating UI for each movement
+        while (gameEngine.moveDown()) {
+            updateActiveTetrominoOnGrid("down");
+        }
+        // Once the piece can't move down anymore, lock it in place
+        setTetrominoPosition();
+    }
+
+
+    //Methods:
     /**
      * Check if current score qualifies as a high score
+     * @param score The Players score to check
+     * @return
+     *     {@code true} if score is a new HighScore
+     *     {@code false} if score is NOT a new HighScore
      */
     public boolean isNewHighScore(int score) {
+        playerLogger.debug("Checking if a new High Score has been reached.");
         return highScoresModel.checkHighScore(score);
     }
     
     /**
-     * Get the player name from the UI
+     * Returns the player name from the Players GameState as a {@code String}.
+     * @return
+     *     The Players Name as a {@code String}
      */
     public String getPlayerName() {
-        return playerView.getPlayerNameLabel();
-    }
-    
-    // Getters for injected dependencies
-    public PlayerView getGameView() {
-        return playerView;
+        return gameState.getPlayerName();
     }
 
-    public PlayerView getPlayerView() {
-        return playerView;
+    /**
+     * Set the player name in the Players GameState as a {@code String}.
+     * @param playerName The Players Name as a {@code String}
+     */
+    public void setPlayerName(String playerName) {
+        gameState.setPlayerName(playerName);
     }
 
-    public TetrisGameState getGameState() {
-        return gameState;
+    /**
+     * Returns the player number from the Players GameState.
+     * @return
+     *     The Players Number as an {@code int}
+     */
+    public int getPlayerNo() {
+        return gameState.getPlayerNo();
     }
 
-    public TetrisGameEngine getGameEngine() {
-        return gameEngine;
+    /**
+     * Returns the player name from the Players GameState as a {@code String}.
+     * @return
+     *     The Players Player Type as a {@code String}
+     */
+    public String getPlayerType() {
+        return gameState.getPlayerType();
+    }
+
+    // Getters for compatibility
+    /**
+     * Returns the number of line cleared by the player number from the Players GameState as an {@code int}.
+     * @return
+     *     The number of line cleared as an {@code int}
+     */
+    public Integer getLinesCleared() {
+        return gameState.getLinesCleared();
+    }
+
+    /**
+     * Returns the number of line cleared by the player number from the Players GameState as a {@code String}.
+     * @return
+     *     The number of line cleared as a {@code String}
+     */
+    public String getLinesClearedString() {
+        return gameState.getLinesClearedString();
+    }
+
+    /**
+     * Returns the current level of the Players Game from the Players GameState as a {@code String}.
+     * @return
+     *     The current game level as a {@code String}
+     */
+    public String getLevelString() {
+        return String.valueOf(gameState.getCurrentLevel());
+    }
+
+    /**
+     * Returns the Players current score from the Players GameState as a {@code String}.
+     * @return
+     *     The Players current score as a {@code String}
+     */
+    public String getScoreString() {
+        return gameState.getCurrentScoreString();
+    }
+
+    /**
+     * Returns the Players Game's current play Status.
+     * @return The {@code GameStatus Enum} of the Players current Game
+     */
+    public TetrisGameState.GameStatus getGameStatus() {
+        return gameState.getGameStatus();
+    }
+
+    /**
+     * Stops the TimeController for the Players current Game.
+     */
+    public void stopGameTime() {
+        timeController.stop();
+        timeController.resetTicks();
+    }
+
+    /**
+     * Check if the Players Game is in a Game Over State.
+     * @return
+     *     {@code true} if Game Over
+     *     {@code false} if NOT Game Over
+     */
+    public boolean isGameOver() {
+        return  gameState.isGameOver();
+    }
+
+    public void updateTimeControllerInterval(int newLevel) {
+        timeController.updateInterval(newLevel);
     }
 }

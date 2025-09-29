@@ -6,6 +6,7 @@ org.pg33.engine
 org.pg33.model
 org.pg33.model.game
 org.pg33.model.grid
+org.pg33.model.pane
 org.pg33.model.scores
 org.pg33.model.tetromino
 org.pg33.util

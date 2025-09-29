@@ -16,11 +16,11 @@ import java.util.Collections;
 public class HighScoresModel {
     /**
      * The Logger for this class.
-     * <br><br>
+     * <p>
      * The Logger uses org.slf4j.LoggerFactory and logback.xml to enable the class to log events using the Class,
-     * and Method name where the logger is used.<br><br>
+     * and Method name where the logger is used.<p>
      * Usage: {@code logger.{LogLevel}("String to send to log.");}<br>
-     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<br><br>
+     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<p>
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     private static final Logger logger = LoggerFactory.getLogger(HighScoresModel.class);
@@ -52,17 +52,17 @@ public class HighScoresModel {
 
     /**
      * This Method is used to add new high scores to the High Score table.
-     * <br><br>
+     * <p>
      * After a new HighScore has been added to the ArrayList, it is sorted, then the lowest score is removed. Only 10
      * High Scores are kept.
-     * <br><br>
      *
      * @param name  The name of the player that achieved the High Score
      * @param score The score the player achieved
+     * @param type The Player Type of the player that achieved the High Score
      * @return The Integer of the position of the newly created High Score
      */
-    public int addHighScore(String name, Integer score) {
-        HighScore newScore = new HighScore(name, score);
+    public int addHighScore(String name, Integer score, String type) {
+        HighScore newScore = new HighScore(name, score, type);
 
         this.highScores.add(newScore);
         logger.info("New High Score Added: {}", newScore);
@@ -79,7 +79,7 @@ public class HighScoresModel {
 
     /**
      * This Method is used to load the High Score from the Tetris-HighScores.json file and sort them.
-     * <br><br>
+     * <p>
      * The Tetris-HighScores.json can either be the internal resource file, or a file saved in the same directory as this Application.
      * After loading the JSON String it will use gson to create the ArrayList of HighScore entries used for the High Scores Screen.
      */
@@ -133,7 +133,7 @@ public class HighScoresModel {
      */
     public Boolean checkHighScore(Integer score) {
         for (Integer highScore : getScores()) {
-            if (score >= highScore) {
+            if (score > highScore) {
                 return true;
             }
         }

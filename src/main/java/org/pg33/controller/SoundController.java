@@ -4,6 +4,9 @@ import org.pg33.model.SettingsModel;
 import javafx.scene.media.AudioClip;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import org.pg33.model.game.TetrisGameState;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.net.URL;
 import java.util.EnumMap;
@@ -15,6 +18,16 @@ import java.util.Objects;
  */
 
 public class SoundController {
+    /**
+     * The Logger for this class.
+     * <p>
+     * The Logger uses org.slf4j.LoggerFactory and logback.xml to enable the class to log events using the Class,
+     * and Method name where the logger is used.<p>
+     * Usage: {@code logger.{LogLevel}("String to send to log.");}<br>
+     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<p>
+     * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
+     */
+    private static final Logger logger = LoggerFactory.getLogger(SoundController.class);
 
     private static SoundController instance;
 
@@ -25,6 +38,7 @@ public class SoundController {
      */
 
     public static SoundController getInstance() {
+        logger.debug("Getting SoundController Instance.");
         if (instance == null) instance = new SoundController();
         return instance;
     }
@@ -49,8 +63,8 @@ public class SoundController {
      *
      * @param effect the Effect enum representing the sound to play
      */
-
     public void playEffect (Effect effect) {
+        logger.debug("Playing Effect: {}", effect);
         if (!SettingsModel.getInstance().getSoundFXEnabled()) return;
 
         AudioClip clip = cache.computeIfAbsent(effect, this::load);
@@ -67,8 +81,8 @@ public class SoundController {
      * @param effect the Effect enum to load
      * @return the loaded AudioClip, or null if not found
      */
-
     private AudioClip load(Effect effect) {
+        logger.debug("Loading Effect: {}", effect);
         String path = PATHS.get(effect);
         if (path == null) return null;
 
@@ -76,6 +90,7 @@ public class SoundController {
                 getClass().getResource(path),
                 "SFX resource not found: " + path
         );
+        logger.debug("Loaded Effect: {}", effect);
         return new AudioClip(url.toExternalForm());
     }
 
@@ -92,8 +107,8 @@ public class SoundController {
      * @param track the Music enum representing the track to play
      */
 
-
     public void playMusic(Music track) {
+        logger.debug("Playing Music Track: {}", track);
         SettingsModel model = SettingsModel.getInstance();
 
         if (!model.getMusicEnabled()) {
@@ -134,6 +149,7 @@ public class SoundController {
      */
 
     private void initMediaPlayer(Music track) {
+        logger.debug("Initialising Media Player Music Track: {}", track);
         String path = MUSIC_PATHS.get(track);
         if (path == null) return;
 
@@ -150,8 +166,8 @@ public class SoundController {
      * Stops and disposes of the current music track.
      * Clears the MediaPlayer reference.
      */
-
     public void stopMusic() {
+        logger.debug("Stopping Music.");
         if (currentMusic != null) {
             currentMusic.stop();
             currentMusic.dispose();
@@ -161,36 +177,31 @@ public class SoundController {
     /**
      * Pauses the currently playing music track.
      */
-
     public void pauseMusic() {
+        logger.debug("Pausing Music.");
         if (currentMusic != null) {
             currentMusic.pause();
         }
     }
 
-
     /**
      * Resumes music playback if music is enabled.
      */
-
     public void unpauseMusic() {
+        logger.debug("Unpausing Music.");
         if (currentMusic != null && SettingsModel.getInstance().getMusicEnabled()) {
             currentMusic.play();
         }
     }
 
-
     /**
      * Updates the volume of the currently playing music track.
      * Uses the latest value from SettingsModel.
      */
-
     public void updateMusicVolume() {
+        logger.debug("Updating Music Volume.");
         if (currentMusic != null) {
             currentMusic.setVolume(SettingsModel.getInstance().getMusicVolume() / 100.0);
         }
     }
-
-
-
 }

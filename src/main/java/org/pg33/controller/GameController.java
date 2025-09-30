@@ -29,7 +29,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     static final Logger logger = LoggerFactory.getLogger(GameController.class);
-    
+
     // Composed components - no longer god object
     private TetrisInputHandler inputHandler;
     private PlayerController player1;
@@ -44,7 +44,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     // Dependencies
     private final SettingsModel settingsModel = SettingsModel.getInstance();
     private StageController stageController;
-    
+
     @FXML
     private void initialize() {
         logger.debug("GameController initialized starting game");
@@ -132,14 +132,17 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                 logger.debug("Restarting 2 Player Game.");
                 player1.restartGame();
                 player2.restartGame();
-                initGame();
+                createNewTetrominos(2);
+                setupUI(player1);
+                setupUI(player2);
             }
         } else {
             logger.debug("Restarting Game.");
             player1.restartGame();
-            initGame();
+            createNewTetrominos(2);
+            setupUI(player1);
         }
-        
+
         // Re-check AI setting after restart in case user changed settings
         if (aiManager != null) {
             boolean isPlayer1AI = "AI".equals(settingsModel.getPlayer1Type());
@@ -247,7 +250,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             SoundController.getInstance().playEffect(SoundController.Effect.FEEDBACK);
         }
     }
-    
+
     /**
      * Inject the stage controller
      */
@@ -255,7 +258,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
         this.stageController = stageController;
         logger.debug("Stage Controller Loaded: {}", this.stageController);
     }
-    
+
     // Game state management methods
     public void startGame() {
         stageController.getScene().setOnKeyPressed(event -> {

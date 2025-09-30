@@ -13,6 +13,7 @@ import javafx.scene.layout.*;
 import org.pg33.controller.GameController;
 import org.pg33.controller.StageController;
 import org.pg33.controller.ui.PlayerController;
+import org.pg33.model.game.TetrisGameState;
 import org.pg33.model.grid.GameGrid;
 import org.pg33.model.grid.NextBlockGrid;
 import org.pg33.model.tetromino.Tetromino;
@@ -372,6 +373,8 @@ public class PlayerView {
 
         playerGameNameLabel.setText(playerController.getPlayerName());
         playerHighScoreNameLabel.setText(playerController.getPlayerName());
+
+        playerController.setGameState(TetrisGameState.GameStatus.READY);
 
         gameController.startGame();
     }

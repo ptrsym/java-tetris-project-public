@@ -1,10 +1,13 @@
 package org.pg33.controller;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.input.KeyCode;
+import org.pg33.ai.AIManager;
 import org.pg33.controller.input.TetrisInputHandler;
 import org.pg33.controller.ui.PlayerController;
 import org.pg33.model.SettingsModel;
+import org.pg33.model.game.TetrisGameState;
 import org.pg33.model.tetromino.Tetromino;
 import org.pg33.model.tetromino.TetrominoFactory;
 import org.pg33.model.tetromino.TetrominoTypes;
@@ -26,35 +29,37 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     static final Logger logger = LoggerFactory.getLogger(GameController.class);
-    
+
     // Composed components - no longer god object
     private TetrisInputHandler inputHandler;
     private PlayerController player1;
     private PlayerController player2;
+    private AIManager aiManager;
 
     private boolean isPlayer2Enabled;
     private boolean pause;
 
+    private Thread gameThread1;
+    private Thread gameThread2;
     // Dependencies
     private final SettingsModel settingsModel = SettingsModel.getInstance();
     private StageController stageController;
-    
+
     @FXML
     private void initialize() {
         logger.debug("GameController initialized starting game");
         initGame();
     }
 
-
     /**
      * Initialize a new game and sets up all required components.
      */
     public void initGame() {
+
         isPlayer2Enabled = settingsModel.getExtendedPlayEnabled();
         logger.debug("Is Player 2 Enabled: {}", isPlayer2Enabled);
 
         stageController.loadGameView(isPlayer2Enabled, settingsModel.getFieldWidth(), settingsModel.getFieldHeight());
-
 
         this.player1 = new PlayerController(this,
                 stageController.getStageController().player1View,
@@ -63,6 +68,16 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                 settingsModel.getFieldWidth(),
                 settingsModel.getFieldHeight()
         );
+        //Create a runnable and it's corresponding thread
+        Runnable game1 = () -> {
+            System.out.println(Thread.currentThread().getName() + " working...");
+            // Setup UI when stage controller is available
+            Platform.runLater(() -> {
+                setupUI(player1);
+            });
+            logger.debug("{} Game initialization complete", Thread.currentThread().getName());
+        };
+        gameThread1 = new Thread(game1, "Player1");
 
         if (isPlayer2Enabled) {
             this.player2 = new PlayerController(this,
@@ -72,6 +87,16 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                     settingsModel.getFieldWidth(),
                     settingsModel.getFieldHeight()
             );
+            //Create a runnable and it's corresponding thread
+            Runnable game2 = () -> {
+                System.out.println(Thread.currentThread().getName() + " working...");
+                // Setup UI when stage controller is available
+                Platform.runLater(() -> {
+                    setupUI(player2);
+                });
+                logger.debug("{} Game initialization complete", Thread.currentThread().getName());
+            };
+            gameThread2 = new Thread(game2, "Player2");
         }
 
         createNewTetrominos(2);
@@ -79,10 +104,26 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
         // Initialize input handler
         inputHandler = new TetrisInputHandler(this);
 
-        // Setup UI when stage controller is available
-        setupUI();
+        // Initialize AI Manager after players are created
+        aiManager = new AIManager(this);
 
-        logger.debug("Game initialization complete");
+        boolean isPlayer1AI = "AI".equals(settingsModel.getPlayer1Type());
+        aiManager.registerPlayer(player1, 1, isPlayer1AI);
+
+        if (isPlayer2Enabled) {
+            boolean isPlayer2AI = "AI".equals(settingsModel.getPlayer2Type());
+            aiManager.registerPlayer(player2, 2, isPlayer2AI);
+            logger.debug("AI Manager initialized. Player1 AI: {}, Player2 AI: {}", isPlayer1AI, isPlayer2AI);
+        } else {
+            logger.debug("AI Manager initialized. Player1 AI: {}", isPlayer1AI);
+        }
+
+        //start the join the threads
+        gameThread1.start();
+
+        if(isPlayer2Enabled){
+            gameThread2.start();
+        }
     }
 
     public void restartGame() {
@@ -92,25 +133,37 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                 player1.restartGame();
                 player2.restartGame();
                 createNewTetrominos(2);
-                setupUI();
+                setupUI(player1);
+                setupUI(player2);
             }
         } else {
             logger.debug("Restarting Game.");
             player1.restartGame();
             createNewTetrominos(2);
-            setupUI();
+            setupUI(player1);
+        }
+
+        // Re-check AI setting after restart in case user changed settings
+        if (aiManager != null) {
+            boolean isPlayer1AI = "AI".equals(settingsModel.getPlayer1Type());
+            aiManager.setEnabled(1, isPlayer1AI);
+
+            if (isPlayer2Enabled) {
+                boolean isPlayer2AI = "AI".equals(settingsModel.getPlayer2Type());
+                aiManager.setEnabled(2, isPlayer2AI);
+                logger.debug("AI settings refreshed on restart. Player1 AI: {}, Player2 AI: {}", isPlayer1AI, isPlayer2AI);
+            } else {
+                logger.debug("AI settings refreshed on restart. Player1 AI: {}", isPlayer1AI);
+            }
         }
     }
 
     /**
      * Triggers set up the Game UI components for the enabled Players.
      */
-    private void setupUI() {
+    private void setupUI(PlayerController player) {
         // Initialize UI controllers for player1, and player 2 if enabled
-        player1.initializeGameUI();
-        if (isPlayer2Enabled) {
-            player2.initializeGameUI();
-        }
+        player.initializeGameUI();
         // Change to Game Screen if not already on it
         if (!stageController.isCurrentScreen("Game")){
             stageController.changeScreenTo("Game");
@@ -197,7 +250,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             SoundController.getInstance().playEffect(SoundController.Effect.FEEDBACK);
         }
     }
-    
+
     /**
      * Inject the stage controller
      */
@@ -205,7 +258,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
         this.stageController = stageController;
         logger.debug("Stage Controller Loaded: {}", this.stageController);
     }
-    
+
     // Game state management methods
     public void startGame() {
         stageController.getScene().setOnKeyPressed(event -> {
@@ -213,17 +266,44 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                 inputHandler.handleKeyPress(event);
             }
         });
-        player1.startGame();
-        if (isPlayer2Enabled) {
-            player2.startGame();
+
+        if(isPlayer2Enabled) {
+            if(player1.getGameStatus() == TetrisGameState.GameStatus.READY && player2.getGameStatus() == TetrisGameState.GameStatus.READY) {
+                player1.startGame();
+                player2.startGame();
+
+                pause = false;
+
+                if (aiManager != null) {
+                    aiManager.onGameStarted();
+                }
+            }
+        }else{
+            player1.startGame();
+
+            pause = false;
+
+            if (aiManager != null) {
+                aiManager.onGameStarted();
+            }
         }
-        pause = false;
+
+
     }
 
     /**
      * Creates new Tetromino's of the same shape but different instances of the objects for both players.
+     * This variant does not notify the AI manager (used during initial setup).
      */
     public void createNewTetromino() {
+        createNewTetromino(null);
+    }
+
+    /**
+     * Creates new Tetromino's of the same shape but different instances of the objects for both players.
+     * @param triggeringPlayer the player whose active piece just changed, or {@code null} during pre-game setup
+     */
+    public void createNewTetromino(PlayerController triggeringPlayer) {
         if (isPlayer2Enabled) {
             TetrominoTypes.TetrominoType tetrominoType = TetrominoFactory.getRandomTetrominoType();
 
@@ -232,21 +312,24 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             player1.addNewTetromino(newPlayer1Tetromino);
 
             // create a New tetromino of the same type and add to Player2's Tetromino's Array.
-            Tetromino newPlayer2Tetromino = TetrominoFactory.createTetromino(tetrominoType, settingsModel.getFieldWidth());
-            logger.debug("New Player2 Tetromino created: {}", newPlayer2Tetromino);
-            player2.addNewTetromino(newPlayer2Tetromino);
+            if (player2 != null) {
+                Tetromino newPlayer2Tetromino = TetrominoFactory.createTetromino(tetrominoType, settingsModel.getFieldWidth());
+                logger.debug("New Player2 Tetromino created: {}", newPlayer2Tetromino);
+                player2.addNewTetromino(newPlayer2Tetromino);
+            }
         } else {
             Tetromino newPlayer1Tetromino = TetrominoFactory.createRandomTetromino(settingsModel.getFieldWidth());
             logger.debug("New Player1 Tetromino created: {}", newPlayer1Tetromino);
             player1.addNewTetromino(newPlayer1Tetromino);
         }
 
+
     }
 
     public void createNewTetrominos(int number) {
         for (int i = 0; i < number; i++) {
             logger.debug("Creating Tetromino: {}", i);
-            createNewTetromino();
+            createNewTetromino(null);
         }
     }
     
@@ -256,6 +339,12 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
         if (isPlayer2Enabled) {
             player2.pauseGame();
         }
+        
+        // Cancel any ongoing AI moves when pausing
+        if (aiManager != null) {
+            aiManager.cancelOngoing();
+        }
+        
         pause = true;
     }
     
@@ -276,6 +365,9 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                     logger.debug("Quiting 2 Player Game.");
                     player1.stopGameTime();
                     player2.stopGameTime();
+                    if (aiManager != null) {
+                        aiManager.shutdown();
+                    }
                     stageController.changeScreenTo("MainMenu");
                     return true;
                 }
@@ -284,10 +376,94 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             if (playerView.confirmQuitGame()) {
                 logger.debug("Quiting Game.");
                 player1.stopGameTime();
+                if (aiManager != null) {
+                    aiManager.shutdown();
+                }
                 stageController.changeScreenTo("MainMenu");
                 return true;
             }
         }
         return false;
+    }
+    
+    /**
+     * Notify AI controller that a player has a new active piece ready for decisions.
+     */
+    public void onPlayerPieceSpawned(PlayerController playerController) {
+        if (aiManager != null && playerController != null) {
+            aiManager.onNewPiece(playerController);
+        }
+    }
+
+
+    // AI Control Methods
+    
+    /**
+     * Enable or disable AI control for the specified player.
+     * @param playerNumber target player number
+     * @param enabled true to enable, false to disable
+     */
+    public void setAIEnabled(int playerNumber, boolean enabled) {
+        if (aiManager == null) {
+            return;
+        }
+        aiManager.setEnabled(playerNumber, enabled);
+        if (playerNumber == 1) {
+            settingsModel.setPlayer1Type(enabled ? "AI" : "Human");
+        } else if (playerNumber == 2) {
+            settingsModel.setPlayer2Type(enabled ? "AI" : "Human");
+        }
+        logger.info("AI for player {} set to: {}", playerNumber, enabled ? "enabled" : "disabled");
+    }
+
+    /**
+     * Convenience overload for player one AI control.
+     */
+    public void setAIEnabled(boolean enabled) {
+        setAIEnabled(1, enabled);
+    }
+
+    /**
+     * Check whether AI control is enabled for the specified player.
+     * @param playerNumber target player number
+     * @return true if AI is active
+     */
+    public boolean isAIEnabled(int playerNumber) {
+        return aiManager != null && aiManager.isEnabled(playerNumber);
+    }
+
+    /**
+     * Check whether AI is active for player one.
+     * @return true if player one AI is active
+     */
+    public boolean isAIEnabled() {
+        return isAIEnabled(1);
+    }
+
+    /**
+     * Toggle AI control for the specified player.
+     * @param playerNumber target player number
+     */
+    public void toggleAI(int playerNumber) {
+        if (aiManager == null) {
+            return;
+        }
+        boolean newState = !aiManager.isEnabled(playerNumber);
+        setAIEnabled(playerNumber, newState);
+    }
+
+    /**
+     * Convenience overload to toggle player one AI.
+     */
+    public void toggleAI() {
+        toggleAI(1);
+    }
+    
+    /**
+     * Check if the game is currently paused
+     * @return true if game is paused
+     */
+    public boolean isPaused() {
+        return pause;
     }
 }

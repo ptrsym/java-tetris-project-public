@@ -150,6 +150,15 @@ public class SettingsView {
         settingSoundFXEnabled.selectedProperty().addListener((obs, oldVal, newVal) -> {
             soundFXEnableCheckbox(); // update label and slider state
         });
+        
+        // Field size change listeners to enable/disable AI option
+        settingFieldWidth.valueProperty().addListener((obs, oldVal, newVal) -> {
+            updateAIAvailability();
+        });
+        
+        settingFieldHeight.valueProperty().addListener((obs, oldVal, newVal) -> {
+            updateAIAvailability();
+        });
 
         if (settingMusicEnabled.isSelected()) {
 //            SoundController.getInstance().playMusic(SoundController.Music.THEME);
@@ -188,6 +197,9 @@ public class SettingsView {
         musicEnableCheckbox();
         soundFXEnableCheckbox();
         extendedModeEnableCheckbox();
+        
+        // Update AI availability based on current field size
+        updateAIAvailability();
     }
 
     /**
@@ -317,5 +329,44 @@ public class SettingsView {
             }
         }
         return null;
+    }
+    
+    /**
+     * Method to enable/disable AI radio buttons based on whether field size is standard (10x20).
+     * AI is only trained for the standard Tetris field size.
+     */
+    private void updateAIAvailability() {
+        boolean isStandardSize = (settingFieldWidth.getValue() == 10.0 && settingFieldHeight.getValue() == 20.0);
+        
+        // Get the AI radio buttons for both players
+        RadioButton player1AIButton = getRadioButtonByText(player1ToggleGroup, "AI");
+        RadioButton player2AIButton = getRadioButtonByText(player2ToggleGroup, "AI");
+        
+        // Enable/disable AI buttons based on field size
+        if (player1AIButton != null) {
+            player1AIButton.setDisable(!isStandardSize);
+            
+            // If AI is currently selected but field size is not standard, switch to Human
+            if (!isStandardSize && player1AIButton.isSelected()) {
+                RadioButton humanButton = getRadioButtonByText(player1ToggleGroup, "Human");
+                if (humanButton != null) {
+                    humanButton.setSelected(true);
+                }
+            }
+        }
+        
+        if (player2AIButton != null) {
+            player2AIButton.setDisable(!isStandardSize);
+            
+            // If AI is currently selected but field size is not standard, switch to Human
+            if (!isStandardSize && player2AIButton.isSelected()) {
+                RadioButton humanButton = getRadioButtonByText(player2ToggleGroup, "Human");
+                if (humanButton != null) {
+                    humanButton.setSelected(true);
+                }
+            }
+        }
+        
+        logger.debug("AI availability updated. Standard size (10x20): {}", isStandardSize);
     }
 }

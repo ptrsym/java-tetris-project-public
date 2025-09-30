@@ -1,5 +1,6 @@
 package org.pg33.engine;
 
+import javafx.animation.*;
 import javafx.scene.Node;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
@@ -12,7 +13,9 @@ import org.pg33.model.tetromino.Tetromino;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import javafx.util.Duration;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -59,7 +62,6 @@ public class TetrisGameEngine {
      */
     private final PlayerController playerController;
 
-
     //Constructors
     /**
      * Creates a TetrisGame Engine and adds the given GameState.
@@ -74,7 +76,6 @@ public class TetrisGameEngine {
 
         playerLogger.debug("New GameEngine Created: {}", this);
     }
-    
 
     //Methods
     //Methods: Setters
@@ -274,21 +275,65 @@ public class TetrisGameEngine {
      */
     public boolean spawnNextTetromino() {
         playerLogger.debug("Tetromino position finalized. Swapping next to active and creating new next piece.");
-        //Removes the First Index ([0] Active Tetromino) from the Array. This causes the Second Index ([1] Next Tetromino) to move to Index [0]
-        gameState.removeActiveTetromino();
+        
+//        //Removes the First Index ([0] Active Tetromino) from the Array. This causes the Second Index ([1] Next Tetromino) to move to Index [0]
+//        gameState.removeActiveTetromino();
+        
         //Gets the New Active Tetromino
         Tetromino active = gameState.getActiveTetromino();
         int x = active.getX();
         int y = active.getY();
         
-        // Check if next tetromino can be placed
-        if (!checkCollision(x, y, active.getShape())) {
+        // Check if next tetromino can be placed - don't exclude any pieces since we're checking spawn position
+        if (!checkCollisionForSpawn(x, y, active.getShape())) {
             playerLogger.debug("No Collision detected Next Tetromino can be placed on the GameGrid.");
             return true;
         } else {
             playerLogger.debug("Collision detected when placing new tetromino - game over.");
             return false;
         }
+    }
+
+    /**
+     * Check collision for spawning a new piece (excludes the new piece's own panes)
+     */
+    private boolean checkCollisionForSpawn(int x, int y, Pane[][] blockShape) {
+        playerLogger.trace("Checking if new Tetromino can spawn without collision.");
+
+        for (int row = 0; row < blockShape.length; row++) {
+            for (int col = 0; col < blockShape[row].length; col++) {
+                if (blockShape[row][col] != null) {
+                    int gridX = x + col;
+                    int gridY = y + row;
+
+                    // Check boundaries
+                    if (gridX < 0 || gridX >= gameGrid.getGrid().getColumnCount() ||
+                            gridY < 0 || gridY >= gameGrid.getGrid().getRowCount()) {
+                        playerLogger.trace("Out of bounds Collision.");
+                        return true; // Out of bounds collision
+                    }
+
+                    // Check collision with ANY existing blocks on the grid
+                    for (Node node : gameGrid.getGrid().getChildren()) {
+                        Integer nodeRow = GridPane.getRowIndex(node);
+                        Integer nodeCol = GridPane.getColumnIndex(node);
+
+                        // Skip if this node is part of the new piece we're checking
+                        if (node == blockShape[row][col]) {
+                            continue;
+                        }
+
+                        if (nodeRow != null && nodeRow == gridY &&
+                                nodeCol != null && nodeCol == gridX) {
+                            playerLogger.debug("Collision with existing block at spawn position");
+                            return true; // Collision with existing block
+                        }
+                    }
+                }
+            }
+        }
+        playerLogger.trace("No Collision detected at spawn position.");
+        return false;
     }
 
 
@@ -315,90 +360,167 @@ public class TetrisGameEngine {
 //        playerLogger.trace("No full rows found.");
         return -1;
     }
-    
+
     /**
-     * Clear a specific row from the grid
+     * Find all full rows in the given GridPane and return them as a sorted list.
+     * This replaces the old findLowestFullRow() approach and collects *all* full rows at once.
      */
-    private void clearRow(GridPane grid, int row) {
-        playerLogger.trace("Removing Row: {}", row);
-        //TODO: Animate Row Removal
+    private List<Integer> findFullRows(GridPane grid) {
+        List<Integer> fullRows = new ArrayList<>();
+
+        // Scan from bottom row (highest index) up to top row (index 0)
+        for (int row = gameGrid.getRows() - 1; row >= 0; row--) {
+            int filledCells = 0;
+
+            // Count how many blocks exist in this row
+            for (Node node : grid.getChildren()) {
+                Integer nodeRow = GridPane.getRowIndex(node);
+                if (nodeRow != null && nodeRow == row) {
+                    filledCells++;
+                }
+            }
+
+            if (filledCells == gameGrid.getCols()) {
+                // Row is completely filled → mark it for clearing
+                fullRows.add(row);
+            }
+        }
+
+        // Sort ascending so we clear top-most rows first
+        Collections.sort(fullRows);
+        return fullRows;
+    }
+
+    /**
+     * Animate clearing all the given rows at once, then actually remove their nodes.
+     */
+
+    public boolean isAnimating = false;
+
+    private void animateAndClearRows(GridPane grid, List<Integer> fullRows, Runnable onComplete) {
         List<Node> toRemove = new ArrayList<>();
+
+        // Collect all nodes in the rows that are full
         for (Node node : grid.getChildren()) {
             Integer nodeRow = GridPane.getRowIndex(node);
-            if (nodeRow != null && nodeRow == row) {
+            if (nodeRow != null && fullRows.contains(nodeRow)) {
                 toRemove.add(node);
             }
         }
-//        playerLogger.trace("Removing Elements: {}", toRemove);
-        grid.getChildren().removeAll(toRemove);
+
+        if (toRemove.isEmpty()) {
+            onComplete.run();
+            return;
+        }
+
+        List<Animation> transitions = new ArrayList<>();
+
+        for (Node block : toRemove) {
+            // --- SCALE TRANSITION (shrink to 0) ---
+            ScaleTransition st = new ScaleTransition(Duration.millis(200), block);
+            st.setFromX(1.0);
+            st.setFromY(1.0);
+            st.setToX(0.0);
+            st.setToY(0.0);
+            st.setInterpolator(Interpolator.EASE_IN);
+
+            // --- FADE TRANSITION (fade to invisible) ---
+            FadeTransition ft = new FadeTransition(Duration.millis(200), block);
+            ft.setFromValue(1.0);
+            ft.setToValue(0.0);
+            ft.setInterpolator(Interpolator.EASE_IN);
+
+            // Combine scale + fade so they happen at the same time
+            ParallelTransition combo = new ParallelTransition(st, ft);
+            transitions.add(combo);
+        }
+
+        // Play all block animations together
+        ParallelTransition pt = new ParallelTransition();
+        pt.getChildren().addAll(transitions);
+
+        pt.setOnFinished(event -> {
+            // Remove blocks from grid after animation completes
+            grid.getChildren().removeAll(toRemove);
+            onComplete.run();
+        });
+
+        pt.play();
     }
-    
+
+
     /**
-     * Shift all rows above the cleared row down by one
+     * Shift all rows above the *highest cleared row* downward by one for each cleared row.
      */
-    private void shiftRowsDown(GridPane grid, int clearedRow) {
-        playerLogger.trace("Shifting Rows Down to: {}", clearedRow);
-        for (Node node : grid.getChildren()) {
-            Integer nodeRow = GridPane.getRowIndex(node);
-            if (nodeRow != null && nodeRow < clearedRow) {
-                GridPane.setRowIndex(node, nodeRow + 1);
+    private void shiftRowsDown(GridPane grid, List<Integer> clearedRows) {
+        // process rows in ascending order to avoid messing up indices as it shifts
+        for (Integer clearedRow : clearedRows) {
+            for (Node node : grid.getChildren()) {
+                Integer nodeRow = GridPane.getRowIndex(node);
+                if (nodeRow != null && nodeRow < clearedRow) {
+                    GridPane.setRowIndex(node, nodeRow + 1); // shift down one
+                }
             }
         }
     }
-    
+
     /**
-     * Clear all full rows and update score
-     * @param grid The {@code GridPane} to check and clear Full Rows from
-     * @return
-     *     {@code true} if rows have been cleared from the given GameGrid
-     *     {@code false} if NO rows have been cleared from the given GameGrid
+     * Update score and level based on the number of cleared rows.
      */
+    private void updateScoreAndLevel(int rowsCleared) {
+        int oldScore = currentScore.getScore();
+        int addScore = 0;
+
+        // Standard Tetris scoring (customizable)
+        switch (rowsCleared) {
+            case 1 -> addScore = 100;
+            case 2 -> addScore = 150;
+            case 3 -> addScore = 200;
+            case 4 -> addScore = 250;
+        }
+
+        currentScore.processScore(addScore, rowsCleared);
+        gameState.addLinesCleared(rowsCleared);
+        calcLevel();
+
+        playerLogger.debug("Rows cleared: {}; adding: {} to score.", rowsCleared, addScore);
+        playerLogger.debug("Score updated from: {} to: {}", oldScore, currentScore.getScore());
+    }
+
+    /**
+     * Main method to find, animate, clear, shift, and score full rows.
+     */
+    public boolean clearFullRows(GridPane grid, Runnable onAnimationComplete) {
+        List<Integer> fullRows = findFullRows(grid);
+
+        if (fullRows.isEmpty()) {
+            playerLogger.trace("No full rows found.");
+            // nothing to animate run continuation immediately if provided
+            if (onAnimationComplete != null) {
+                onAnimationComplete.run();
+
+            }
+            return false;
+        }
+
+        playerLogger.trace("Clearing full rows: {}", fullRows);
+
+        // Animate → then remove → then shift → then update score/level → then run provided onAnimationComplete
+        isAnimating = true;
+        animateAndClearRows(grid, fullRows, () -> {
+            shiftRowsDown(grid, fullRows);
+            updateScoreAndLevel(fullRows.size());
+            isAnimating = false;
+            if (onAnimationComplete != null) {
+                onAnimationComplete.run();
+            }
+        });
+        return true;
+    }
+
+    // Overload for backward-compatibility (no continuation)
     public boolean clearFullRows(GridPane grid) {
-        playerLogger.trace("Clearing full Rows");
-        int rowsCleared = 0;
-        while (true) {
-            int fullRow = findLowestFullRow(grid);
-            if (fullRow == -1) break;
-            
-            rowsCleared++;
-            clearRow(grid, fullRow); //TODO: Animate Row Removal - Probably needs to be moved to after score update and after animation delay
-            shiftRowsDown(grid, fullRow); // TODO: Animate Row Removal - Shift rows above down after animation delay and row clear
-        }
-        
-        if (rowsCleared > 0) {
-            int oldScore = currentScore.getScore();
-            int addScore = 0;
-            switch (rowsCleared) {
-                case 1 -> {
-                    addScore = 100;
-                    if (gameState.getLinesCleared() == 0) {
-                        SoundEffect.EffectSound.FIRST_LINE_CLEARED.play();
-                    } else {
-                        SoundEffect.EffectSound.ONE_LINE_CLEARED.play();
-                    }
-                }
-                case 2 -> {
-                    addScore = 150;
-                    SoundEffect.EffectSound.TWO_LINES_CLEARED.play();
-                }
-                case 3 -> {
-                    addScore = 200;
-                    SoundEffect.EffectSound.THREE_LINES_CLEARED.play();
-                }
-                case 4 -> {
-                    addScore = 250;
-                    SoundEffect.EffectSound.FOUR_LINES_CLEARED.play();
-                }
-            }
-            currentScore.processScore(addScore, rowsCleared);
-            gameState.addLinesCleared(rowsCleared);
-            calcLevel();
-            playerLogger.debug("Rows cleared: {}; adding: {} to score.", rowsCleared, addScore);
-            playerLogger.debug("Score updated from: {} to: {}", oldScore, currentScore.getScore());
-            return true;
-        }
-        playerLogger.trace("No full Rows found.");
-        return false;
+        return clearFullRows(grid, null);
     }
 
     private void calcLevel() {
@@ -412,4 +534,5 @@ public class TetrisGameEngine {
             playerController.updateTimeControllerInterval(newLevel);
         }
     }
+
 }

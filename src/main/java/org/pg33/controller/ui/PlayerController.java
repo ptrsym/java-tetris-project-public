@@ -1,5 +1,6 @@
 package org.pg33.controller.ui;
 
+import javafx.application.Platform;
 import javafx.scene.layout.Pane;
 import org.pg33.controller.GameController;
 import org.pg33.controller.SoundController;
@@ -8,6 +9,7 @@ import org.pg33.engine.TetrisGameEngine;
 import org.pg33.model.SettingsModel;
 import org.pg33.model.Sound.SoundEffect;
 import org.pg33.model.game.TetrisGameState;
+import org.pg33.model.grid.GameGrid;
 import org.pg33.model.scores.HighScoresModel;
 import org.pg33.model.tetromino.Tetromino;
 import org.pg33.view.PlayerView;
@@ -21,7 +23,7 @@ import static org.pg33.model.game.TetrisGameState.GameStatus.*;
  * <p>
  * Co-ordinates between the PlayerView, TetrisGameEngine, TimeController, TetrisGameState.
  */
-public class PlayerController {
+public class  PlayerController {
     /**
      * The Logger for this class.
      * <p>
@@ -32,7 +34,6 @@ public class PlayerController {
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
-
     private final PlayerView playerView;
     private final TetrisGameState gameState;
     private final TetrisGameEngine gameEngine;
@@ -132,6 +133,7 @@ public class PlayerController {
         gameState.setGameGrid(playerView.getGameGrid());
         gameEngine.setGameGrid(playerView.getGameGrid());
         playerView.reconfigureNextGrid(gameState.getNextTetromino());
+        gameState.ServerMonitorStart();
     }
 
     /**
@@ -152,6 +154,8 @@ public class PlayerController {
         gameState.setPlayerName(getPlayerName());
         gameState.setGameStatus(PLAYING);
         timeController.start();
+        gameState.setGameStatus(PLAYING);
+        gameState.activateServerMonitor();
     }
 
     /**
@@ -162,7 +166,7 @@ public class PlayerController {
         playerView.pauseGame();
         gameState.setGameStatus(PAUSED);
     }
-    
+
     /**
      * Handle resume game UI changes
      */
@@ -179,8 +183,10 @@ public class PlayerController {
         playerLogger.debug("Game Over!");
         gameState.setGameStatus(GAME_OVER);
         timeController.stop();
+        gameState.setGameStatus(GAME_OVER);
+        gameState.stopServerMonitor();
     }
-    
+
     /**
      * Handle game over scenario
      * @param isNewHighScore {@code boolean} indicating whether a new High Score was achieved or not.
@@ -192,7 +198,7 @@ public class PlayerController {
         }
         playerView.gameOver(isNewHighScore);
     }
-    
+
     /**
      * Handle new high score scenario
      */
@@ -209,7 +215,7 @@ public class PlayerController {
         String scoreText = formatScorePosition(position, score);
         playerView.setPlayerHighScoreScoreLabel(scoreText);
     }
-    
+
     /**
      * Format the score position text (1st, 2nd, 3rd, etc.)
      */
@@ -251,34 +257,93 @@ public class PlayerController {
     }
 
     /**
+     * Returns the underlying game grid for this player.
+     * @return the player's GameGrid instance
+     */
+    public GameGrid getGameGrid() {
+        return gameState.getGameGrid();
+    }
+
+    /**
      * Sets the Active Tetromino in position on the Game Grid once it is unable to move down further, and Triggers creation of new Tetromino.
      */
+//    public void setTetrominoPosition() {
+//        playerLogger.info("Piece hit bottom or another piece - spawning new one.");
+//
+//        boolean isRowsCleared = gameEngine.clearFullRows(gameState.getGameGrid().getGrid());
+//        SoundController.getInstance().playEffect(SoundController.Effect.CLICK);
+//
+//        if (isRowsCleared) {
+//            playerLogger.debug("Rows have been cleared");
+//            playerView.setPlayerGameScoreLabel(String.valueOf(gameState.getCurrentScoreString()));
+//            playerView.setPlayerGameLinesClearedLabel(gameState.getLinesClearedString());
+//            SoundController.getInstance().playEffect(SoundController.Effect.FEEDBACK);
+//        }
+//
+//        if (!gameEngine.spawnNextTetromino()) {
+//            playerLogger.debug("Unable to add new Tetromino to Game Grid. GameOver!");
+//            endGame();
+//        } else {
+//            if (gameState.isCreateTetrominoRequired()) {
+//                playerLogger.debug("New Tetromino Required. Tetrominos array size: {}", gameState.getTetrominosSize());
+//                gameController.createNewTetromino(this);
+//            }
+//            playerLogger.debug("New Tetromino Not Required. Tetrominos array size: {}", gameState.getTetrominosSize());
+//            playerView.showTetromino(getActiveTetromino());
+//            playerView.reconfigureNextGrid(gameState.getNextTetromino());
+//        }
+//        gameController.onPlayerPieceSpawned(this);
+//        timeController.resetTicks();
+//    }
+
     public void setTetrominoPosition() {
-        playerLogger.info("Piece hit bottom or another piece - spawning new one.");
-        boolean isRowsCleared = gameEngine.clearFullRows(gameState.getGameGrid().getGrid());
-        SoundController.getInstance().playEffect(SoundController.Effect.CLICK);
+        playerLogger.info("Piece hit bottom or another piece - finalizing.");
+        //Removes the First Index ([0] Active Tetromino) from the Array. This causes the Second Index ([1] Next Tetromino) to move to Index [0]
+        gameState.removeActiveTetromino();
 
-        if (isRowsCleared) {
-            playerLogger.debug("Rows have been cleared");
-            playerView.setPlayerGameScoreLabel(String.valueOf(gameState.getCurrentScoreString()));
-            playerView.setPlayerGameLinesClearedLabel(gameState.getLinesClearedString());
-            SoundController.getInstance().playEffect(SoundController.Effect.FEEDBACK);
-        }
+        // Prepare the continuation that spawns the next piece, updates UI and resets ticks.
+        Runnable continuation = () -> {
+            // This runs after any row-clear animation completes (or immediately if there were no rows).
+            Platform.runLater(() -> { // ensure UI changes happen on FX thread
+                // Update labels & play feedback if required
+                playerView.setPlayerGameScoreLabel(String.valueOf(gameState.getCurrentScoreString()));
+                playerView.setPlayerGameLinesClearedLabel(gameState.getLinesClearedString());
 
-        if (!gameEngine.spawnNextTetromino()) {
-            playerLogger.debug("Unable to add new Tetromino to Game Grid. GameOver!");
-            endGame();
-        } else {
-            if (gameState.isCreateTetrominoRequired()) {
-                playerLogger.debug("New Tetromino Required. Tetrominos array size: {}", gameState.getTetrominosSize());
-                gameController.createNewTetromino();
-            }
-            playerLogger.debug("New Tetromino Not Required. Tetrominos array size: {}", gameState.getTetrominosSize());
-            playerView.showTetromino(getActiveTetromino());
-            playerView.reconfigureNextGrid(gameState.getNextTetromino());
-        }
-        timeController.resetTicks();
+                // Spawn next tetromino or end the game
+                if (!gameEngine.spawnNextTetromino()) {
+                    playerLogger.debug("Unable to add new Tetromino to Game Grid. GameOver!");
+                    endGame();
+                    return;
+                }
+
+                // Create a new next tetromino in controller if required
+                if (gameState.isCreateTetrominoRequired()) {
+                    playerLogger.debug("New Tetromino Required. Tetrominos array size: {}", gameState.getTetrominosSize());
+                    gameController.createNewTetromino(this);
+                }
+
+                playerLogger.debug("New Tetromino Not Required. Tetrominos array size: {}", gameState.getTetrominosSize());
+                playerView.showTetromino(getActiveTetromino());
+                playerView.reconfigureNextGrid(gameState.getNextTetromino());
+
+                // Notify and reset ticks
+                gameController.onPlayerPieceSpawned(this);
+                timeController.resetTicks();
+
+                // Play feedback sound for row clear if applicable
+                SoundController.getInstance().playEffect(SoundController.Effect.CLICK);
+            });
+        };
+
+        // ask engine to clear rows and pass continuation rowsFound value not needed at this time.
+        // If no rows were cleared, then clearFullRows ran the continuation synchronously.
+        // If rowsFound == true the continuation will be executed after animation finishes.
+
+        boolean rowsFound = gameEngine.clearFullRows(gameState.getGameGrid().getGrid(), continuation);
+
     }
+
+
 
     /**
      * Updates the position of the Active Tetromino on the current Game Grid.
@@ -371,10 +436,13 @@ public class PlayerController {
      */
     public void moveDown() {
         playerLogger.trace("Player {} move down.", getPlayerNo());
-        if (gameEngine.moveDown()) {
-            updateActiveTetrominoOnGrid("down");
-        } else {
-            setTetrominoPosition();
+        if (!gameEngine.isAnimating) {
+
+            if (gameEngine.moveDown()) {
+                updateActiveTetrominoOnGrid("down");
+            } else {
+                setTetrominoPosition();
+            }
         }
     }
 
@@ -398,7 +466,6 @@ public class PlayerController {
         // Once the piece can't move down anymore, lock it in place
         setTetrominoPosition();
     }
-
 
     //Methods:
     /**
@@ -494,6 +561,14 @@ public class PlayerController {
     }
 
     /**
+     * Sets gamestate.
+     */
+
+    public void setGameState(TetrisGameState.GameStatus gameStatus) {
+        gameState.setGameStatus(gameStatus);
+    }
+
+    /**
      * Stops the TimeController for the Players current Game.
      */
     public void stopGameTime() {
@@ -514,4 +589,6 @@ public class PlayerController {
     public void updateTimeControllerInterval(int newLevel) {
         timeController.updateInterval(newLevel);
     }
+
+
 }

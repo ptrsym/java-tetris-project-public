@@ -274,21 +274,65 @@ public class TetrisGameEngine {
      */
     public boolean spawnNextTetromino() {
         playerLogger.debug("Tetromino position finalized. Swapping next to active and creating new next piece.");
+        
         //Removes the First Index ([0] Active Tetromino) from the Array. This causes the Second Index ([1] Next Tetromino) to move to Index [0]
         gameState.removeActiveTetromino();
+        
         //Gets the New Active Tetromino
         Tetromino active = gameState.getActiveTetromino();
         int x = active.getX();
         int y = active.getY();
         
-        // Check if next tetromino can be placed
-        if (!checkCollision(x, y, active.getShape())) {
+        // Check if next tetromino can be placed - don't exclude any pieces since we're checking spawn position
+        if (!checkCollisionForSpawn(x, y, active.getShape())) {
             playerLogger.debug("No Collision detected Next Tetromino can be placed on the GameGrid.");
             return true;
         } else {
             playerLogger.debug("Collision detected when placing new tetromino - game over.");
             return false;
         }
+    }
+
+    /**
+     * Check collision for spawning a new piece (excludes the new piece's own panes)
+     */
+    private boolean checkCollisionForSpawn(int x, int y, Pane[][] blockShape) {
+        playerLogger.trace("Checking if new Tetromino can spawn without collision.");
+
+        for (int row = 0; row < blockShape.length; row++) {
+            for (int col = 0; col < blockShape[row].length; col++) {
+                if (blockShape[row][col] != null) {
+                    int gridX = x + col;
+                    int gridY = y + row;
+
+                    // Check boundaries
+                    if (gridX < 0 || gridX >= gameGrid.getGrid().getColumnCount() ||
+                            gridY < 0 || gridY >= gameGrid.getGrid().getRowCount()) {
+                        playerLogger.trace("Out of bounds Collision.");
+                        return true; // Out of bounds collision
+                    }
+
+                    // Check collision with ANY existing blocks on the grid
+                    for (Node node : gameGrid.getGrid().getChildren()) {
+                        Integer nodeRow = GridPane.getRowIndex(node);
+                        Integer nodeCol = GridPane.getColumnIndex(node);
+
+                        // Skip if this node is part of the new piece we're checking
+                        if (node == blockShape[row][col]) {
+                            continue;
+                        }
+
+                        if (nodeRow != null && nodeRow == gridY &&
+                                nodeCol != null && nodeCol == gridX) {
+                            playerLogger.debug("Collision with existing block at spawn position");
+                            return true; // Collision with existing block
+                        }
+                    }
+                }
+            }
+        }
+        playerLogger.trace("No Collision detected at spawn position.");
+        return false;
     }
 
 

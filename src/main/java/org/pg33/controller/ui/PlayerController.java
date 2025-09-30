@@ -47,6 +47,7 @@ public class  PlayerController {
     private final Logger playerLogger;
     private final HighScoresModel highScoresModel;
 
+
     /**
      * Creates a PlayerController for the Player Number Given and setups required Objects for the Game to play.
      * @param gameController The GameController for the Players current Game.
@@ -73,6 +74,7 @@ public class  PlayerController {
         this.playerView.injectPlayerController(this);
         this.playerView.injectGameController(gameController);
         this.highScoresModel = HighScoresModel.getInstance();
+
 
         playerLogger.debug("Player Controller created: {}", this);
         playerLogger.trace("{} - GameController: {}", this, this.gameController);
@@ -330,8 +332,8 @@ public class  PlayerController {
                 gameController.onPlayerPieceSpawned(this);
                 timeController.resetTicks();
 
-                // Play feedback sound for row clear if applicable
-                SoundController.getInstance().playEffect(SoundController.Effect.CLICK);
+                // Play feedback sound
+                SoundController.getInstance().playEffect(org.pg33.controller.SoundController.Effect.CLICK);
             });
         };
 
@@ -452,6 +454,7 @@ public class  PlayerController {
     public void rotate() {
         playerLogger.trace("Player {} move rotate.", getPlayerNo());
         gameEngine.rotate();
+        SoundController.getInstance().playEffect(SoundController.Effect.ROTATE);
     }
 
     /**
@@ -465,6 +468,7 @@ public class  PlayerController {
         }
         // Once the piece can't move down anymore, lock it in place
         setTetrominoPosition();
+        SoundController.getInstance().playEffect(SoundController.Effect.DROP);
     }
 
     //Methods:

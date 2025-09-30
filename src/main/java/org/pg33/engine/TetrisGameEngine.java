@@ -275,8 +275,8 @@ public class TetrisGameEngine {
     public boolean spawnNextTetromino() {
         playerLogger.debug("Tetromino position finalized. Swapping next to active and creating new next piece.");
         
-        //Removes the First Index ([0] Active Tetromino) from the Array. This causes the Second Index ([1] Next Tetromino) to move to Index [0]
-        gameState.removeActiveTetromino();
+//        //Removes the First Index ([0] Active Tetromino) from the Array. This causes the Second Index ([1] Next Tetromino) to move to Index [0]
+//        gameState.removeActiveTetromino();
         
         //Gets the New Active Tetromino
         Tetromino active = gameState.getActiveTetromino();

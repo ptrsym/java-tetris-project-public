@@ -293,6 +293,8 @@ public class PlayerController {
 
     public void setTetrominoPosition() {
         playerLogger.info("Piece hit bottom or another piece - finalizing.");
+        //Removes the First Index ([0] Active Tetromino) from the Array. This causes the Second Index ([1] Next Tetromino) to move to Index [0]
+        gameState.removeActiveTetromino();
 
         // Prepare the continuation that spawns the next piece, updates UI and resets ticks.
         Runnable continuation = () -> {

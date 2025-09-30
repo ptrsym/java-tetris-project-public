@@ -7,6 +7,7 @@ import org.pg33.controller.SoundController;
 import org.pg33.controller.TimeController;
 import org.pg33.engine.TetrisGameEngine;
 import org.pg33.model.SettingsModel;
+import org.pg33.model.Sound.SoundEffect;
 import org.pg33.model.game.TetrisGameState;
 import org.pg33.model.grid.GameGrid;
 import org.pg33.model.scores.HighScoresModel;
@@ -400,10 +401,12 @@ public class  PlayerController {
             playerLogger.debug("End Game, HighScore.");
             gameOver();
             handleGameOver(true);
+            SoundEffect.EffectSound.GAME_OVER_HIGH_SCORE.play();
         } else {
             playerLogger.debug("End Game.");
             gameOver();
             handleGameOver(false);
+            SoundEffect.EffectSound.GAME_OVER.play();
         }
     }
 

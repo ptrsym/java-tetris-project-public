@@ -5,6 +5,7 @@ import javafx.scene.Node;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import org.pg33.controller.ui.PlayerController;
+import org.pg33.model.Sound.SoundEffect;
 import org.pg33.model.game.TetrisGameState;
 import org.pg33.model.grid.GameGrid;
 import org.pg33.model.scores.GameScoreModel;
@@ -497,6 +498,7 @@ public class TetrisGameEngine {
             // nothing to animate run continuation immediately if provided
             if (onAnimationComplete != null) {
                 onAnimationComplete.run();
+
             }
             return false;
         }

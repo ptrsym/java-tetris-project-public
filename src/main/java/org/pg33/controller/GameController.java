@@ -6,6 +6,7 @@ import org.pg33.ai.AIManager;
 import org.pg33.controller.input.TetrisInputHandler;
 import org.pg33.controller.ui.PlayerController;
 import org.pg33.model.SettingsModel;
+import org.pg33.model.game.TetrisGameState;
 import org.pg33.model.tetromino.Tetromino;
 import org.pg33.model.tetromino.TetrominoFactory;
 import org.pg33.model.tetromino.TetrominoTypes;
@@ -243,15 +244,29 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                 inputHandler.handleKeyPress(event);
             }
         });
-        player1.startGame();
-        if (isPlayer2Enabled) {
-            player2.startGame();
-        }
-        pause = false;
 
-        if (aiManager != null) {
-            aiManager.onGameStarted();
+        if(isPlayer2Enabled) {
+            if(player1.getGameStatus() == TetrisGameState.GameStatus.READY && player2.getGameStatus() == TetrisGameState.GameStatus.READY) {
+                player1.startGame();
+                player2.startGame();
+
+                pause = false;
+
+                if (aiManager != null) {
+                    aiManager.onGameStarted();
+                }
+            }
+        }else{
+            player1.startGame();
+
+            pause = false;
+
+            if (aiManager != null) {
+                aiManager.onGameStarted();
+            }
         }
+
+
     }
 
     /**

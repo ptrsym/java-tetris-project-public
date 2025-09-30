@@ -393,6 +393,9 @@ public class TetrisGameEngine {
     /**
      * Animate clearing all the given rows at once, then actually remove their nodes.
      */
+
+    public boolean isAnimating = false;
+
     private void animateAndClearRows(GridPane grid, List<Integer> fullRows, Runnable onComplete) {
         List<Node> toRemove = new ArrayList<>();
 
@@ -501,14 +504,15 @@ public class TetrisGameEngine {
         playerLogger.trace("Clearing full rows: {}", fullRows);
 
         // Animate → then remove → then shift → then update score/level → then run provided onAnimationComplete
+        isAnimating = true;
         animateAndClearRows(grid, fullRows, () -> {
             shiftRowsDown(grid, fullRows);
             updateScoreAndLevel(fullRows.size());
+            isAnimating = false;
             if (onAnimationComplete != null) {
                 onAnimationComplete.run();
             }
         });
-
         return true;
     }
 

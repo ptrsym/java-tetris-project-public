@@ -429,10 +429,13 @@ public class PlayerController {
      */
     public void moveDown() {
         playerLogger.trace("Player {} move down.", getPlayerNo());
-        if (gameEngine.moveDown()) {
-            updateActiveTetrominoOnGrid("down");
-        } else {
-            setTetrominoPosition();
+        if (!gameEngine.isAnimating) {
+
+            if (gameEngine.moveDown()) {
+                updateActiveTetrominoOnGrid("down");
+            } else {
+                setTetrominoPosition();
+            }
         }
     }
 

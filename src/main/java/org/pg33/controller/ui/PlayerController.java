@@ -21,7 +21,7 @@ import static org.pg33.model.game.TetrisGameState.GameStatus.*;
  * <p>
  * Co-ordinates between the PlayerView, TetrisGameEngine, TimeController, TetrisGameState.
  */
-public class PlayerController {
+public class  PlayerController {
     /**
      * The Logger for this class.
      * <p>
@@ -502,6 +502,14 @@ public class PlayerController {
      */
     public TetrisGameState.GameStatus getGameStatus() {
         return gameState.getGameStatus();
+    }
+
+    /**
+     * Sets gamestate.
+     */
+
+    public void setGameState(TetrisGameState.GameStatus gameStatus) {
+        gameState.setGameStatus(gameStatus);
     }
 
     /**

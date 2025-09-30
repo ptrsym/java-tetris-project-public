@@ -22,7 +22,7 @@ import static org.pg33.model.game.TetrisGameState.GameStatus.*;
  * <p>
  * Co-ordinates between the PlayerView, TetrisGameEngine, TimeController, TetrisGameState.
  */
-public class PlayerController {
+public class  PlayerController {
     /**
      * The Logger for this class.
      * <p>
@@ -33,7 +33,6 @@ public class PlayerController {
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
-
     private final PlayerView playerView;
     private final TetrisGameState gameState;
     private final TetrisGameEngine gameEngine;
@@ -133,6 +132,7 @@ public class PlayerController {
         gameState.setGameGrid(playerView.getGameGrid());
         gameEngine.setGameGrid(playerView.getGameGrid());
         playerView.reconfigureNextGrid(gameState.getNextTetromino());
+        gameState.ServerMonitorStart();
     }
 
     /**
@@ -153,6 +153,8 @@ public class PlayerController {
         gameState.setPlayerName(getPlayerName());
         gameState.setGameStatus(PLAYING);
         timeController.start();
+        gameState.setGameStatus(PLAYING);
+        gameState.activateServerMonitor();
     }
 
     /**
@@ -163,7 +165,7 @@ public class PlayerController {
         playerView.pauseGame();
         gameState.setGameStatus(PAUSED);
     }
-    
+
     /**
      * Handle resume game UI changes
      */
@@ -180,8 +182,10 @@ public class PlayerController {
         playerLogger.debug("Game Over!");
         gameState.setGameStatus(GAME_OVER);
         timeController.stop();
+        gameState.setGameStatus(GAME_OVER);
+        gameState.stopServerMonitor();
     }
-    
+
     /**
      * Handle game over scenario
      * @param isNewHighScore {@code boolean} indicating whether a new High Score was achieved or not.
@@ -193,7 +197,7 @@ public class PlayerController {
         }
         playerView.gameOver(isNewHighScore);
     }
-    
+
     /**
      * Handle new high score scenario
      */
@@ -210,7 +214,7 @@ public class PlayerController {
         String scoreText = formatScorePosition(position, score);
         playerView.setPlayerHighScoreScoreLabel(scoreText);
     }
-    
+
     /**
      * Format the score position text (1st, 2nd, 3rd, etc.)
      */
@@ -551,6 +555,14 @@ public class PlayerController {
      */
     public TetrisGameState.GameStatus getGameStatus() {
         return gameState.getGameStatus();
+    }
+
+    /**
+     * Sets gamestate.
+     */
+
+    public void setGameState(TetrisGameState.GameStatus gameStatus) {
+        gameState.setGameStatus(gameStatus);
     }
 
     /**

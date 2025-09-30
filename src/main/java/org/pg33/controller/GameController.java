@@ -38,6 +38,8 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     private boolean isPlayer2Enabled;
     private boolean pause;
 
+    private Thread gameThread1;
+    private Thread gameThread2;
     // Dependencies
     private final SettingsModel settingsModel = SettingsModel.getInstance();
     private StageController stageController;
@@ -53,11 +55,11 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
      * Initialize a new game and sets up all required components.
      */
     public void initGame() {
+
         isPlayer2Enabled = settingsModel.getExtendedPlayEnabled();
         logger.debug("Is Player 2 Enabled: {}", isPlayer2Enabled);
 
         stageController.loadGameView(isPlayer2Enabled, settingsModel.getFieldWidth(), settingsModel.getFieldHeight());
-
 
         this.player1 = new PlayerController(this,
                 stageController.getStageController().player1View,
@@ -66,6 +68,14 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                 settingsModel.getFieldWidth(),
                 settingsModel.getFieldHeight()
         );
+        //Create a runnable and it's corresponding thread
+        Runnable game1 = () -> {
+            System.out.println(Thread.currentThread().getName() + " working...");
+            // Setup UI when stage controller is available
+            setupUI(player1);
+            logger.debug("{} Game initialization complete", Thread.currentThread().getName());
+        };
+        gameThread1 = new Thread(game1, "Player1");
 
         if (isPlayer2Enabled) {
             this.player2 = new PlayerController(this,
@@ -75,13 +85,21 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                     settingsModel.getFieldWidth(),
                     settingsModel.getFieldHeight()
             );
+            //Create a runnable and it's corresponding thread
+            Runnable game2 = () -> {
+                System.out.println(Thread.currentThread().getName() + " working...");
+                // Setup UI when stage controller is available
+                setupUI(player2);
+                logger.debug("{} Game initialization complete", Thread.currentThread().getName());
+            };
+            gameThread2 = new Thread(game2, "Player2");
         }
 
         createNewTetrominos(2);
 
         // Initialize input handler
         inputHandler = new TetrisInputHandler(this);
-        
+
         // Initialize AI Manager after players are created
         aiManager = new AIManager(this);
 
@@ -96,10 +114,22 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             logger.debug("AI Manager initialized. Player1 AI: {}", isPlayer1AI);
         }
 
-        // Setup UI when stage controller is available
-        setupUI();
+        //start the join the threads
+        gameThread1.start();
+        try {
+            gameThread1.join();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
 
-        logger.debug("Game initialization complete");
+        if(isPlayer2Enabled){
+            gameThread2.start();
+            try {
+                gameThread2.join();
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 
     public void restartGame() {
@@ -109,13 +139,13 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                 player1.restartGame();
                 player2.restartGame();
                 createNewTetrominos(2);
-                setupUI();
+                //setupUI();
             }
         } else {
             logger.debug("Restarting Game.");
             player1.restartGame();
             createNewTetrominos(2);
-            setupUI();
+           // setupUI();
         }
         
         // Re-check AI setting after restart in case user changed settings
@@ -136,7 +166,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     /**
      * Triggers set up the Game UI components for the enabled Players.
      */
-    private void setupUI() {
+    public void setupUI(PlayerController player) {
         // Initialize UI controllers for player1, and player 2 if enabled
         player1.initializeGameUI();
         if (isPlayer2Enabled) {

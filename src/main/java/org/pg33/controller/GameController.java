@@ -1,5 +1,6 @@
 package org.pg33.controller;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.input.KeyCode;
 import org.pg33.ai.AIManager;
@@ -50,7 +51,6 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
         initGame();
     }
 
-
     /**
      * Initialize a new game and sets up all required components.
      */
@@ -72,7 +72,9 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
         Runnable game1 = () -> {
             System.out.println(Thread.currentThread().getName() + " working...");
             // Setup UI when stage controller is available
-            setupUI(player1);
+            Platform.runLater(() -> {
+                setupUI(player1);
+            });
             logger.debug("{} Game initialization complete", Thread.currentThread().getName());
         };
         gameThread1 = new Thread(game1, "Player1");
@@ -89,7 +91,9 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             Runnable game2 = () -> {
                 System.out.println(Thread.currentThread().getName() + " working...");
                 // Setup UI when stage controller is available
-                setupUI(player2);
+                Platform.runLater(() -> {
+                    setupUI(player2);
+                });
                 logger.debug("{} Game initialization complete", Thread.currentThread().getName());
             };
             gameThread2 = new Thread(game2, "Player2");
@@ -116,19 +120,9 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
 
         //start the join the threads
         gameThread1.start();
-        try {
-            gameThread1.join();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
 
         if(isPlayer2Enabled){
             gameThread2.start();
-            try {
-                gameThread2.join();
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
         }
     }
 
@@ -138,14 +132,12 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                 logger.debug("Restarting 2 Player Game.");
                 player1.restartGame();
                 player2.restartGame();
-                createNewTetrominos(2);
-                //setupUI();
+                initGame();
             }
         } else {
             logger.debug("Restarting Game.");
             player1.restartGame();
-            createNewTetrominos(2);
-           // setupUI();
+            initGame();
         }
         
         // Re-check AI setting after restart in case user changed settings
@@ -166,12 +158,9 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     /**
      * Triggers set up the Game UI components for the enabled Players.
      */
-    public void setupUI(PlayerController player) {
+    private void setupUI(PlayerController player) {
         // Initialize UI controllers for player1, and player 2 if enabled
-        player1.initializeGameUI();
-        if (isPlayer2Enabled) {
-            player2.initializeGameUI();
-        }
+        player.initializeGameUI();
         // Change to Game Screen if not already on it
         if (!stageController.isCurrentScreen("Game")){
             stageController.changeScreenTo("Game");

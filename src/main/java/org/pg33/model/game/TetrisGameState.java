@@ -35,6 +35,10 @@ public class TetrisGameState {
          */
         NOT_STARTED,
         /**
+         * GameStatus Enum indicating the Game is ready to start.
+         */
+         READY,
+        /**
          * GameStatus Enum indicating the Game is currently playing.
          */
         PLAYING,

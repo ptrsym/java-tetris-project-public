@@ -592,7 +592,6 @@ public class  PlayerController {
         timeController.updateInterval(newLevel);
     }
 
-
     private ServerMonitor serverMonitor;
     public void ServerMonitorStart() { boolean extendedPlayEnabled = SettingsModel.getInstance().getExtendedPlayEnabled();
 
@@ -605,7 +604,7 @@ public class  PlayerController {
                     gameState.getNextTetromino()
             );
 
-            serverMonitor = new ServerMonitor(connection, moveHandler, gameStateProvider);
+            serverMonitor = new ServerMonitor(connection, moveHandler, gameStateProvider, this);
             serverMonitor.start();
             logger.info("ServerMonitor started for Player {} (External)", getPlayerNo());
         }
@@ -623,25 +622,21 @@ public class  PlayerController {
             playerLogger.warn("No active Tetromino to apply move.");
             return;
         }
-
         int targetX = move.getOpX();
-
-        // Rotate first
         for (int i = 0; i < move.getOpRotate(); i++) {
             rotate();
         }
-
-        // Move horizontally toward targetX
         while (tetromino.getX() > targetX) {
             moveLeft();
         }
         while (tetromino.getX() < targetX) {
             moveRight();
         }
-
-        // Drop the Tetromino
         drop();
-
         playerLogger.info("Executed OpMove: targetX={}, rotations={}, dropped", targetX, move.getOpRotate());
+    }
+
+    public TetrisGameState getGameState() {
+        return this.gameState;
     }
 }

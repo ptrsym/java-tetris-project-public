@@ -4,14 +4,12 @@ import org.pg33.model.SettingsModel;
 import javafx.scene.media.AudioClip;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
-import org.pg33.model.game.TetrisGameState;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import java.net.URL;
-import java.util.EnumMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * SoundController manages all audio playback for the game.
@@ -29,17 +27,22 @@ public class SoundController {
      */
     private static final Logger logger = LoggerFactory.getLogger(SoundController.class);
 
-    private static SoundController instance;
+    private static volatile SoundController instance;
 
     /**
      * Returns the singleton instance of SoundController.
      *
      * @return the shared SoundController instance
      */
-
     public static SoundController getInstance() {
         logger.debug("Getting SoundController Instance.");
-        if (instance == null) instance = new SoundController();
+        if (instance == null) {
+            synchronized (SoundController.class) {
+                if (instance == null) {
+                    instance = new SoundController();
+                }
+            }
+        }
         return instance;
     }
 
@@ -59,8 +62,7 @@ public class SoundController {
       Effect.ROTATE, "/sounds/spin.wav"
     );
 
-    private final Map<Effect, AudioClip> cache = new EnumMap<>(Effect.class);
-
+    private final Map<Effect, AudioClip> cache = new ConcurrentHashMap<>();
     /**
      * Plays a short sound effect if sound FX are enabled.
      * Caches the AudioClip after first load.
@@ -111,7 +113,7 @@ public class SoundController {
      * @param track the Music enum representing the track to play
      */
 
-    public void playMusic(Music track) {
+    public synchronized void playMusic(Music track) {
         logger.debug("Playing Music Track: {}", track);
         SettingsModel model = SettingsModel.getInstance();
 
@@ -170,7 +172,7 @@ public class SoundController {
      * Stops and disposes of the current music track.
      * Clears the MediaPlayer reference.
      */
-    public void stopMusic() {
+    public synchronized void stopMusic() {
         logger.debug("Stopping Music.");
         if (currentMusic != null) {
             currentMusic.stop();
@@ -181,7 +183,7 @@ public class SoundController {
     /**
      * Pauses the currently playing music track.
      */
-    public void pauseMusic() {
+    public synchronized void pauseMusic() {
         logger.debug("Pausing Music.");
         if (currentMusic != null) {
             currentMusic.pause();
@@ -191,7 +193,7 @@ public class SoundController {
     /**
      * Resumes music playback if music is enabled.
      */
-    public void unpauseMusic() {
+    public synchronized void unpauseMusic() {
         logger.debug("Unpausing Music.");
         if (currentMusic != null && SettingsModel.getInstance().getMusicEnabled()) {
             currentMusic.play();
@@ -202,7 +204,7 @@ public class SoundController {
      * Updates the volume of the currently playing music track.
      * Uses the latest value from SettingsModel.
      */
-    public void updateMusicVolume() {
+    public synchronized void updateMusicVolume() {
         logger.debug("Updating Music Volume.");
         if (currentMusic != null) {
             currentMusic.setVolume(SettingsModel.getInstance().getMusicVolume() / 100.0);

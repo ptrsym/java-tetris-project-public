@@ -32,10 +32,14 @@ public class ServerMonitor implements Runnable {
     @Override
     public void run() {
         while (running) {
-            if (gameStarted) {
+            if (gameStarted && GameState != null) {
                 PureGame game = GameState.getGameState();
-                OpMove move = connectionControllor.requestMove(game);
-                controlHandler.applyMove(move);
+                if (game != null) {
+                    OpMove move = connectionControllor.requestMove(game);
+                    controlHandler.applyMove(move);
+                } else {
+                    logger.warn("GameState.getGameState() returned null.");
+                }
             }
             try {
                 Thread.sleep(1000); // Adjust interval as needed

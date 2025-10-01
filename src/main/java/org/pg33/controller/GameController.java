@@ -68,12 +68,16 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                 settingsModel.getFieldWidth(),
                 settingsModel.getFieldHeight()
         );
-        //Create a runnable and it's corresponding thread
+                //Create a runnable and it's corresponding thread
         Runnable game1 = () -> {
             System.out.println(Thread.currentThread().getName() + " working...");
             // Setup UI when stage controller is available
             Platform.runLater(() -> {
                 setupUI(player1);
+                if ("External".equalsIgnoreCase(settingsModel.getPlayer1Type())) {
+                    player1.ServerMonitorStart();
+                    player1.activateServerMonitor();
+                }
             });
             logger.debug("{} Game initialization complete", Thread.currentThread().getName());
         };
@@ -93,6 +97,10 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                 // Setup UI when stage controller is available
                 Platform.runLater(() -> {
                     setupUI(player2);
+                    if ("External".equalsIgnoreCase(settingsModel.getPlayer2Type())) {
+                        player2.ServerMonitorStart();
+                        player2.activateServerMonitor();
+                    }
                 });
                 logger.debug("{} Game initialization complete", Thread.currentThread().getName());
             };

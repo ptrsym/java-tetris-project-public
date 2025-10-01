@@ -24,17 +24,17 @@
     </appender>
 
     <!-- Logger for a specific package with DEBUG level -->
-    <logger name="com.pg33" level="debug">
+    <logger name="com.pg33" level="info">
         <!-- Reference to async appender -->
         <appender-ref ref="async"/>
     </logger>
 
     <!--  Change level from "info" to "debug" in this root logger to show debug logs in console  -->
-    <logger name="root" level="debug">
+    <root level="info">
         <appender-ref ref="stdout"/>
         <!-- Reference to rolling file appender -->
         <appender-ref ref="rollingFile"/>
-    </logger>
+    </root>
 
     <!-- Asynchronous appender to improve performance -->
     <appender name="async" class="ch.qos.logback.classic.AsyncAppender" bufferSize="512">

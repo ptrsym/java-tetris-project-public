@@ -30,6 +30,7 @@ public class ServerConnectionControllor {
 
         } catch (IOException e) {
             logger.warn("Failed to connect or parse response: {}", e.getMessage());
+
             return null;
         }
     }

@@ -3,6 +3,7 @@ package org.pg33.controller;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.input.KeyCode;
+import org.pg33.Tetris;
 import org.pg33.ai.AIManager;
 import org.pg33.controller.input.TetrisInputHandler;
 import org.pg33.controller.ui.PlayerController;
@@ -128,9 +129,11 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
 
         //start the join the threads
         gameThread1.start();
+        Tetris.addThread(Thread.startVirtualThread(gameThread1));
 
         if(isPlayer2Enabled){
             gameThread2.start();
+            Tetris.addThread(Thread.startVirtualThread(gameThread2));
         }
     }
 

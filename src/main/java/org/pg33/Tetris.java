@@ -1,6 +1,7 @@
 package org.pg33;
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import org.pg33.controller.SoundController;
@@ -39,6 +40,16 @@ public class Tetris extends Application {
         launch(args);
     }
 
+    public ArrayList<Thread> getSoundThread() {
+        return threads;
+    }
+
+    public static void addThread(Thread thread) {
+        threads.add(thread);
+    }
+
+    private static ArrayList<Thread> threads = new ArrayList<>();
+
     /**
      * The main entry point for all JavaFX applications. The start method is called after the init method has returned,
      * and after the system is ready for the application to begin running.
@@ -54,6 +65,23 @@ public class Tetris extends Application {
         logger.info("Starting Betris.");
         this.primaryStage.setTitle("Betris");
         this.primaryStage.getIcons().add(getAppIcon());
+
+        primaryStage.setOnCloseRequest(event -> {
+            // Stop all threads
+            for (Thread t : threads) {
+                t.interrupt(); // Graceful shutdown
+            }
+            // Optional: wait for threads to finish
+            for (Thread t : threads) {
+                try {
+                    t.join();
+                } catch (InterruptedException e) {
+                    // Handle interruption
+                }
+            }
+            Platform.exit(); // Close JavaFX application
+            System.exit(0);  // Ensure JVM exits
+        });
 
         // Create StackPane-based navigation
         StageController stageController = new StageController();

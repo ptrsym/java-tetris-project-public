@@ -607,7 +607,7 @@ public class  PlayerController {
 
             serverMonitor = new ServerMonitor(connection, moveHandler, gameStateProvider, this, gameState);
             serverMonitor.start();
-            Tetris.addThread(Thread.startVirtualThread(serverMonitor));
+            Tetris.addThread(serverMonitor);
             logger.info("ServerMonitor started for Player {} (External)", getPlayerNo());
         }
     }

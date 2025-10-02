@@ -6,6 +6,7 @@ import org.pg33.controller.GameController;
 import org.pg33.controller.SoundController;
 import org.pg33.controller.TimeController;
 import org.pg33.engine.TetrisGameEngine;
+import org.pg33.external.*;
 import org.pg33.model.SettingsModel;
 import org.pg33.model.Sound.SoundEffect;
 import org.pg33.model.game.TetrisGameState;
@@ -135,7 +136,6 @@ public class  PlayerController {
         gameState.setGameGrid(playerView.getGameGrid());
         gameEngine.setGameGrid(playerView.getGameGrid());
         playerView.reconfigureNextGrid(gameState.getNextTetromino());
-        gameState.ServerMonitorStart();
     }
 
     /**
@@ -157,7 +157,6 @@ public class  PlayerController {
         gameState.setGameStatus(PLAYING);
         timeController.start();
         gameState.setGameStatus(PLAYING);
-        gameState.activateServerMonitor();
     }
 
     /**
@@ -186,7 +185,6 @@ public class  PlayerController {
         gameState.setGameStatus(GAME_OVER);
         timeController.stop();
         gameState.setGameStatus(GAME_OVER);
-        gameState.stopServerMonitor();
     }
 
     /**
@@ -594,5 +592,51 @@ public class  PlayerController {
         timeController.updateInterval(newLevel);
     }
 
+    private ServerMonitor serverMonitor;
+    public void ServerMonitorStart() { boolean extendedPlayEnabled = SettingsModel.getInstance().getExtendedPlayEnabled();
 
+        if (extendedPlayEnabled && "External".equalsIgnoreCase(getPlayerType())) {
+            ServerConnectionControllor connection = new ServerConnectionControllor();
+            MoveHandler moveHandler = new MoveHandler(this);
+            GameState gameStateProvider = new DefaultGameState(
+                    gameState.getGameGrid(),
+                    gameState.getActiveTetromino(),
+                    gameState.getNextTetromino()
+            );
+
+            serverMonitor = new ServerMonitor(connection, moveHandler, gameStateProvider, this);
+            serverMonitor.start();
+            logger.info("ServerMonitor started for Player {} (External)", getPlayerNo());
+        }
+    }
+
+    public void activateServerMonitor() {
+        if (serverMonitor != null) {
+            serverMonitor.setGameStarted(true);
+            logger.info("ServerMonitor activated for Player {}", getPlayerNo());
+        }
+    }
+    public void applyOpMove(OpMove move) {
+        Tetromino tetromino = getActiveTetromino();
+        if (tetromino == null) {
+            playerLogger.warn("No active Tetromino to apply move.");
+            return;
+        }
+        int targetX = move.getOpX();
+        for (int i = 0; i < move.getOpRotate(); i++) {
+            rotate();
+        }
+        while (tetromino.getX() > targetX) {
+            moveLeft();
+        }
+        while (tetromino.getX() < targetX) {
+            moveRight();
+        }
+        drop();
+        playerLogger.info("Executed OpMove: targetX={}, rotations={}, dropped", targetX, move.getOpRotate());
+    }
+
+    public TetrisGameState getGameState() {
+        return this.gameState;
+    }
 }

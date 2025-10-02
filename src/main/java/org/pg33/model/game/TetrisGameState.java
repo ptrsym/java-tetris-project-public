@@ -75,7 +75,6 @@ public class TetrisGameState {
     private GameScoreModel gameScore;
     private GameGrid gameGrid;
     private GameStatus gameStatus;
-    private ServerMonitor serverMonitor;
 
     /**
      * Local Logger to print the Player Number in logs to distinguish errors between players.
@@ -167,38 +166,6 @@ public class TetrisGameState {
 
     public void setCurrentLevel(Integer currentLevel) {
         this.currentLevel = currentLevel;
-    }
-
-    public void ServerMonitorStart() {
-        boolean extendedPlayEnabled = SettingsModel.getInstance().getExtendedPlayEnabled();
-
-        if (extendedPlayEnabled && "External".equalsIgnoreCase(playerType)) {
-            ServerConnectionControllor connection = new ServerConnectionControllor();
-            MoveHandler moveHandler = new MoveHandler();
-            GameState gameStateProvider = new DefaultGameState(
-                    getGameGrid(),
-                    getActiveTetromino(),
-                    getNextTetromino()
-            );
-
-            serverMonitor = new ServerMonitor(connection, moveHandler, gameStateProvider);
-            serverMonitor.start();
-            logger.debug("ServerMonitor started for Player {} (External)", playerNo);
-        }
-    }
-
-    public void activateServerMonitor() {
-        if (serverMonitor != null) {
-            serverMonitor.setGameStarted(true);
-            logger.debug("ServerMonitor activated for Player {}", playerNo);
-        }
-    }
-
-    public void stopServerMonitor() {
-        if (serverMonitor != null) {
-            serverMonitor.stop();
-            logger.debug("ServerMonitor stopped for Player {}", playerNo);
-        }
     }
 
 

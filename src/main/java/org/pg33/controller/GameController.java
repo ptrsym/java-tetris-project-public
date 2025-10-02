@@ -129,11 +129,9 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
 
         //start the join the threads
         gameThread1.start();
-//        Tetris.addThread(Thread.startVirtualThread(gameThread1));
 
         if(isPlayer2Enabled){
             gameThread2.start();
-//            Tetris.addThread(Thread.startVirtualThread(gameThread2));
         }
     }
 

@@ -40,7 +40,7 @@ public class ServerMonitor implements Runnable {
     @Override
     public void run() {
         while (running) {
-            if (gameStarted && pureGameState != null) {
+            if (gameState.isPlaying() && pureGameState != null) {
                 // Dynamically fetch the latest game state
                 GameGrid grid = playerController.getGameGrid();
                 Tetromino active = playerController.getActiveTetromino();

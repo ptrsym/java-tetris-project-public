@@ -69,6 +69,7 @@ public class TetrisGameState {
     private int playerNo;
     private final int gameGridCols;
     private final int gameGridRows;
+    private boolean externalConnected;
 
 
     //Variables: Object
@@ -85,6 +86,7 @@ public class TetrisGameState {
 
 
     //Constructors
+
     /**
      * Creates a TetrisGameState to store all data related to the Players current Game.
      * @param playerNo Number used to identify the player
@@ -104,6 +106,7 @@ public class TetrisGameState {
         this.playerType = playerType;
         this.gameGridCols = gameGridCols;
         this.gameGridRows = gameGridRows;
+        this.externalConnected = false;
         this.playerLogger = LoggerFactory.getLogger("GameState: " + this.playerNo);
         playerLogger.debug("Created New GameState for Player {}: {}: {}", playerNo, playerType, this);
     }
@@ -320,6 +323,14 @@ public class TetrisGameState {
      */
     public String getStartLevelString() {
         return String.valueOf(startLevel);
+    }
+
+    public boolean isExternalConnected() {
+        return externalConnected;
+    }
+
+    public void setExternalConnected(boolean externalConnected) {
+        this.externalConnected = externalConnected;
     }
 
     /**

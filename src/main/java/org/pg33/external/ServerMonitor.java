@@ -1,6 +1,7 @@
 package org.pg33.external;
 
 import org.pg33.controller.ui.PlayerController;
+import org.pg33.model.game.TetrisGameState;
 import org.pg33.model.grid.GameGrid;
 import org.pg33.model.tetromino.Tetromino;
 import org.slf4j.Logger;
@@ -10,17 +11,19 @@ public class ServerMonitor implements Runnable {
     private static final Logger logger = LoggerFactory.getLogger(ServerMonitor.class);
     private final ServerConnectionControllor connectionControllor;
     private final MoveHandler controlHandler;
-    private final GameState GameState;
+    private final GameState pureGameState;
+    private TetrisGameState gameState;
     private volatile boolean running = true;
     private volatile boolean gameStarted = false;
     private final PlayerController playerController;
 
 
-    public ServerMonitor(ServerConnectionControllor controller, MoveHandler handler, GameState gameState, PlayerController playerController) {
+    public ServerMonitor(ServerConnectionControllor controller, MoveHandler handler, GameState pureGameState, PlayerController playerController, TetrisGameState gameState) {
         this.connectionControllor = controller;
         this.controlHandler = handler;
-        this.GameState = gameState;
+        this.pureGameState = pureGameState;
         this.playerController = playerController;
+        this.gameState = gameState;
     }
 
     public void start() {
@@ -37,7 +40,7 @@ public class ServerMonitor implements Runnable {
     @Override
     public void run() {
         while (running) {
-            if (gameStarted && GameState != null) {
+            if (gameState.isPlaying() && pureGameState != null) {
                 // Dynamically fetch the latest game state
                 GameGrid grid = playerController.getGameGrid();
                 Tetromino active = playerController.getActiveTetromino();
@@ -50,14 +53,29 @@ public class ServerMonitor implements Runnable {
                     if (game != null) {
                         OpMove move = connectionControllor.requestMove(game);
                         if (move != null) {
+                            if (!gameState.isExternalConnected()) {
+                                // if the external player was Not connected previously, update the label to green, now that it's connected
+                                playerController.updateExternalConnectionStatus(true);
+                                gameState.setExternalConnected(true);
+                            }
                             controlHandler.applyMove(move);
                         } else {
+                            if (gameState.isExternalConnected()) {
+                                // if the external player WAS connected previously, update the label to Red, now that it's disconnected
+                                playerController.updateExternalConnectionStatus(false);
+                                gameState.setExternalConnected(false);
+                            }
                             logger.warn("No move received from server.");
+
                         }
                     } else {
-                        logger.warn("GameState.getGameState() returned null.");
+                        logger.warn("pureGameState.getGameState() returned null.");
                     }
                 } else {
+                    if (gameState.isExternalConnected()) {
+                        // if the external player WAS connected previously, update the label to Red, now that it's disconnected
+                        playerController.updateExternalConnectionStatus(false);
+                    }
                     logger.warn("Incomplete game state: grid={}, active={}, next={}", grid, active, next);
                 }
             }

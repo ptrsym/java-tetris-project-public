@@ -2,6 +2,7 @@ package org.pg33.controller.ui;
 
 import javafx.application.Platform;
 import javafx.scene.layout.Pane;
+import org.pg33.Tetris;
 import org.pg33.controller.GameController;
 import org.pg33.controller.SoundController;
 import org.pg33.controller.TimeController;
@@ -604,8 +605,9 @@ public class  PlayerController {
                     gameState.getNextTetromino()
             );
 
-            serverMonitor = new ServerMonitor(connection, moveHandler, gameStateProvider, this);
+            serverMonitor = new ServerMonitor(connection, moveHandler, gameStateProvider, this, gameState);
             serverMonitor.start();
+            Tetris.addThread(serverMonitor);
             logger.info("ServerMonitor started for Player {} (External)", getPlayerNo());
         }
     }
@@ -638,5 +640,13 @@ public class  PlayerController {
 
     public TetrisGameState getGameState() {
         return this.gameState;
+    }
+
+    public void updateExternalConnectionStatus(boolean connected) {
+        if (connected) {
+            playerView.setPlayerGameTypeLabelColour("green");
+        } else {
+            playerView.setPlayerGameTypeLabelColour("red");
+        }
     }
 }

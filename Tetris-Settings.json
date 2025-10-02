@@ -1,1 +1,1 @@
-{"extendedPlayEnabled":false,"musicEnabled":true,"soundFXEnabled":true,"fieldWidth":12,"fieldHeight":25,"level":2,"musicVolume":4,"soundFXVolume":12,"player1Type":"Human","player2Type":"Human"}
+{"extendedPlayEnabled":true,"musicEnabled":false,"soundFXEnabled":false,"fieldWidth":10,"fieldHeight":20,"level":2,"musicVolume":8,"soundFXVolume":29,"player1Type":"AI","player2Type":"External"}

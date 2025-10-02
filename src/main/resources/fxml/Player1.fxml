@@ -1,19 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.net.URL?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.Group?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.RowConstraints?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
+<?import java.net.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<StackPane fx:id="screenGamePlayer" styleClass="background" xmlns="http://javafx.com/javafx/21.0.8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.PlayerView">
+<StackPane fx:id="screenGamePlayer" styleClass="background" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.pg33.view.PlayerView">
   <children>
     <HBox fx:id="gameScreen" alignment="BOTTOM_CENTER" fillHeight="false" StackPane.alignment="BOTTOM_RIGHT">
       <children>
@@ -171,14 +164,14 @@
         </StackPane>
       </children>
     </HBox>
-    <StackPane fx:id="startScreen" styleClass="pause-background">
+    <StackPane fx:id="startScreen" styleClass="pause-background" visible="false">
       <children>
         <Group>
           <children>
             <VBox alignment="CENTER" fillWidth="false" spacing="40.0" styleClass="dialog-background">
               <children>
                 <Label styleClass="text-title" text="Enter your name:" />
-                <TextField fx:id="enterNameField" alignment="CENTER" maxWidth="250.0" onAction="#startGame" promptText="Name" styleClass="text-subtitle">
+                <TextField fx:id="enterNameField" alignment="CENTER" maxWidth="250.0" onAction="#startGame" promptText="Name" style="-fx-text-fill: black;" styleClass="text-subtitle">
                   <opaqueInsets>
                     <Insets />
                   </opaqueInsets>

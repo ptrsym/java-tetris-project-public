@@ -10,6 +10,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.effect.BoxBlur;
 import javafx.scene.layout.*;
+import javafx.scene.paint.Paint;
 import org.pg33.controller.GameController;
 import org.pg33.controller.StageController;
 import org.pg33.controller.ui.PlayerController;
@@ -339,6 +340,9 @@ public class PlayerView {
         playerGameLinesClearedLabel.setText(playerController.getLinesClearedString());
         playerGameLevelLabel.setText(playerController.getLevelString());
         playerGameTypeLabel.setText(playerController.getPlayerType());
+        if ("External".equalsIgnoreCase(playerController.getPlayerType())) {
+            playerGameTypeLabel.setTextFill(Paint.valueOf("red"));
+        }
         playerHighScoreNameLabel.setText(playerController.getPlayerName());
         playerHighScoreTypeLabel.setText(playerController.getPlayerType());
     }
@@ -474,6 +478,10 @@ public class PlayerView {
         this.playerGameTypeLabel.setText(label);
     }
 
+    public void setPlayerGameTypeLabelColour(String colour) {
+        this.playerGameTypeLabel.setTextFill(Paint.valueOf(colour));
+    }
+
     public Label getPlayerGameScoreLabel() {
         return playerGameScoreLabel;
     }
@@ -521,4 +529,5 @@ public class PlayerView {
     public void setPlayerHighScoreScoreLabel(String label) {
         this.playerHighScoreScoreLabel.setText(label);
     }
+
 }

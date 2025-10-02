@@ -56,6 +56,12 @@ public class TimeController extends AnimationTimer {
     @Override
     public void handle(long now) {
         if (playerController.getGameStatus() == PLAYING) {
+            // If player is External and not connected, don't auto-drop
+            if ("External".equalsIgnoreCase(playerController.getPlayerType()) 
+                && !playerController.getGameState().isExternalConnected()) {
+                return;
+            }
+            
             ticks++;
 
             // Perform action if enough ticks have passed

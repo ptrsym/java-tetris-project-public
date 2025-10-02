@@ -503,6 +503,25 @@ public class TetrisGameEngine {
             return false;
         }
 
+        switch (fullRows.size()) {
+            case 1 -> {
+                if (gameState.getLinesCleared() == 0) {
+                    SoundEffect.EffectSound.FIRST_LINE_CLEARED.play();
+                } else {
+                    SoundEffect.EffectSound.ONE_LINE_CLEARED.play();
+                }
+            }
+            case 2 -> {
+                SoundEffect.EffectSound.TWO_LINES_CLEARED.play();
+            }
+            case 3 -> {
+                SoundEffect.EffectSound.THREE_LINES_CLEARED.play();
+            }
+            case 4 -> {
+                SoundEffect.EffectSound.FOUR_LINES_CLEARED.play();
+            }
+        }
+
         playerLogger.trace("Clearing full rows: {}", fullRows);
 
         // Animate → then remove → then shift → then update score/level → then run provided onAnimationComplete

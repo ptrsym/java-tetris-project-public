@@ -47,12 +47,16 @@ public class SoundController {
 
     public enum Effect {
         FEEDBACK,
-        CLICK
+        CLICK,
+        DROP,
+        ROTATE
     }
 
     private static final Map<Effect, String> PATHS = Map.of (
       Effect.CLICK, "/sounds/click.wav",
-      Effect.FEEDBACK, "/sounds/feedback.wav"
+      Effect.FEEDBACK, "/sounds/feedback.wav",
+      Effect.DROP, "/sounds/drop.wav",
+      Effect.ROTATE, "/sounds/spin.wav"
     );
 
     private final Map<Effect, AudioClip> cache = new EnumMap<>(Effect.class);

@@ -171,7 +171,7 @@
             <VBox alignment="CENTER" fillWidth="false" spacing="40.0" styleClass="dialog-background">
               <children>
                 <Label styleClass="text-title" text="Enter your name:" />
-                <TextField fx:id="enterNameField" alignment="CENTER" maxWidth="250.0" onAction="#startGame" promptText="Name" styleClass="text-subtitle">
+                <TextField fx:id="enterNameField" alignment="CENTER" maxWidth="250.0" onAction="#startGame" promptText="Name" style="-fx-text-fill: black;" styleClass="text-subtitle">
                   <opaqueInsets>
                     <Insets />
                   </opaqueInsets>

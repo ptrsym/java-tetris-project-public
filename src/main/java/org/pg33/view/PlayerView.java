@@ -340,6 +340,9 @@ public class PlayerView {
         playerGameLinesClearedLabel.setText(playerController.getLinesClearedString());
         playerGameLevelLabel.setText(playerController.getLevelString());
         playerGameTypeLabel.setText(playerController.getPlayerType());
+        if ("External".equalsIgnoreCase(playerController.getPlayerType())) {
+            playerGameTypeLabel.setTextFill(Paint.valueOf("red"));
+        }
         playerHighScoreNameLabel.setText(playerController.getPlayerName());
         playerHighScoreTypeLabel.setText(playerController.getPlayerType());
     }

@@ -368,29 +368,20 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     
     public boolean quitToMainMenu(PlayerView playerView) {
         logger.debug("Confirm Quit.");
-        if (isPlayer2Enabled) {
-            if (player1.isGameOver() && player2.isGameOver()) {
-                if (playerView.confirmQuitGame()) {
-                    logger.debug("Quiting 2 Player Game.");
-                    player1.stopGameTime();
-                    player2.stopGameTime();
-                    if (aiManager != null) {
-                        aiManager.shutdown();
-                    }
-                    stageController.changeScreenTo("MainMenu");
-                    return true;
-                }
-            }
-        } else {
-            if (playerView.confirmQuitGame()) {
+        if (playerView.confirmQuitGame()) {
+            if (isPlayer2Enabled) {
+                logger.debug("Quiting 2 Player Game.");
+                player1.stopGameTime();
+                player2.stopGameTime();
+            } else {
                 logger.debug("Quiting Game.");
                 player1.stopGameTime();
-                if (aiManager != null) {
-                    aiManager.shutdown();
-                }
-                stageController.changeScreenTo("MainMenu");
-                return true;
             }
+            if (aiManager != null) {
+                aiManager.shutdown();
+            }
+            stageController.changeScreenTo("MainMenu");
+            return true;
         }
         return false;
     }

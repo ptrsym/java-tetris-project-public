@@ -74,6 +74,7 @@ public class HighScoresModel {
             logger.debug("HighScores Count After: {}", highScores.size());
             logger.debug("Removed lowest HighScore: {}", highScores.toString());
         }
+        saveHighScores();
         return highScores.indexOf(newScore) + 1;
     }
 
@@ -98,6 +99,7 @@ public class HighScoresModel {
      * This Method is used to save the High Scores to a JSON file located in the save directory as the Application.
      */
     public void saveHighScores() {
+        logger.debug("Saving High Scores to Tetris-HighScores.json: {}", highScores);
         FileUtil.saveToJson(highScores, "Tetris-HighScores.json");
     }
 
@@ -105,9 +107,6 @@ public class HighScoresModel {
      * This Method sorts the HighScore entries in the Arraylist by the score value Highest first.
      */
     private void sort() {
-        /*
-            Sorts the High Scores ArrayList High Score Objects based on highest score
-         */
         this.highScores.sort(Collections.reverseOrder());
         logger.debug("High Scores sorted: {}", highScores);
     }
@@ -157,7 +156,7 @@ public class HighScoresModel {
         Gson gson = new Gson();
         Type listType = new TypeToken<ArrayList<HighScore>>() {}.getType();
         ArrayList<HighScore> defaultScores = gson.fromJson(jsonString, listType);
-        FileUtil.saveToJson(defaultScores, "Tetris-HighScores.json");
+        FileUtil.removeJsonFile("Tetris-HighScores.json");
         loadHighScores();
         logger.info("High Scores reset from resource file.");
     }

@@ -8,6 +8,7 @@ import org.pg33.controller.SoundController;
 import org.pg33.controller.StageController;
 import org.pg33.external.ServerMonitor;
 import org.pg33.model.Sound.SoundEffect;
+import org.pg33.model.scores.HighScoresModel;
 import org.pg33.model.tetromino.TetrominoTypes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -31,26 +32,18 @@ public class Tetris extends Application {
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     static final Logger logger = LoggerFactory.getLogger(Tetris.class);
-
+    private static final ArrayList<Thread> threads = new ArrayList<>();
+    private static ServerMonitor serverMonitorThread;
     private Stage primaryStage;
+
     /**
      * The Main entry point for the Tetris application to run as using JavaFX.
+     *
      * @param args Any arguments passed into the application
      */
     public static void main(String[] args) {
         launch(args);
     }
-
-//    public ArrayList<Thread> getSoundThread() {
-//        return threads;
-//    }
-
-//    public static void addThread(Thread thread) {
-//        threads.add(thread);
-//    }
-
-    private static ArrayList<Thread> threads = new ArrayList<>();
-    private static ServerMonitor serverMonitorThread;
 
     public static void addThread(ServerMonitor thread) {
         serverMonitorThread = thread;
@@ -59,14 +52,17 @@ public class Tetris extends Application {
     /**
      * The main entry point for all JavaFX applications. The start method is called after the init method has returned,
      * and after the system is ready for the application to begin running.
+     *
      * @param primaryStage the primary stage for this application, onto which
-     * the application scene can be set.
-     * Applications may create other stages, if needed, but they will not be
-     * primary stages.
+     *                     the application scene can be set.
+     *                     Applications may create other stages, if needed, but they will not be
+     *                     primary stages.
+     *
      * @throws IOException The Exception thrown
      */
     @Override
     public void start(Stage primaryStage) throws IOException {
+        HighScoresModel.getInstance();
         this.primaryStage = primaryStage;
         logger.info("Starting Betris.");
         this.primaryStage.setTitle("Betris");
@@ -77,7 +73,7 @@ public class Tetris extends Application {
             for (Thread t : threads) {
                 t.interrupt(); // Graceful shutdown
             }
-            // Optional: wait for threads to finish
+            // wait for threads to finish
             for (Thread t : threads) {
                 try {
                     t.join();

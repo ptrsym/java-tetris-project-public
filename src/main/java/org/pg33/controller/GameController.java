@@ -238,6 +238,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
 
         boolean enabled = !settingsModel.getMusicEnabled();
         settingsModel.setMusicEnabled(enabled);
+        player1.updateMusicStatusLabel();
 
         if (enabled) {
             SoundController.getInstance().playMusic(SoundController.Music.THEME);
@@ -252,6 +253,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
 
         boolean enabled = !settingsModel.getSoundFXEnabled();
         settingsModel.setSoundFXEnabled(enabled);
+        player1.updateSoundStatusLabel();
 
         if (enabled) {
             SoundController.getInstance().playEffect(SoundController.Effect.FEEDBACK);

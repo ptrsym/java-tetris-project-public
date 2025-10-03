@@ -617,4 +617,12 @@ public class  PlayerController {
             playerView.setPlayerGameTypeLabelColour("red");
         }
     }
+
+    public void updateMusicStatusLabel() {
+            playerView.setMusicStatusLabel();
+    }
+
+    public void updateSoundStatusLabel() {
+            playerView.setSoundStatusLabel();
+    }
 }

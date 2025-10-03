@@ -128,25 +128,6 @@ public class SoundController {
         currentMusic.play();
     }
 
-
-//    public void playMusic(Music track) {
-//        if (!SettingsModel.getInstance().getMusicEnabled()) return;
-//
-//        stopMusic(); // stop current track
-//
-//        String path = MUSIC_PATHS.get(track);
-//        if (path == null) return;
-//
-//        Media media = new Media(Objects.requireNonNull(getClass().getResource(path),
-//                "Music resource not found: " + path).toExternalForm());
-//
-//        currentMusic = new MediaPlayer(media);
-//        currentMusic.setCycleCount(MediaPlayer.INDEFINITE);
-//        currentMusic.setVolume(SettingsModel.getInstance().getMusicVolume()/100.0);
-//        currentMusic.play();
-//
-//    }
-
     /**
      * Initializes the MediaPlayer for the given music track.
      * Sets looping and volume based on current settings.
@@ -165,7 +146,6 @@ public class SoundController {
         currentMusic.setCycleCount(MediaPlayer.INDEFINITE);
         currentMusic.setVolume(SettingsModel.getInstance().getMusicVolume()/100.0);
     }
-
 
 
     /**

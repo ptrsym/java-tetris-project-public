@@ -14,6 +14,7 @@ import javafx.scene.paint.Paint;
 import org.pg33.controller.GameController;
 import org.pg33.controller.StageController;
 import org.pg33.controller.ui.PlayerController;
+import org.pg33.model.SettingsModel;
 import org.pg33.model.game.TetrisGameState;
 import org.pg33.model.grid.GameGrid;
 import org.pg33.model.grid.NextBlockGrid;
@@ -54,7 +55,16 @@ public class PlayerView {
      */
     @FXML
     private HBox gameScreen;
-
+    /**
+     * FXML Label element for updating the Music Staus.
+     */
+    @FXML
+    private Label musicStatusLabel;
+    /**
+     * FXML Label element for updating the Sound Staus.
+     */
+    @FXML
+    private Label soundStatusLabel;
     /**
      * FXML TextField element for the player to enter their name.
      */
@@ -375,6 +385,11 @@ public class PlayerView {
 
         playerController.setPlayerName(enterNameField.getText());
 
+        if (playerController.getPlayerNo() == 1) {
+            playerController.updateMusicStatusLabel();
+            playerController.updateSoundStatusLabel();
+        }
+
         playerGameNameLabel.setText(playerController.getPlayerName());
         playerHighScoreNameLabel.setText(playerController.getPlayerName());
 
@@ -530,4 +545,27 @@ public class PlayerView {
         this.playerHighScoreScoreLabel.setText(label);
     }
 
+    public void setMusicStatusLabel() {
+        boolean isOn = SettingsModel.getInstance().getMusicEnabled();
+        logger.info("Setting Music Label: {}", isOn);
+        if (isOn) {
+            this.musicStatusLabel.setText("On");
+            this.musicStatusLabel.setTextFill(Paint.valueOf("green"));
+        } else {
+            this.musicStatusLabel.setText("Off");
+            this.musicStatusLabel.setTextFill(Paint.valueOf("red"));
+        }
+    }
+
+    public void setSoundStatusLabel() {
+        boolean isOn = SettingsModel.getInstance().getSoundFXEnabled();
+        logger.info("Setting Sound Label: {}", isOn);
+        if (isOn) {
+            this.soundStatusLabel.setText("On");
+            this.soundStatusLabel.setTextFill(Paint.valueOf("green"));
+        } else {
+            this.soundStatusLabel.setText("Off");
+            this.soundStatusLabel.setTextFill(Paint.valueOf("red"));
+        }
+    }
 }

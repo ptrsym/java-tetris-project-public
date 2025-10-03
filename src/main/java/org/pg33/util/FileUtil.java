@@ -1,16 +1,14 @@
 package org.pg33.util;
 
 import com.google.gson.Gson;
-import org.pg33.Tetris;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.FileWriter;
-import java.io.IOException;
-import java.net.URISyntaxException;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  * This Class is used for file related operations within this application.
@@ -53,6 +51,7 @@ public class FileUtil {
      * This Method is used to load the String from a JSON file from the given fileName.
      *
      * @param fileName File to load the JSON from
+     *
      * @return String of the loaded JSON
      */
     public static String loadFromJsonFile(String fileName) {
@@ -61,7 +60,7 @@ public class FileUtil {
 
         String jsonString;
         if (CheckFile.exists(filePath)) {
-            logger.info("{} save file exists", fileName);
+            logger.info("{} file exists", fileName);
             try {
                 jsonString = Files.readString(Paths.get(filePath));
             } catch (IOException e) {
@@ -69,14 +68,33 @@ public class FileUtil {
             }
         } else {
             logger.info("{} save file does not exist, falling back to resource file instead.", fileName);
-            try {
-                jsonString = Files.readString(Paths.get(Objects.requireNonNull(Tetris.class.getClassLoader().getResource(fileName)).toURI()));
-            } catch (IOException | URISyntaxException e) {
-                throw new RuntimeException(e);
-            }
+            InputStream inputStream = FileUtil.class.getClassLoader().getResourceAsStream("Default/" + fileName);
+            jsonString = new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8))
+                    .lines()
+                    .collect(Collectors.joining("\n"));
         }
         logger.debug("Loaded JSON Data: {}", jsonString);
 
         return jsonString;
+    }
+
+    /**
+     * This Method is used to remove a saved json file in the same directory as the .jar
+     *
+     * @param fileName The File Name to use when writing the file
+     */
+    public static void removeJsonFile(String fileName) {
+        String filePath = path + "/" + fileName;
+
+        if (CheckFile.exists(filePath)) {
+            logger.info("{} file exists", fileName);
+            File file = new File(filePath);
+            if (file.delete()) {
+                logger.info("{} successfully removed.", fileName);
+            } else {
+                logger.info("{} removal failed.", fileName);
+            }
+
+        }
     }
 }

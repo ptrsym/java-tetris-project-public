@@ -3,11 +3,24 @@ package org.pg33.model;
 import com.google.gson.Gson;
 import org.pg33.util.CheckFile;
 import org.pg33.util.FileUtil;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This Model Class holds the current game settings, either loaded from default or JSON file in the same directory as the .jar.
  */
 public class SettingsModel {
+    /**
+     * The Logger for this class.
+     * <p>
+     * The Logger uses org.slf4j.LoggerFactory and logback.xml to enable the class to log events using the Class,
+     * and Method name where the logger is used.<p>
+     * Usage: {@code logger.{LogLevel}("String to send to log.");}<br>
+     * Usage: {@code logger.{LogLevel}("String to send to log with expanded variable: {}.", variableName);}<p>
+     * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
+     */
+    static final Logger logger = LoggerFactory.getLogger(SettingsModel.class);
+
     private static SettingsModel instance = null;
     private Boolean extendedPlayEnabled;
     private Boolean musicEnabled;
@@ -34,7 +47,7 @@ public class SettingsModel {
         player2Type = "Human";
     }
 
-    private SettingsModel(String file)
+    SettingsModel(String file)
     {
         Gson gson = new Gson();
         String json_string = FileUtil.loadFromJsonFile(file);
@@ -54,7 +67,8 @@ public class SettingsModel {
         this.player1Type = loaded.player1Type;
         this.player2Type = loaded.player2Type;
 
-        System.out.println("SettingsModel loaded from file: " + file);
+//        System.out.println("SettingsModel loaded from file: " + file);
+        logger.info("SettingsModel loaded from file: {}", file);
     }
 
     public static SettingsModel getInstance() {

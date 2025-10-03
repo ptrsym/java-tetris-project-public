@@ -3,7 +3,6 @@ package org.pg33.controller;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.input.KeyCode;
-import org.pg33.Tetris;
 import org.pg33.ai.AIManager;
 import org.pg33.controller.input.TetrisInputHandler;
 import org.pg33.controller.ui.PlayerController;
@@ -30,20 +29,17 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
      * Example: {@code logger.debug("Stage Controller Loaded: {}", this.stageController);}<br>
      */
     static final Logger logger = LoggerFactory.getLogger(GameController.class);
-
+    // Dependencies
+    private final SettingsModel settingsModel = SettingsModel.getInstance();
     // Composed components - no longer god object
     private TetrisInputHandler inputHandler;
     private PlayerController player1;
     private PlayerController player2;
     private AIManager aiManager;
-
     private boolean isPlayer2Enabled;
     private boolean pause;
-
     private Thread gameThread1;
     private Thread gameThread2;
-    // Dependencies
-    private final SettingsModel settingsModel = SettingsModel.getInstance();
     private StageController stageController;
 
     @FXML
@@ -69,9 +65,10 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                 settingsModel.getFieldWidth(),
                 settingsModel.getFieldHeight()
         );
-                //Create a runnable and it's corresponding thread
+        //Create a runnable and it's corresponding thread
         Runnable game1 = () -> {
-            System.out.println(Thread.currentThread().getName() + " working...");
+//            System.out.println(Thread.currentThread().getName() + " working...");
+            logger.debug("{} working...", Thread.currentThread().getName());
             // Setup UI when stage controller is available
             Platform.runLater(() -> {
                 setupUI(player1);
@@ -94,7 +91,8 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             );
             //Create a runnable and it's corresponding thread
             Runnable game2 = () -> {
-                System.out.println(Thread.currentThread().getName() + " working...");
+//                System.out.println(Thread.currentThread().getName() + " working...");
+                logger.debug("{} working...", Thread.currentThread().getName());
                 // Setup UI when stage controller is available
                 Platform.runLater(() -> {
                     setupUI(player2);
@@ -130,7 +128,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
         //start the join the threads
         gameThread1.start();
 
-        if(isPlayer2Enabled){
+        if (isPlayer2Enabled) {
             gameThread2.start();
         }
     }
@@ -174,7 +172,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
         // Initialize UI controllers for player1, and player 2 if enabled
         player.initializeGameUI();
         // Change to Game Screen if not already on it
-        if (!stageController.isCurrentScreen("Game")){
+        if (!stageController.isCurrentScreen("Game")) {
             stageController.changeScreenTo("Game");
         }
     }
@@ -182,7 +180,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     // InputCommandHandler implementation
     @Override
     public void moveLeft(KeyCode keyCode) {
-        if (isPlayer2Enabled && keyCode.equals(KeyCode.LEFT) ) {
+        if (isPlayer2Enabled && keyCode.equals(KeyCode.LEFT)) {
             player2.moveLeft();
         } else {
             player1.moveLeft();
@@ -191,7 +189,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
 
     @Override
     public void moveRight(KeyCode keyCode) {
-        if (isPlayer2Enabled && keyCode.equals(KeyCode.RIGHT) ) {
+        if (isPlayer2Enabled && keyCode.equals(KeyCode.RIGHT)) {
             player2.moveRight();
         } else {
             player1.moveRight();
@@ -200,7 +198,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
 
     @Override
     public void moveDown(KeyCode keyCode) {
-        if (isPlayer2Enabled && keyCode.equals(KeyCode.DOWN) ) {
+        if (isPlayer2Enabled && keyCode.equals(KeyCode.DOWN)) {
             player2.moveDown();
         } else {
             player1.moveDown();
@@ -209,7 +207,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
 
     @Override
     public void rotate(KeyCode keyCode) {
-        if (isPlayer2Enabled && keyCode.equals(KeyCode.UP) ) {
+        if (isPlayer2Enabled && keyCode.equals(KeyCode.UP)) {
             player2.rotate();
         } else {
             player1.rotate();
@@ -218,7 +216,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
 
     @Override
     public void drop(KeyCode keyCode) {
-        if (isPlayer2Enabled && keyCode.equals(KeyCode.CONTROL) ) {
+        if (isPlayer2Enabled && keyCode.equals(KeyCode.CONTROL)) {
             player2.drop();
         } else {
             player1.drop();
@@ -249,13 +247,13 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     }
 
     @Override
-    public void toggleSoundFX(){
+    public void toggleSoundFX() {
 //        if (!gameState.isPaused()) return;
 
         boolean enabled = !settingsModel.getSoundFXEnabled();
         settingsModel.setSoundFXEnabled(enabled);
 
-        if(enabled) {
+        if (enabled) {
             SoundController.getInstance().playEffect(SoundController.Effect.FEEDBACK);
         }
     }
@@ -276,8 +274,8 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             }
         });
 
-        if(isPlayer2Enabled) {
-            if(player1.getGameStatus() == TetrisGameState.GameStatus.READY && player2.getGameStatus() == TetrisGameState.GameStatus.READY) {
+        if (isPlayer2Enabled) {
+            if (player1.getGameStatus() == TetrisGameState.GameStatus.READY && player2.getGameStatus() == TetrisGameState.GameStatus.READY) {
                 player1.startGame();
                 player2.startGame();
 
@@ -287,7 +285,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                     aiManager.onGameStarted();
                 }
             }
-        }else{
+        } else {
             player1.startGame();
 
             pause = false;
@@ -296,8 +294,6 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
                 aiManager.onGameStarted();
             }
         }
-
-
     }
 
     /**
@@ -310,6 +306,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
 
     /**
      * Creates new Tetromino's of the same shape but different instances of the objects for both players.
+     *
      * @param triggeringPlayer the player whose active piece just changed, or {@code null} during pre-game setup
      */
     public void createNewTetromino(PlayerController triggeringPlayer) {
@@ -341,22 +338,22 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
             createNewTetromino(null);
         }
     }
-    
+
     public void pauseGame() {
         logger.debug("Pause Game.");
         player1.pauseGame();
         if (isPlayer2Enabled) {
             player2.pauseGame();
         }
-        
+
         // Cancel any ongoing AI moves when pausing
         if (aiManager != null) {
             aiManager.cancelOngoing();
         }
-        
+
         pause = true;
     }
-    
+
     public void resumeGame() {
         logger.debug("Resume Game.");
         player1.resumeGame();
@@ -365,7 +362,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
         }
         pause = false;
     }
-    
+
     public boolean quitToMainMenu(PlayerView playerView) {
         logger.debug("Confirm Quit.");
         if (playerView.confirmQuitGame()) {
@@ -385,7 +382,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
         }
         return false;
     }
-    
+
     /**
      * Notify AI controller that a player has a new active piece ready for decisions.
      */
@@ -397,11 +394,12 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
 
 
     // AI Control Methods
-    
+
     /**
      * Enable or disable AI control for the specified player.
+     *
      * @param playerNumber target player number
-     * @param enabled true to enable, false to disable
+     * @param enabled      true to enable, false to disable
      */
     public void setAIEnabled(int playerNumber, boolean enabled) {
         if (aiManager == null) {
@@ -417,15 +415,10 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     }
 
     /**
-     * Convenience overload for player one AI control.
-     */
-    public void setAIEnabled(boolean enabled) {
-        setAIEnabled(1, enabled);
-    }
-
-    /**
      * Check whether AI control is enabled for the specified player.
+     *
      * @param playerNumber target player number
+     *
      * @return true if AI is active
      */
     public boolean isAIEnabled(int playerNumber) {
@@ -434,6 +427,7 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
 
     /**
      * Check whether AI is active for player one.
+     *
      * @return true if player one AI is active
      */
     public boolean isAIEnabled() {
@@ -441,7 +435,15 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     }
 
     /**
+     * Convenience overload for player one AI control.
+     */
+    public void setAIEnabled(boolean enabled) {
+        setAIEnabled(1, enabled);
+    }
+
+    /**
      * Toggle AI control for the specified player.
+     *
      * @param playerNumber target player number
      */
     public void toggleAI(int playerNumber) {
@@ -458,9 +460,10 @@ public class GameController implements TetrisInputHandler.InputCommandHandler {
     public void toggleAI() {
         toggleAI(1);
     }
-    
+
     /**
      * Check if the game is currently paused
+     *
      * @return true if game is paused
      */
     public boolean isPaused() {

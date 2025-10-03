@@ -166,7 +166,6 @@ public class HighScoresView {
      * @param actionEvent The actionEvent produced by the FXML Element
      */
     public void backButtonClicked(ActionEvent actionEvent) {
-        HighScoresModel.getInstance().saveHighScores();
         backToMainMenu();
     }
 

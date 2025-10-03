@@ -152,7 +152,7 @@ public class HighScoresModel {
      * This Method resets the active High Scores file using the default resource file.
      */
     public void resetHighScores() {
-        String jsonString = FileUtil.loadFromJsonFile("Default/Tetris-HighScores.json");
+        String jsonString = FileUtil.loadFromJsonFile("Tetris-HighScores.json");
         Gson gson = new Gson();
         Type listType = new TypeToken<ArrayList<HighScore>>() {}.getType();
         ArrayList<HighScore> defaultScores = gson.fromJson(jsonString, listType);
